@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de" data-demo-betrieb="das fiktive Café Staffelei" data-demo-fallstudie="/referenz-cafe-staffelei.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/demo/_vorfuehrung.css">
+<script src="/demo/_vorfuehrung.js"></script>
+<title>Speisekarte | Café Staffelei (Beispiel) (Vorführung)</title>
+<meta name="description" content="Beispiel-Website: Speisekarte mit Suche und Filtern für heiß, kalt, vegan und für Kinder. Kaffee, Tee, Kuchen, Herzhaftes und Getränke.">
+<meta name="theme-color" content="#6e0a16">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/demo/cafe/assets/fonts/sourcesans3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/demo/cafe/assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demo/cafe/assets/css/style.css?v=1">
+<link rel="icon" href="/demo/cafe/favicon.ico" sizes="48x48">
+<link rel="icon" href="/demo/cafe/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/demo/cafe/apple-touch-icon.png">
+
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="/demo/cafe/" aria-label="Café Staffelei, zur Startseite"><span class="b-word b-cafe">Café</span><span class="emblem" aria-hidden="true"></span><span class="b-word">Staffelei</span></a>
+    <nav class="nav" aria-label="Hauptmenü"><ul><li><a href="/demo/cafe/cafe.html">Das Café</a></li><li><a href="/demo/cafe/karte.html" aria-current="page">Speisekarte</a></li><li><a href="/demo/cafe/torten.html">Torten</a></li><li><a href="/demo/cafe/atelier.html">Atelier</a></li><li><a href="/demo/cafe/anfahrt.html">Anfahrt</a></li></ul></nav>
+    <a class="head-phone" href="tel:+493023125347"><svg class="icon" aria-hidden="true" focusable="false"><use href="/demo/cafe/assets/img/icons.svg#phone"></use></svg><span>030 23125 347</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><svg class="icon i-open" aria-hidden="true" focusable="false"><use href="/demo/cafe/assets/img/icons.svg#list"></use></svg><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="/demo/cafe/assets/img/icons.svg#x"></use></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Hauptmenü mobil">
+    <ul><li><a href="/demo/cafe/cafe.html">Das Café</a></li><li><a href="/demo/cafe/karte.html" aria-current="page">Speisekarte</a></li><li><a href="/demo/cafe/torten.html">Torten</a></li><li><a href="/demo/cafe/atelier.html">Atelier</a></li><li><a href="/demo/cafe/anfahrt.html">Anfahrt</a></li></ul>
+    <p class="mobile-hours">Mi bis Fr 12 bis 18 Uhr, Sa und So 10 bis 18 Uhr</p>
+  </nav>
+</header>
+<main id="inhalt">
+
+<div class="page-head"><div class="wrap"><h1>Speisekarte</h1><p class="lead">Alle Preise inklusive Mehrwertsteuer. Suchen Sie einfach, was Sie mögen, oder filtern Sie nach heiß, kalt oder vegan.</p></div></div>
+<div class="wrap karte-werkzeug">
+  <div class="suche">
+    <label for="karte-suche">In der Karte suchen</label>
+    <div class="suche-feld"><svg class="icon" aria-hidden="true" focusable="false"><use href="/demo/cafe/assets/img/icons.svg#magnifying-glass"></use></svg><input id="karte-suche" type="search" placeholder="zum Beispiel Chai oder Eis" autocomplete="off"></div>
+  </div>
+  <div class="filter" role="group" aria-label="Filter"><ul><li><button type="button" class="chip" data-filter="heiss" aria-pressed="false">Heiß</button></li><li><button type="button" class="chip" data-filter="kalt" aria-pressed="false">Kalt</button></li><li><button type="button" class="chip" data-filter="vegan" aria-pressed="false">Vegan</button></li><li><button type="button" class="chip" data-filter="kinder" aria-pressed="false">Für Kinder</button></li><li><button type="button" class="chip" data-filter="ohne-alkohol" aria-pressed="false">Ohne Alkohol</button></li></ul></div>
+  <p class="treffer" aria-live="polite" data-treffer></p>
+</div>
+<nav class="wrap jump" aria-label="Bereiche der Speisekarte"><ul><li><a href="#kaffee">Kaffee</a></li><li><a href="#kakao">Kakao und Chai</a></li><li><a href="#tee">Tee</a></li><li><a href="#kuchen">Kuchen und Torten</a></li><li><a href="#herzhaft">Herzhaft</a></li><li><a href="#kalt">Kalte Getränke</a></li><li><a href="#wein">Wein und Bier</a></li></ul></nav>
+<div class="wrap"><div class="menu-card"><div class="ornament" aria-hidden="true"><span class="emblem" aria-hidden="true"></span></div><div class="menu"><section class="m-cat" id="kaffee" aria-labelledby="h-kaffee"><h2 id="h-kaffee">Kaffee</h2><ul><li data-such="filterkaffee tasse" data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Filterkaffee<span class="m-size">, Tasse</span></span><span class="m-price">2,60 €</span></span></li><li data-such="filterkaffee kännchen" data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Filterkaffee<span class="m-size">, Kännchen</span></span><span class="m-price">4,80 €</span></span></li><li data-such="espresso " data-tags="heiss ohne-alkohol vegan"><span class="m-row"><span class="m-name">Espresso</span><span class="m-price">2,20 €</span></span></li><li data-such="doppelter espresso " data-tags="heiss ohne-alkohol vegan"><span class="m-row"><span class="m-name">Doppelter Espresso</span><span class="m-price">3,20 €</span></span></li><li data-such="cappuccino " data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Cappuccino</span><span class="m-price">3,60 €</span></span></li><li data-such="milchkaffee große schale" data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Milchkaffee<span class="m-size">, große Schale</span></span><span class="m-price">3,90 €</span></span></li><li data-such="latte macchiato " data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Latte macchiato</span><span class="m-price">4,10 €</span></span></li><li data-such="flat white " data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Flat White</span><span class="m-price">4,20 €</span></span></li><li class="m-note">Alle Milchgetränke auch mit Hafermilch, ohne Aufpreis.</li></ul></section><section class="m-cat" id="kakao" aria-labelledby="h-kakao"><h2 id="h-kakao">Kakao und Chai</h2><ul><li data-such="heiße schokolade mit sahne" data-tags="heiss kinder ohne-alkohol"><span class="m-row"><span class="m-name">Heiße Schokolade<span class="m-size">, mit Sahne</span></span><span class="m-price">3,90 €</span></span></li><li data-such="kinderkakao kleine tasse" data-tags="heiss kinder ohne-alkohol"><span class="m-row"><span class="m-name">Kinderkakao<span class="m-size">, kleine Tasse</span></span><span class="m-price">2,40 €</span></span></li><li data-such="chai latte gewürztee mit milch" data-tags="heiss ohne-alkohol vegan vegan-moeglich"><span class="m-row"><span class="m-name">Chai Latte<span class="m-size">, Gewürztee mit Milch</span></span><span class="m-price">4,20 €</span></span></li></ul></section><section class="m-cat" id="tee" aria-labelledby="h-tee"><h2 id="h-tee">Tee</h2><ul><li data-such="loser tee kanne (0,4 l)" data-tags="heiss ohne-alkohol vegan"><span class="m-row"><span class="m-name">Loser Tee<span class="m-size">, Kanne (0,4 l)</span></span><span class="m-price">4,40 €</span></span></li><li class="m-tea" data-such="schwarz darjeeling, earl grey" data-tags="heiss vegan ohne-alkohol"><span class="m-name">Schwarz</span><span class="m-info">Darjeeling, Earl Grey</span></li><li class="m-tea" data-such="grün sencha, jasmin" data-tags="heiss vegan ohne-alkohol"><span class="m-name">Grün</span><span class="m-info">Sencha, Jasmin</span></li><li class="m-tea" data-such="kräuter pfefferminze, ingwer-zitrone" data-tags="heiss vegan ohne-alkohol"><span class="m-name">Kräuter</span><span class="m-info">Pfefferminze, Ingwer-Zitrone</span></li><li class="m-tea" data-such="rooibos vanille" data-tags="heiss vegan ohne-alkohol"><span class="m-name">Rooibos</span><span class="m-info">Vanille</span></li></ul></section><section class="m-cat" id="kuchen" aria-labelledby="h-kuchen"><h2 id="h-kuchen">Kuchen und Torten</h2><ul><li class="m-note">Was heute in der Vitrine steht, sehen Sie auf der Startseite.</li><li data-such="stück torte " data-tags="kinder ohne-alkohol"><span class="m-row"><span class="m-name">Stück Torte</span><span class="m-price">4,50 €</span></span></li><li data-such="stück blechkuchen " data-tags="kinder ohne-alkohol"><span class="m-row"><span class="m-name">Stück Blechkuchen</span><span class="m-price">3,40 €</span></span></li><li data-such="portion sahne " data-tags="ohne-alkohol"><span class="m-row"><span class="m-name">Portion Sahne</span><span class="m-price">0,90 €</span></span></li><li data-such="vegane torte nach tagesangebot" data-tags="ohne-alkohol vegan"><span class="m-row"><span class="m-name">Vegane Torte<span class="m-size">, nach Tagesangebot</span></span><span class="m-price">4,80 €</span></span><span class="m-mark">vegan</span></li></ul></section><section class="m-cat" id="herzhaft" aria-labelledby="h-herzhaft"><h2 id="h-herzhaft">Herzhaft</h2><ul><li data-such="quiche des tages mit kleinem salat" data-tags="ohne-alkohol vegetarisch"><span class="m-row"><span class="m-name">Quiche des Tages<span class="m-size">, mit kleinem Salat</span></span><span class="m-price">7,90 €</span></span><span class="m-mark">vegetarisch</span></li><li data-such="kürbissuppe mit brot, oktober bis märz" data-tags="heiss ohne-alkohol vegan"><span class="m-row"><span class="m-name">Kürbissuppe</span><span class="m-price">6,50 €</span></span><span class="m-info">mit Brot, Oktober bis März</span><span class="m-mark">vegan</span></li><li data-such="brezel mit butter" data-tags="kinder ohne-alkohol vegetarisch"><span class="m-row"><span class="m-name">Brezel<span class="m-size">, mit Butter</span></span><span class="m-price">2,80 €</span></span><span class="m-mark">vegetarisch</span></li></ul></section><section class="m-cat" id="kalt" aria-labelledby="h-kalt"><h2 id="h-kalt">Kalte Getränke</h2><ul><li data-such="hauslimonade zitrone und minze, 0,4 l" data-tags="kalt ohne-alkohol vegan"><span class="m-row"><span class="m-name">Hauslimonade</span><span class="m-price">4,20 €</span></span><span class="m-info">Zitrone und Minze, 0,4 l</span></li><li data-such="rhabarberschorle 0,3 l" data-tags="kalt kinder ohne-alkohol vegan"><span class="m-row"><span class="m-name">Rhabarberschorle<span class="m-size">, 0,3 l</span></span><span class="m-price">3,40 €</span></span></li><li data-such="apfelschorle 0,3 l" data-tags="kalt kinder ohne-alkohol vegan"><span class="m-row"><span class="m-name">Apfelschorle<span class="m-size">, 0,3 l</span></span><span class="m-price">3,20 €</span></span></li><li data-such="mineralwasser 0,25 l" data-tags="kalt kinder ohne-alkohol vegan"><span class="m-row"><span class="m-name">Mineralwasser<span class="m-size">, 0,25 l</span></span><span class="m-price">2,60 €</span></span></li><li data-such="espresso tonic auf eis" data-tags="kalt ohne-alkohol vegan"><span class="m-row"><span class="m-name">Espresso Tonic<span class="m-size">, auf Eis</span></span><span class="m-price">4,60 €</span></span></li><li data-such="eiskaffee mit vanilleeis und sahne" data-tags="kalt ohne-alkohol"><span class="m-row"><span class="m-name">Eiskaffee</span><span class="m-price">4,90 €</span></span><span class="m-info">mit Vanilleeis und Sahne</span></li></ul></section><section class="m-cat" id="wein" aria-labelledby="h-wein"><h2 id="h-wein">Wein und Bier</h2><ul><li data-such="weißwein grauburgunder, 0,2 l" data-tags="alkohol kalt vegan"><span class="m-row"><span class="m-name">Weißwein<span class="m-size">, Grauburgunder, 0,2 l</span></span><span class="m-price">5,60 €</span></span></li><li data-such="rosé 0,2 l" data-tags="alkohol kalt vegan"><span class="m-row"><span class="m-name">Rosé<span class="m-size">, 0,2 l</span></span><span class="m-price">5,60 €</span></span></li><li data-such="prosecco 0,1 l" data-tags="alkohol kalt"><span class="m-row"><span class="m-name">Prosecco<span class="m-size">, 0,1 l</span></span><span class="m-price">4,90 €</span></span></li><li data-such="pils 0,33 l" data-tags="alkohol kalt vegan"><span class="m-row"><span class="m-name">Pils<span class="m-size">, 0,33 l</span></span><span class="m-price">3,80 €</span></span></li><li data-such="alkoholfreies bier 0,33 l" data-tags="kalt ohne-alkohol vegan"><span class="m-row"><span class="m-name">Alkoholfreies Bier<span class="m-size">, 0,33 l</span></span><span class="m-price">3,60 €</span></span></li></ul></section></div>
+  <p class="keine-treffer" hidden data-keine>Dazu haben wir leider nichts auf der Karte. Fragen Sie trotzdem, oft geht mehr, als draufsteht.</p>
+</div></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-main">
+      <p class="foot-brand"><span class="emblem" aria-hidden="true"></span><span class="foot-name">Café Staffelei</span></p>
+      <address>Seglerweg 7<br>12557 Berlin-Köpenick<br>Telefon <a class="tel" href="tel:+493023125347">030 23125 347</a></address>
+    </div>
+    <div>
+      <p class="foot-head">Öffnungszeiten</p>
+      <p>Mi bis Fr 12 bis 18 Uhr<br>Sa und So 10 bis 18 Uhr</p>
+      <p class="foot-note">Montag und Dienstag Ruhetag</p>
+    </div>
+    <nav aria-label="Fußzeile"><ul><li><a href="/demo/cafe/cafe.html">Das Café</a></li><li><a href="/demo/cafe/karte.html">Speisekarte</a></li><li><a href="/demo/cafe/torten.html">Torten</a></li><li><a href="/demo/cafe/atelier.html">Atelier</a></li><li><a href="/demo/cafe/anfahrt.html">Anfahrt</a></li></ul></nav>
+    <div class="foot-legal">
+      <ul><li><a href="/demo/cafe/impressum.html">Impressum</a></li><li><a href="/demo/cafe/datenschutz.html">Datenschutz</a></li></ul>
+    </div>
+  </div>
+  <p class="wrap foot-demo">Beispiel-Website, der Betrieb ist frei erfunden.</p>
+</footer>
+<script src="/demo/cafe/assets/js/main.js?v=1" defer></script>
+</body>
+</html>

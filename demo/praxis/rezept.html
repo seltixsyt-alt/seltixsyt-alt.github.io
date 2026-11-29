@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de" class="ohne-js" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/demo/_vorfuehrung.css">
+<script src="/demo/_vorfuehrung.js"></script>
+<title>Rezept bestellen | Hausarztpraxis Lindenkamp (Beispiel) (Vorführung)</title>
+<meta name="description" content="Beispiel-Website: Folgerezept und Überweisung online bestellen, mit Rechenfrage statt Captcha und ohne Konto. Oder über die Rezeptleitung.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#152420" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/demo/praxis/assets/fonts/sourcesans3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=4">
+<link rel="icon" href="/demo/praxis/favicon.ico" sizes="any">
+<link rel="icon" href="/demo/praxis/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/demo/praxis/apple-touch-icon.png">
+<script src="/demo/praxis/assets/js/praxis.js?v=4" defer></script>
+</head>
+<body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-innen">
+    <a class="marke" href="/demo/praxis/"><img src="/demo/praxis/assets/img/zeichen.svg" width="46" height="46" alt=""><span class="marke-name"><strong>Lindenkamp</strong> <span>Hausarztpraxis in Norderstedt</span></span></a>
+    <a class="kopf-anruf" href="tel:+494066969310" aria-label="040 66969 310 anrufen"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg><span class="anruf-text">040 66969 310</span></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation"><svg class="sym auf" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#list"></use></svg><svg class="sym zu" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#x"></use></svg>Menü</button>
+    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/sprechzeiten.html">Sprechzeiten</a></li><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/neu-bei-uns.html">Neu bei uns</a></li><li><a href="/demo/praxis/team.html">Team</a></li><li><a href="/demo/praxis/anfahrt.html">Anfahrt</a></li><li><a href="/demo/praxis/rezept.html" aria-current="page">Rezept bestellen</a></li></ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="seitenkopf"><div class="wrap"><p class="krumen"><a href="/demo/praxis/">Start</a> / Rezept oder Überweisung bestellen</p><h1>Rezept oder Überweisung bestellen</h1><p>Für Medikamente, die Sie dauerhaft nehmen, und für Überweisungen, die wir schon besprochen haben. Oder rund um die Uhr über die Rezeptleitung 040 66969 311.</p></div></section>
+<section class="abschnitt">
+  <div class="wrap rezept-raster">
+    <form class="formular" id="bestellung" action="/demo/praxis/anfrage-rezept.php" method="post" novalidate data-telefon="040 66969 311">
+      <p class="meldung" id="meldung" tabindex="-1" role="status" hidden></p>
+      <noscript><p class="meldung ist-fehler">Das Formular braucht JavaScript. Ohne JavaScript bestellen Sie bitte über die Rezeptleitung 040 66969 311.</p></noscript>
+      <fieldset>
+        <legend>Wer bestellt?</legend>
+        <div class="zwei-felder">
+          <div class="feld"><label for="vorname">Vorname</label><input type="text" id="vorname" name="vorname" autocomplete="given-name" required maxlength="80"></div>
+          <div class="feld"><label for="nachname">Nachname</label><input type="text" id="nachname" name="nachname" autocomplete="family-name" required maxlength="80"></div>
+          <div class="feld"><label for="geburtsdatum">Geburtsdatum</label><input type="text" id="geburtsdatum" name="geburtsdatum" inputmode="numeric" autocomplete="bday" required maxlength="10" aria-describedby="geburt-hilfe" data-hilfe="geburt-hilfe"><p class="hilfe" id="geburt-hilfe">Als Tag.Monat.Jahr, zum Beispiel 04.09.1958</p></div>
+          <div class="feld"><label for="telefon">Telefon für Rückfragen</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" required maxlength="30"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Was brauchen Sie?</legend>
+        <div class="wahl">
+          <label><input type="radio" name="art" value="rezept" required><span>Folgerezept</span></label>
+          <label><input type="radio" name="art" value="ueberweisung"><span>Überweisung</span></label>
+          <label><input type="radio" name="art" value="beides"><span>Beides</span></label>
+        </div>
+        <div class="feld abstand-oben"><label for="medikamente">Medikamente</label><textarea id="medikamente" name="medikamente" rows="4" maxlength="1500" aria-describedby="med-hilfe" data-hilfe="med-hilfe"></textarea><p class="hilfe" id="med-hilfe">Name, Stärke und Packungsgröße, so wie es auf der Packung steht.</p></div>
+        <div class="feld"><label for="ueberweisung">Überweisung an</label><textarea id="ueberweisung" name="ueberweisung" rows="3" maxlength="1500" aria-describedby="ueb-hilfe" data-hilfe="ueb-hilfe"></textarea><p class="hilfe" id="ueb-hilfe">Fachrichtung oder Praxis, zum Beispiel Augenarzt.</p></div>
+      </fieldset>
+      <div class="honigtopf" aria-hidden="true"><label for="webseite">Dieses Feld bitte leer lassen</label><input type="text" id="webseite" name="webseite" tabindex="-1" autocomplete="off"></div>
+      <div class="feld">
+        <label for="antwort" id="frage">Rechenfrage wird geladen …</label>
+        <input type="text" id="antwort" name="antwort" inputmode="numeric" autocomplete="off" required maxlength="3">
+        <input type="hidden" name="pruefschein" value="">
+      </div>
+      <div class="einwilligung">
+        <label><input type="checkbox" name="einwilligung" value="ja" required><span>Ich bin einverstanden, dass die Praxis meine Angaben einschließlich der Gesundheitsdaten verarbeitet, um meine Bestellung zu bearbeiten. Ich kann das jederzeit widerrufen. Mehr in der <a href="/demo/praxis/datenschutz.html#rezept">Datenschutzerklärung</a>.</span></label>
+      </div>
+      <button class="knopf knopf-voll" type="submit" id="absenden">Bestellung absenden</button>
+    </form>
+    <aside class="rezept-info" aria-labelledby="info-titel">
+      <h2 id="info-titel">Gut zu wissen</h2>
+      <ul class="liste-schlicht">
+        <li>Rezepte kommen als E-Rezept auf Ihre Versichertenkarte. Sie lösen es in jeder Apotheke ein.</li>
+        <li>Was bis 11 Uhr bestellt wird, ist meist am nächsten Werktag fertig.</li>
+        <li>Waren Sie in diesem Quartal noch nicht bei uns, stecken Sie Ihre Karte bitte einmal an der Anmeldung ein.</li>
+        <li>Neue Medikamente verschreiben wir nur nach einem Gespräch.</li>
+        <li>Wir antworten nicht per E-Mail. Bei Fragen rufen wir Sie an.</li>
+      </ul>
+      <p>Lieber am Telefon? Rezeptleitung <a href="tel:+494066969311">040 66969 311</a>, rund um die Uhr.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="/demo/praxis/assets/img/logo-hell.svg" width="260" height="64" alt="Hausarztpraxis Lindenkamp">
+        <p>Lindenkamp 14<br>22844 Norderstedt</p>
+      </div>
+      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li>E-Mail <a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a><br>bitte ohne Gesundheitsdaten</li></ul></div>
+      <div><h2>Sprechzeiten</h2><ul><li>Mo 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Di 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Mi 7:30 bis 13 Uhr</li><li>Do 7:30 bis 12:30, 14:30 bis 19 Uhr</li><li>Fr 7:30 bis 12 Uhr</li></ul></div>
+      <div><h2>Seiten</h2><ul><li><a href="/demo/praxis/rezept.html">Rezept bestellen</a></li><li><a href="/demo/praxis/anfahrt.html#barrierefrei">Barrierefreiheit</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
+    </div>
+    <p class="fuss-beispiel">Beispiel-Website, die Praxis ist frei erfunden.</p>
+  </div>
+</footer>
+</body>
+</html>
