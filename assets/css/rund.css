@@ -107,3 +107,24 @@ main { display: flow-root; }
 @media (max-width: 640px) { .kopf::after, .fortschritt, .fortschritt-haken { display: none; } }
 /* Spur mit festem hellem Grund und leichtem Schatten, damit dahinter kein Text durchscheint */
 .kopf::after { background: var(--grund); box-shadow: 0 0 0 1px rgba(43, 46, 53, 0.08), 0 4px 10px -4px rgba(43, 46, 53, 0.35); }
+
+/* Kopfzeile und Handy-Leiste ganz rund (30.11.2026, fünfter Durchgang): Knöpfe als Pillen,
+   am Handy Logo und Menü weiter weg vom Bogen der Pille */
+.kopf .knopf, .menue-knopf { border-radius: 999px; }
+@media (max-width: 640px) {
+  .kopf .wrap { padding-inline: 20px 14px; gap: 14px; }
+  .menue-knopf { padding-inline: 0.95rem; }
+}
+@media (max-width: 380px) {
+  .kopf .wrap { padding-inline: 18px 12px; gap: 12px; }
+  .menue-knopf { width: 46px; min-width: 46px; height: 46px; padding: 0; }
+}
+@media (max-width: 640px) {
+  .handy-leiste { border-radius: 999px; padding: 6px; }
+  .handy-leiste a { border-radius: 999px; }
+}
+@media (max-width: 640px) {
+  .kopf .wrap { padding-inline: 22px 18px; gap: 12px; }
+  .menue-knopf { padding-inline: 0.8rem; }
+}
+@media (max-width: 380px) { .kopf .wrap { padding-inline: 18px 14px; } .menue-knopf { padding: 0; } }
