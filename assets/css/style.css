@@ -1139,3 +1139,165 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .ratgeber-artikel > .ratgeber-kasten p { margin-top: var(--s2); }
 .ratgeber-kasten-knoepfe { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4) !important; }
 .ratgeber-artikel h2 { scroll-margin-top: calc(var(--kopf) + 1.5rem); }
+/* Versteckte Vorlesetexte bleiben im scrollenden Tabellenkasten (sonst wird die Seite bei 320 px breiter) */
+.tabelle-rollen { position: relative; }
+
+
+/* =====================================================================
+   Handy und Maßband nachgebessert (30.11.2026)
+   ===================================================================== */
+/* Bildschirm-Maßband: eigene Zeile für den Hinweis, Zahlen unten, nichts wird abgeschnitten */
+.massband { height: 76px; }
+.massband li { bottom: 8px; }
+.massband li::before { height: 14px; bottom: auto; top: -50px; }
+.massband .ihr-bildschirm span { left: 0; right: auto; top: 27px; padding: 3px 12px; font-size: 0.8125rem; line-height: 1.3; box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.4); }
+@media (max-width: 640px) { .massband .m1280 { transform: translateX(-60%); } }
+
+/* Fortschritt oben: das Band wird aufgedeckt statt gestreckt, die Striche behalten ihren Abstand */
+.fortschritt { transform: none; clip-path: inset(0 100% 0 0); border-radius: 3px;
+  background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 1.5px 40px), repeating-linear-gradient(to right, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px 8px);
+  background-size: 100% 100%, 100% 55%; background-repeat: no-repeat; }
+@supports (animation-timeline: scroll()) {
+  .fortschritt { animation: band-aufdecken linear both; animation-timeline: scroll(root block); }
+  @keyframes band-aufdecken { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+
+/* Paket-Vergleich: am Rechner als Tabelle, am Handy als Karten pro Paket */
+.vergleich-karten { display: none; list-style: none; margin: var(--s4) 0 0; padding: 0; gap: var(--s3); }
+.vergleich-karte { padding: var(--s5); border-radius: 18px; background: var(--grund); }
+.vergleich-karte h4 { font-size: 1.15rem; font-weight: 600; }
+.vergleich-karte dl { margin: var(--s3) 0 0; display: grid; gap: 0; }
+.vergleich-karte dl div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s3); padding: 9px 0; border-top: 1px solid var(--linie); font-size: 0.9375rem; }
+.vergleich-karte dt { color: var(--grau); }
+.vergleich-karte dd { margin: 0; color: var(--text); }
+.vergleich-karte dl div:last-child dd { font-weight: 600; }
+.vergleich-karte .ja .icon { width: 20px; height: 20px; color: var(--ok); }
+@media (max-width: 760px) {
+  .tabelle-rollen { display: none; }
+  .vergleich-karten { display: grid; }
+}
+/* Der Haken endet über der Zahlenreihe, damit er keine Zahl verdeckt */
+.massband .ihr-bildschirm { bottom: 26px; border-radius: 0 0 3px 3px; }
+/* Zwischen Handy und Rechner stehen 320 und 390 zu dicht, dann nur 320 zeigen */
+@media (min-width: 641px) and (max-width: 1000px) { .massband .m390 { display: none; } }
+
+/* Alle Lineale werden aufgedeckt statt gestreckt: die Striche haben von Anfang an ihren festen Abstand (30.11.2026) */
+@keyframes lineal-ziehen { from { clip-path: inset(-2px 100% -2px 0); } to { clip-path: inset(-2px 0 -2px 0); } }
+/* Der Haken unter den Überschriften wandert mit dem Ende des Bandes mit, statt allein am Ende zu warten */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .abschnitt > .wrap > h2::before, .ablauf-kopf h2::before, .ich h2::before { animation: haken-ueberschrift linear both; animation-timeline: --ueberschrift; animation-range: entry 100% cover 45%; }
+    @keyframes haken-ueberschrift { from { right: 100%; } to { right: -4px; } }
+  }
+}
+
+/* Kennzahlen: alle Kacheln mit gleichem Innenabstand, am Handy untereinander in voller Breite */
+.zahlen div:nth-child(n) { padding: var(--s5); }
+@media (max-width: 560px) {
+  .zahlen { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .zahlen div:nth-child(n) { padding: var(--s4) var(--s5) var(--s5); }
+  .zahlen dd { font-size: 2.2rem; }
+}
+/* Unsichtbare Überschrift (nur für Vorleseprogramme) macht keinen Abstand */
+.abschnitt h2.sr, .ich h2.sr { margin: 0; }
+.ich h2.sr + .gross { margin-top: 0; }
+
+/* =====================================================================
+   Kopfbereich und Handy-Startseite (30.11.2026, dritter Durchgang)
+   ===================================================================== */
+/* "Websites für" in Graphit, "Ihren Betrieb" in einem klaren, ruhigen Blau, damit beides zu unterscheiden ist */
+.held h1 { color: #3a3f47; }
+.held .wechsel { color: #2d6a99; }
+/* Jede Branche in Schrift, Stärke und Farbe ihrer Beispiel-Website (Werte aus den Seiten gemessen) */
+.wechsel-wort.w-tischlerei { font-family: "W Hanken", "Segoe UI", sans-serif; font-weight: 760; color: #ee5a24; letter-spacing: -0.028em; }
+.wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 500; color: #3d6a4b; letter-spacing: -0.01em; }
+.wechsel-wort.w-fahrschule { font-family: "W Jakarta", "Segoe UI", sans-serif; font-weight: 800; color: #e3007a; letter-spacing: -0.022em; }
+.wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #6e0a16; letter-spacing: -0.01em; }
+.wechsel-wort.w-praxis { font-family: "W Source", "Segoe UI", sans-serif; font-weight: 750; color: #1f4d40; letter-spacing: -0.015em; }
+
+/* Handy im Kopfbereich etwas tiefer und weiter rechts */
+.held-geraete { padding-bottom: 13%; }
+.held-bild .handy { bottom: -2%; right: -3%; }
+
+@media (max-width: 700px) {
+  /* Am Handy: Überschrift, dann gleich Rechner und Handy, danach Text und Knöpfe */
+  .held .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .held .wrap > div:first-child { display: contents; }
+  .held h1 { order: 1; }
+  .held-bild { order: 2; padding-top: 0; margin-top: var(--s4); }
+  .held .unter { order: 3; margin-top: var(--s5); }
+  .held .aktionen { order: 4; }
+  .held .held-preis { order: 5; }
+  .held-bild .bemassung.oben { display: none; }
+  .held-bild .handy { right: 1%; bottom: 0; }
+  .held-geraete { padding-bottom: 14%; }
+  .held-bild figcaption { min-height: 0; padding-right: 0; font-size: 0.8125rem; }
+  .held { padding-top: 2.25rem; }
+}
+
+@media (max-width: 640px) {
+  /* Startseite am Handy ruhiger: Spielereien und lange Erklärtexte weg, das Wesentliche bleibt */
+  .held + .massband, .laufband { display: none; }
+  .weg-text { display: none; }
+  .funktion-schritte, .funktion-link { display: none; }
+  .standards { gap: 0; }
+  .standards dd { display: none; }
+  .standards > div { padding: 14px 0; border-top: 1px solid var(--linie); background: none; border-radius: 0; }
+  .standards > div:first-child { border-top: 0; }
+  .standards dt { display: flex; gap: 10px; align-items: baseline; font-size: 1rem; }
+  .standards dt::before { content: ""; flex: none; width: 4px; height: 14px; border-radius: 2px; background: var(--koralle); transform: translateY(2px); }
+}
+/* Bildunterschrift im Kopfbereich hat immer Platz für drei Zeilen, damit beim Wechsel nichts springt */
+@media (max-width: 700px) { .held-bild figcaption { line-height: 1.6; min-height: 4.8em; } }
+
+/* =====================================================================
+   Leistungen am Handy (30.11.2026, vierter Durchgang)
+   ===================================================================== */
+/* Paket-Vergleich: am Handy und Tablet ein einziger ruhiger Block, die breite Tabelle erst ab 981 px */
+.vergleich-handy { display: none; }
+@media (max-width: 980px) {
+  .tabelle-rollen { display: none; }
+  .vergleich-karten { display: none !important; }
+  .vergleich-handy { display: block; margin-top: var(--s4); padding: var(--s5); border-radius: 20px; background: var(--grund); }
+  .vh-pakete { list-style: none; margin: 0; padding: 0; }
+  .vh-pakete li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); padding: 12px 0; border-top: 1px solid var(--linie); }
+  .vh-pakete li:first-child { border-top: 0; padding-top: 0; }
+  .vh-name { font-weight: 600; }
+  .vh-umfang { grid-column: 1; color: var(--grau); font-size: 0.9375rem; }
+  .vh-preis { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; color: var(--akzent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vh-titel { margin-top: var(--s5); padding-top: var(--s4); border-top: 2px solid var(--linie); font-weight: 600; }
+  .vh-immer { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: 10px; }
+  .vh-immer li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 0.9375rem; line-height: 1.45; }
+  .vh-immer .icon { width: 20px; height: 20px; color: var(--ok); }
+  .vh-hinweis { margin-top: var(--s4); font-size: 0.875rem; color: var(--grau); }
+}
+
+/* Farbwelten am Handy: Branchen in einer Zeile zum Wischen, Farbwelten als einrastende Karten, die mittlere ist gewählt */
+.fw-steuerung { display: none; }
+@media (max-width: 1000px) {
+  .branche-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--rand) * -0.5); padding: 2px calc(var(--rand) * 0.5) 6px; scrollbar-width: none; }
+  .branche-chips::-webkit-scrollbar { display: none; }
+  .branche-chips li { flex: none; scroll-snap-align: start; }
+  .fw-liste { gap: 12px; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .fw-liste::-webkit-scrollbar { display: none; }
+  .fw-liste.wischen { padding-inline: calc(50% - min(36vw, 140px)); }
+  .fw-liste.wischen .fw-wahl { flex: 0 0 min(72vw, 280px); scroll-snap-align: center; }
+  .fw-liste.wischen .fw-wahl > span { border-radius: 16px; padding: var(--s4) var(--s5); transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease; }
+  .fw-liste.wischen .fw-wahl input:not(:checked) + span { transform: scale(0.94); }
+  .fw-liste.wischen .fw-farben { height: 34px; border-radius: 8px; overflow: hidden; }
+  .fw-liste.wischen .fw-alle-zeile { flex: 0 0 auto; align-self: center; scroll-snap-align: center; }
+  .fw-steuerung { display: flex; align-items: center; justify-content: center; gap: var(--s4); margin: var(--s3) 0 var(--s5); }
+  .fw-steuerung button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linie); border-radius: 50%; background: var(--grund); color: var(--text); cursor: pointer; }
+  .fw-steuerung button:disabled { opacity: 0.35; cursor: default; }
+  .fw-steuerung .icon { width: 20px; height: 20px; }
+  .fw-steuerung output { min-width: 9ch; text-align: center; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .farb-vorschau { border-radius: 16px; }
+}
+@media (max-width: 1000px) and (prefers-reduced-motion: reduce) { .fw-liste.wischen .fw-wahl > span { transition: none; } }
+.fw-steuerung[hidden] { display: none !important; }
+.fw-zurueck .icon { transform: rotate(180deg); }
+
+/* Nie breiter als der Bildschirm: nichts steht seitlich über, deshalb lässt sich am Handy nicht herauszoomen.
+   clip statt hidden, damit die Kopfzeile weiter mitläuft (sticky). Hineinzoomen bleibt erlaubt. */
+html, body { overflow-x: clip; max-width: 100%; }
+img, svg, video, iframe { max-width: 100%; }

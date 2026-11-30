@@ -43,12 +43,22 @@
     if (!marke) return;
     function zeigen() {
       var b = window.innerWidth;
+      var breite = band.clientWidth;
+      var x = Math.round(Math.min(1, b / 1600) * breite - 3);
       /* nur transform bewegen, keine Breite animieren */
-      marke.style.transform = "translateX(" + Math.round(Math.min(1, b / 1600) * band.clientWidth - 3) + "px)";
+      marke.style.transform = "translateX(" + x + "px)";
       text.textContent = "Ihr Bildschirm: " + b + " px";
+      /* Hinweis links vom Haken, wenn Platz ist, sonst rechts, nie über den Rand hinaus */
+      var w = text.offsetWidth, rand = 14, abstand = 10, links;
+      if (x - abstand - w >= rand) links = x - abstand - w;
+      else if (x + abstand + w <= breite - rand) links = x + abstand;
+      else links = Math.max(rand, Math.min(breite - rand - w, x - w / 2));
+      text.style.transform = "translateX(" + Math.round(links - x) + "px)";
     }
     /* erst im nächsten Bild messen, damit das Lesen der Breite keine zusätzliche Layout-Runde beim Laden erzwingt */
-    requestAnimationFrame(function () { zeigen(); band.classList.add("aktiv"); });
+    requestAnimationFrame(function () { band.classList.add("aktiv"); zeigen(); });
+    /* Nach dem Laden der Schrift stimmt die Breite des Hinweises erst genau */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeigen);
     var t = null;
     window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(zeigen, 80); });
   });
@@ -993,6 +1003,78 @@
     function setzen() { var c = fw.querySelector('.fw-liste input:checked'); if (c) fw.setAttribute("data-fw", c.value); }
     fw.addEventListener("change", setzen);
     setzen();
+  });
+})();
+
+/* ---------- Farbwelten am Handy: wischen, die Karte in der Mitte ist gewählt, Pfeile und Zähler darunter ---------- */
+(function () {
+  "use strict";
+  if (!window.matchMedia) return;
+  var mq = window.matchMedia("(max-width: 1000px)");
+  var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".farbwelten").forEach(function (fw) {
+    var liste = fw.querySelector(".fw-liste"), st = fw.querySelector(".fw-steuerung");
+    if (!liste || !st) return;
+    var zurueck = st.querySelector(".fw-zurueck"), vor = st.querySelector(".fw-vor"), zaehler = st.querySelector(".fw-zaehler");
+    var an = false, warten = 0, vonHand = false;
+    function sichtbare() {
+      return Array.prototype.filter.call(liste.querySelectorAll(".fw-wahl"), function (k) { return !k.hidden; })
+        .sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+    }
+    function aktiv() { var c = liste.querySelector("input:checked"); return c ? c.closest(".fw-wahl") : null; }
+    function mitte(k, weich) {
+      if (!k) return;
+      var lr = liste.getBoundingClientRect(), kr = k.getBoundingClientRect();
+      liste.scrollTo({ left: liste.scrollLeft + (kr.left + kr.width / 2) - (lr.left + lr.width / 2), behavior: weich && !ruhig ? "smooth" : "auto" });
+    }
+    function anzeigen() {
+      var ks = sichtbare(), i = ks.indexOf(aktiv());
+      zaehler.textContent = (i + 1) + " von " + ks.length;
+      zurueck.disabled = i <= 0;
+      vor.disabled = i < 0 || i >= ks.length - 1;
+    }
+    function waehle(k) {
+      var inp = k && k.querySelector("input");
+      if (!inp || inp.checked) return;
+      inp.checked = true;
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function amNaechsten() {
+      var lr = liste.getBoundingClientRect(), m = lr.left + lr.width / 2, best = null, abstand = Infinity;
+      sichtbare().forEach(function (k) {
+        var r = k.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - m);
+        if (d < abstand) { abstand = d; best = k; }
+      });
+      return best;
+    }
+    function einschalten() {
+      an = mq.matches;
+      liste.classList.toggle("wischen", an);
+      st.hidden = !an;
+      if (an) { anzeigen(); mitte(aktiv(), false); }
+    }
+    liste.addEventListener("scroll", function () {
+      if (!an) return;
+      clearTimeout(warten);
+      warten = setTimeout(function () {
+        var k = amNaechsten();
+        if (k && k !== aktiv()) { vonHand = true; waehle(k); vonHand = false; }
+      }, 120);
+    }, { passive: true });
+    liste.addEventListener("change", function () {
+      if (!an) return;
+      anzeigen();
+      if (!vonHand) mitte(aktiv(), true);
+    });
+    zurueck.addEventListener("click", function () { var ks = sichtbare(), i = ks.indexOf(aktiv()); if (i > 0) waehle(ks[i - 1]); });
+    vor.addEventListener("click", function () { var ks = sichtbare(), i = ks.indexOf(aktiv()); if (i < ks.length - 1) waehle(ks[i + 1]); });
+    /* Die Branchensuche blendet Karten ein und aus: Zähler und Lage nachziehen */
+    if ("MutationObserver" in window) {
+      new MutationObserver(function () { if (an) { anzeigen(); mitte(aktiv(), false); } })
+        .observe(liste, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    }
+    if (mq.addEventListener) mq.addEventListener("change", einschalten);
+    einschalten();
   });
 })();
 

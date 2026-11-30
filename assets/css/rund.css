@@ -1,0 +1,109 @@
+/*
+ * Runder Look (30.11.2026), angelehnt an den Aufbau von denic.de, mit den Farben von DMS.
+ * Seite als ruhiger Grund, alle Bereiche als abgerundete Blöcke mit kleinem Abstand zum Rand,
+ * Navigation als schwebende Pille mit leichtem Schatten, Fuß als dunkler runder Block.
+ * Abschalten: in _build/build.py LOOK = "klassisch" setzen und neu bauen. Dann wird diese Datei
+ * nicht mehr geladen, und alles sieht aus wie vorher.
+ */
+:root {
+  --kante: 12px;             /* Abstand der Blöcke zum Fensterrand und untereinander */
+  --block-rund: 36px;
+  --seite: #ece8e1;          /* Grund hinter den Blöcken */
+  --fuss-grund: #2b2e35;     /* Anthrazit */
+}
+@media (max-width: 640px) { :root { --kante: 8px; --block-rund: 24px; } }
+
+html, body { background: var(--seite); }
+
+/* ---------- Navigation als schwebende Pille ---------- */
+.kopf { top: var(--kante); width: calc(100% - 2 * var(--kante)); max-width: 1400px; margin: var(--kante) auto 0; border: 0; border-radius: 999px; background: var(--grund);
+  box-shadow: 0 10px 15px -3px rgba(43, 46, 53, 0.1), 0 4px 6px -4px rgba(43, 46, 53, 0.1), 0 0 0 1px rgba(43, 46, 53, 0.04); }
+.kopf .wrap { padding-inline: clamp(1rem, 2.4vw, 1.75rem); }
+html { scroll-padding-top: calc(var(--kopf) + 2 * var(--kante) + 1.5rem); }
+/* Maßband-Fortschritt liegt jetzt unten in der Pille, der Haken wandert mit */
+.fortschritt { left: 32px; right: 32px; bottom: 3px; height: 4px; border-radius: 2px; }
+.fortschritt-haken { bottom: 0; height: 10px; left: 32px; transform: none; }
+@supports (animation-timeline: scroll()) {
+  .fortschritt-haken { animation: haken-pille linear both; animation-timeline: scroll(root block); }
+  @keyframes haken-pille { from { left: 30px; } to { left: calc(100% - 36px); } }
+}
+/* Menü am Handy als schwebende Fläche unter der Pille */
+@media (max-width: 1100px) {
+  .nav { inset: calc(var(--kopf) + 2 * var(--kante) + 6px) var(--kante) var(--kante) var(--kante); border: 0; border-radius: var(--block-rund);
+    box-shadow: 0 20px 40px -20px rgba(43, 46, 53, 0.35), 0 0 0 1px rgba(43, 46, 53, 0.05); }
+}
+
+/* ---------- Bereiche als abgerundete Blöcke ---------- */
+main { display: flow-root; }
+.held, .seitenkopf, .abschnitt, .massband, .laufband, .band { margin-inline: var(--kante); margin-top: var(--kante); border-radius: var(--block-rund); }
+.held, .seitenkopf, .abschnitt { background: var(--grund); }
+.abschnitt.flaeche { background: var(--flaeche); }
+.held { margin-top: calc(var(--kante) + 4px); }
+.massband { overflow: hidden; }
+.laufband { overflow: hidden; }
+.band { overflow: hidden; }
+/* Inhalte, die bis an den Rand reichten, bleiben im Block */
+@media (max-width: 900px) { .projekte, .fw-liste { margin-inline: calc(var(--rand) * -0.5); padding-inline: calc(var(--rand) * 0.5); } }
+
+/* ---------- Fuß als dunkler runder Block mit Rand ---------- */
+.fuss { margin: var(--kante); border: 0; border-radius: var(--block-rund); background: var(--fuss-grund); color: rgba(255, 255, 255, 0.88); overflow: hidden; }
+.fuss h2 { color: rgba(255, 255, 255, 0.62); }
+.fuss p, .fuss address, .fuss .zeile, .fuss-zeit { color: rgba(255, 255, 255, 0.74); }
+.fuss a { color: #ffffff; text-decoration-color: rgba(255, 255, 255, 0.45); }
+.fuss a:hover { color: #ffffff; text-decoration-color: #ffffff; }
+.fuss :focus-visible { outline-color: #ffffff; }
+.fuss .zeile { border-top-color: rgba(255, 255, 255, 0.14); }
+.fuss-marke { border-top-color: rgba(255, 255, 255, 0.14); }
+.fuss-wort { color: #3d6580; }
+.fuss-wort::before { background-image: repeating-linear-gradient(to right, #3d6580 0 2px, transparent 2px 40px); }
+@media (max-width: 640px) { .fuss { margin-bottom: calc(var(--kante) + 76px + env(safe-area-inset-bottom)); } body { padding-bottom: 0; } }
+
+/* Handy-Leiste liegt im dunklen Fuß: eigene Farben behalten */
+.fuss .handy-leiste a { color: var(--text); text-decoration: none; }
+.fuss .handy-leiste .handy-leiste-haupt { color: var(--auf-akzent); }
+/* Pille am Handy: etwas weniger Innenabstand, damit "Schließen" Platz hat */
+@media (max-width: 640px) {
+  .kopf .wrap { padding-inline: 10px 8px; gap: 8px; }
+  .menue-knopf { padding-inline: 0.7rem; }
+}
+
+
+/* Fortschritt in der Pille (30.11.2026): helle runde Spur, darauf das Band mit Strichen, Haken in Koralle */
+.kopf::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: 5px; height: 6px; border-radius: 3px; background: rgba(31, 78, 107, 0.1); pointer-events: none; }
+.fortschritt { left: 30px; right: 30px; bottom: 5px; height: 6px; border-radius: 3px; z-index: 1; }
+.fortschritt-haken { bottom: 3px; height: 10px; width: 4px; border-radius: 2px; z-index: 2; }
+@supports (animation-timeline: scroll()) {
+  @keyframes haken-pille { from { left: 28px; } to { left: calc(100% - 32px); } }
+}
+@media (max-width: 640px) {
+  .kopf::after, .fortschritt { left: 22px; right: 22px; bottom: 4px; height: 5px; }
+  .fortschritt-haken { bottom: 2px; height: 9px; }
+  @keyframes haken-pille { from { left: 20px; } to { left: calc(100% - 24px); } }
+}
+
+/* Fortschritt kräftiger und an beiden Enden rund (30.11.2026, zweiter Durchgang) */
+.kopf::after, .fortschritt { bottom: 4px; height: 9px; border-radius: 5px; }
+.fortschritt { background-size: 100% 100%, 100% 50%; }
+.fortschritt-haken { bottom: 2px; height: 13px; width: 5px; border-radius: 3px; }
+@supports (animation-timeline: scroll()) {
+  @keyframes band-aufdecken { from { clip-path: inset(0 100% 0 0 round 5px); } to { clip-path: inset(0 0 0 0 round 5px); } }
+}
+@media (max-width: 640px) {
+  .kopf::after, .fortschritt { bottom: 4px; height: 7px; border-radius: 4px; }
+  .fortschritt-haken { bottom: 2px; height: 11px; width: 4px; }
+}
+
+/* Am Handy etwas weniger Luft oben und unten in den Blöcken, die Ecken geben schon Ruhe */
+@media (max-width: 640px) { .abschnitt { padding-block: 3.25rem; } }
+
+/* Fortschritt hängt jetzt als eigenes schmales Band unter der Pille, statt eng unter Logo und Knöpfen (30.11.2026, dritter Durchgang) */
+.kopf::after, .fortschritt { top: calc(100% + 7px); bottom: auto; left: 56px; right: 56px; height: 7px; border-radius: 4px; }
+.kopf::after { background: #e2ddd5; box-shadow: 0 2px 6px -2px rgba(43, 46, 53, 0.25); }
+.fortschritt-haken { top: calc(100% + 5px); bottom: auto; height: 11px; width: 4px; border-radius: 2px; }
+@supports (animation-timeline: scroll()) {
+  @keyframes haken-pille { from { left: 54px; } to { left: calc(100% - 58px); } }
+}
+/* Am Handy kein Fortschritt, damit oben nichts gedrängt wirkt */
+@media (max-width: 640px) { .kopf::after, .fortschritt, .fortschritt-haken { display: none; } }
+/* Spur mit festem hellem Grund und leichtem Schatten, damit dahinter kein Text durchscheint */
+.kopf::after { background: var(--grund); box-shadow: 0 0 0 1px rgba(43, 46, 53, 0.08), 0 4px 10px -4px rgba(43, 46, 53, 0.35); }
