@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" class="ohne-js" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
+<html lang="de" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.openstreetmap.org; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
@@ -8,79 +8,149 @@
 <link rel="stylesheet" href="/demo/_vorfuehrung.css">
 <script src="/demo/_vorfuehrung.js"></script>
 <title>Hausarztpraxis Lindenkamp in Norderstedt (Beispiel) (Vorführung)</title>
-<meta name="description" content="Beispiel-Website einer erfundenen Hausarztpraxis in Norderstedt: Sprechzeiten mit Jetzt-geöffnet-Anzeige, Rezept online bestellen, Anfahrt und Notfallnummern.">
+<meta name="description" content="Beispiel-Website einer erfundenen Hausarztpraxis in Norderstedt: Jetzt-geöffnet-Anzeige, Rezept und Termin online, Leistungen, Team, Anfahrt und Notfallnummern.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#152420" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/demo/praxis/assets/fonts/sourcesans3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=4">
+<meta name="theme-color" content="#11242f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/demo/praxis/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=6">
 <link rel="icon" href="/demo/praxis/favicon.ico" sizes="any">
 <link rel="icon" href="/demo/praxis/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/demo/praxis/apple-touch-icon.png">
-<script src="/demo/praxis/assets/js/praxis.js?v=4" defer></script>
+<script src="/demo/praxis/assets/js/praxis.js?v=6" defer></script>
 </head>
 <body>
+<div id="praxisdaten" hidden data-woche="[[[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;13:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;19:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;]]]" data-zu="2026-12-24/2027-01-01"></div>
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
+<div class="infoleiste" data-status>
+  <div class="wrap">
+    <p class="infoleiste-status" role="status"><span class="punkt" aria-hidden="true"></span><span data-status-text>Sprechzeiten ab 8 Uhr</span></p>
+    <p class="infoleiste-links"><span>Notruf <a href="tel:+4912">112</a></span><span>Bereitschaftsdienst <a href="tel:+4916117">116117</a></span></p>
+  </div>
+</div>
 <header class="kopf">
   <div class="wrap kopf-innen">
-    <a class="marke" href="/demo/praxis/"><img src="/demo/praxis/assets/img/zeichen.svg" width="46" height="46" alt=""><span class="marke-name"><strong>Lindenkamp</strong> <span>Hausarztpraxis in Norderstedt</span></span></a>
-    <a class="kopf-anruf" href="tel:+494066969310" aria-label="040 66969 310 anrufen"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg><span class="anruf-text">040 66969 310</span></a>
+    <a class="marke" href="/demo/praxis/"><picture><source srcset="/demo/praxis/assets/img/logo-hell.svg" media="(prefers-color-scheme: dark)"><img src="/demo/praxis/assets/img/logo.svg" width="373" height="100" alt="Hausarztpraxis Lindenkamp, zur Startseite"></picture></a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation"><svg class="sym auf" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#list"></use></svg><svg class="sym zu" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#x"></use></svg>Menü</button>
-    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/sprechzeiten.html">Sprechzeiten</a></li><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/neu-bei-uns.html">Neu bei uns</a></li><li><a href="/demo/praxis/team.html">Team</a></li><li><a href="/demo/praxis/anfahrt.html">Anfahrt</a></li><li><a href="/demo/praxis/rezept.html">Rezept bestellen</a></li></ul></nav>
+    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/praxis.html">Praxis und Team</a></li><li><a href="/demo/praxis/patienten.html">Für Patienten</a></li><li><a href="/demo/praxis/kontakt.html">Kontakt und Anfahrt</a></li></ul></nav>
+    <a class="knopf knopf-voll knopf-kopf" href="/demo/praxis/online.html">Rezept und Termin</a>
   </div>
 </header>
 <main id="inhalt">
 
-<section class="start">
-  <div class="wrap start-raster">
-    <div class="schild">
-      <h1>Hausarztpraxis Lindenkamp</h1>
-      <p class="schild-ort"><strong>Lindenkamp 14, Norderstedt</strong>. Dr. Paulsen, Dr. Yilmaz und Team</p>
-      <div class="status" id="status" data-woche="[[[&quot;07:30&quot;, &quot;12:30&quot;], [&quot;14:30&quot;, &quot;18:00&quot;]], [[&quot;07:30&quot;, &quot;12:30&quot;], [&quot;14:30&quot;, &quot;18:00&quot;]], [[&quot;07:30&quot;, &quot;13:00&quot;]], [[&quot;07:30&quot;, &quot;12:30&quot;], [&quot;14:30&quot;, &quot;19:00&quot;]], [[&quot;07:30&quot;, &quot;12:00&quot;]]]" data-zu="2027-07-26/2027-08-06" data-bereitschaft="116117" role="status">
-  <p class="status-zeile"><span class="status-punkt" aria-hidden="true"></span><span>Sprechzeiten heute: siehe unten</span></p>
-  <p class="status-text">Montag bis Freitag ab 7:30 Uhr. Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <a href="tel:116117">116117</a>.</p>
-  <div class="leiste" aria-hidden="true"></div>
-  <ul class="leiste-skala" aria-hidden="true"><li>7</li><li>10</li><li>13</li><li>16</li><li>19 Uhr</li></ul>
-  <p class="leiste-legende" aria-hidden="true"><span></span>geöffnet<span class="jetzt"></span> jetzt</p>
-  <p class="sr leiste-text"></p>
-</div>
+<section class="buehne">
+  <div class="wrap buehne-raster">
+    <div class="buehne-text">
+      <p class="zeile"><span class="blatt" aria-hidden="true"></span>Hausarztpraxis in Norderstedt</p>
+      <h1>Gut aufgehoben, vom ersten Infekt bis ins hohe Alter</h1>
+      <p class="gross">Dr. Paulsen, Dr. Yilmaz und Team betreuen Familien, Berufstätige und ältere Menschen am Lindenkamp. Mit Zeit für Ihre Fragen und kurzen Wegen in der Praxis.</p>
       <div class="knoepfe">
-        <a class="knopf knopf-voll" href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg>040 66969 310 anrufen</a>
-        <a class="knopf knopf-rand" href="/demo/praxis/rezept.html"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg>Rezept bestellen</a>
+        <a class="knopf knopf-voll" href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg>040 66969 310</a>
+        <a class="knopf knopf-rand" href="/demo/praxis/online.html?anliegen=rezept"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg>Rezept bestellen</a>
+        <a class="knopf knopf-rand" href="/demo/praxis/online.html?anliegen=termin"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#calendar-check"></use></svg>Termin anfragen</a>
       </div>
     </div>
-    <figure class="start-bild foto"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/flur-480.webp 480w, /demo/praxis/assets/img/flur-800.webp 800w, /demo/praxis/assets/img/flur.webp 1280w" sizes="(min-width: 860px) 36vw, 100vw"><img src="/demo/praxis/assets/img/flur.jpg" srcset="/demo/praxis/assets/img/flur-480.jpg 480w, /demo/praxis/assets/img/flur-800.jpg 800w, /demo/praxis/assets/img/flur.jpg 1280w" sizes="(min-width: 860px) 36vw, 100vw" width="1280" height="1707" alt="Heller Praxisflur mit Holzboden, am Ende eine Glastür zum Wartezimmer" fetchpriority="high"></picture></figure>
+    <div class="buehne-bilder">
+      <figure class="bogen"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/start-aerztin-480.webp 480w, /demo/praxis/assets/img/start-aerztin-720.webp 720w, /demo/praxis/assets/img/start-aerztin.webp 1100w" sizes="(min-width: 900px) 34vw, 90vw"><img src="/demo/praxis/assets/img/start-aerztin.jpg" srcset="/demo/praxis/assets/img/start-aerztin-480.jpg 480w, /demo/praxis/assets/img/start-aerztin-720.jpg 720w, /demo/praxis/assets/img/start-aerztin.jpg 1100w" sizes="(min-width: 900px) 34vw, 90vw" width="1100" height="1375" alt="Ärztin im weißen Kittel hält ein Stethoskop" fetchpriority="high"></picture></figure>
+      <figure class="buehne-klein"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/zuwendung-560.webp 560w, /demo/praxis/assets/img/zuwendung-900.webp 900w, /demo/praxis/assets/img/zuwendung.webp 1400w" sizes="(min-width: 900px) 20vw, 50vw"><img src="/demo/praxis/assets/img/zuwendung.jpg" srcset="/demo/praxis/assets/img/zuwendung-560.jpg 560w, /demo/praxis/assets/img/zuwendung-900.jpg 900w, /demo/praxis/assets/img/zuwendung.jpg 1400w" sizes="(min-width: 900px) 20vw, 50vw" width="1400" height="933" alt="Eine Hand liegt beruhigend auf dem Arm einer Patientin" loading="lazy" decoding="async"></picture></figure>
+    </div>
   </div>
 </section>
 
-<section class="hinweis-bereich" aria-label="Aktueller Hinweis">
-  <div class="wrap"><div class="hinweis" data-bis="2027-08-07" role="note">
-  <h2>Sommerpause vom 26. Juli bis 6. August 2027</h2>
-  <p>In diesen zwei Wochen ist die Praxis geschlossen. Rezepte, die Sie bis zum 23. Juli bestellen, liegen vorher bereit. In dieser Zeit vertreten uns:</p>
-  <ul class="hinweis-vertretung"><li><b>26. bis 30. Juli: Gemeinschaftspraxis am Mühlengrund</b>Mühlengrund 12, Norderstedt, Telefon <a href="tel:+494066969340">040 66969 340</a></li><li><b>2. bis 6. August: Praxis Dr. Rehder</b>Am Birkenhain 3, Norderstedt, Telefon <a href="tel:+494066969350">040 66969 350</a></li></ul>
-</div></div>
+<section class="karte-heute" aria-label="Heute in der Praxis">
+  <div class="wrap">
+    <div class="innen">
+      <div data-status>
+        <h2>Gerade</h2>
+        <p class="status-gross"><span class="punkt" aria-hidden="true"></span><span data-status-text>Sprechzeiten ab 8 Uhr</span></p>
+        <p class="status-zusatz" data-status-lang>Außerhalb der Sprechzeiten: Bereitschaftsdienst 116117.</p>
+      </div>
+      <div>
+        <h2>Heute geöffnet</h2>
+        <ul class="heute-zeiten" data-heute><li>Montag: 8 bis 12 Uhr und 15 bis 18 Uhr</li><li>Dienstag: 8 bis 12 Uhr und 15 bis 18 Uhr</li><li>Mittwoch: 8 bis 13 Uhr</li><li>Donnerstag: 8 bis 12 Uhr und 15 bis 19 Uhr</li><li>Freitag: 8 bis 12 Uhr</li></ul>
+        <p class="klein"><a href="/demo/praxis/kontakt.html#zeiten">Alle Sprechzeiten</a></p>
+      </div>
+      <div>
+        <h2>Telefon</h2>
+        <a href="tel:+494066969310" class="gross-tel">040 66969 310</a>
+        <p class="klein leise">Rezeptleitung rund um die Uhr: <a href="tel:+494066969311">040 66969 311</a><br>Lindenkamp 14, 22844 Norderstedt</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="abschnitt abschnitt-hell" aria-labelledby="wege-titel">
-  <div class="wrap wege-raster">
-    <div class="abschnitt-kopf">
-      <h2 id="wege-titel">Wobei können wir helfen?</h2>
-      <p>Die häufigsten Anliegen, jeweils ein Tipp bis zum Ziel. Alles andere klären wir gern am Telefon.</p>
-      <p>Sie erreichen uns montags bis freitags 7:30 bis 12 Uhr, Montag, Dienstag und Donnerstag 14:30 bis 17 Uhr.</p>
+<section class="abschnitt" aria-labelledby="aktuell-titel">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="vorzeile"><span class="blatt" aria-hidden="true"></span>Aktuelles</p><h2 id="aktuell-titel">Das ist gerade wichtig</h2></div>
+    <div class="aktuelles">
+      <article class="meldung-karte wichtig" data-bis="2027-01-04">
+  <p class="datum">24. Dezember 2026 bis 1. Januar 2027</p>
+  <h3>Zwischen den Jahren geschlossen</h3>
+  <p>Ab Montag, 4. Januar 2027, sind wir wieder für Sie da. Folgerezepte für die Feiertage bestellen Sie bitte bis zum 21. Dezember. In dieser Zeit vertritt uns:</p>
+  <ul class="vertretung"><li><strong>28. bis 30. Dezember</strong><br>Hausarztpraxis am Torfmoor, Torfmoorweg 5, Norderstedt, Telefon <a href="tel:+494066969360">040 66969 360</a></li></ul>
+</article>
+      <article class="meldung-karte">
+        <p class="datum">Oktober bis Dezember</p>
+        <h3>Grippe- und Corona-Impfung ohne Termin</h3>
+        <p>Freitags von 9 bis 11 Uhr impfen wir ohne Anmeldung. Bringen Sie bitte Ihren Impfpass mit. Beide Impfungen gehen am selben Tag.</p>
+      </article>
+      <article class="meldung-karte">
+        <p class="datum">Seit November</p>
+        <h3>Videosprechstunde am Mittwoch</h3>
+        <p>Befunde besprechen oder Medikamente anpassen geht jetzt auch per Video, mittwochs von 14 bis 16 Uhr. <a href="/demo/praxis/leistungen.html#video">So funktioniert es</a></p>
+      </article>
     </div>
-    <ul class="wege"><li><a href="/demo/praxis/rezept.html"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg><strong>Rezept oder Überweisung</strong><span>Online bestellen oder über die Rezeptleitung</span></a></li><li><a href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#calendar-check"></use></svg><strong>Termin vereinbaren</strong><span>Am Telefon unter 040 66969 310</span></a></li><li><a href="/demo/praxis/sprechzeiten.html#akut"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#clock"></use></svg><strong>Plötzlich krank</strong><span>Akutsprechstunde ohne Termin, Mo bis Fr 7:30 bis 9 Uhr</span></a></li><li><a href="/demo/praxis/neu-bei-uns.html"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#users-three"></use></svg><strong>Neu bei uns</strong><span>Was Sie mitbringen und wie die Anmeldung läuft</span></a></li><li><a href="/demo/praxis/leistungen.html#video"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#chat-circle-text"></use></svg><strong>Videosprechstunde</strong><span>Mittwochs nachmittags, für Besprechungen ohne Untersuchung</span></a></li></ul>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt-himmel" aria-labelledby="wege-titel">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="vorzeile"><span class="blatt" aria-hidden="true"></span>Schnell zum Ziel</p><h2 id="wege-titel">Wobei können wir helfen?</h2><p>Die häufigsten Anliegen, jeweils mit einem Tipp erledigt. Alles andere klären wir gern am Telefon.</p></div>
+    <ul class="wege"><li><a class="weg" href="/demo/praxis/online.html?anliegen=rezept"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/rezept-online-520.webp 520w, /demo/praxis/assets/img/rezept-online-800.webp 800w, /demo/praxis/assets/img/rezept-online.webp 1200w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw"><img src="/demo/praxis/assets/img/rezept-online.jpg" srcset="/demo/praxis/assets/img/rezept-online-520.jpg 520w, /demo/praxis/assets/img/rezept-online-800.jpg 800w, /demo/praxis/assets/img/rezept-online.jpg 1200w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw" width="1200" height="800" alt="Hände tippen auf einer Tastatur, daneben ein Stethoskop" loading="lazy" decoding="async"></picture><span class="weg-text"><strong>Rezept bestellen<svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></strong><span>Folgerezept online oder über die Rezeptleitung</span></span></a></li><li><a class="weg" href="/demo/praxis/online.html?anliegen=termin"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/gespraech-560.webp 560w, /demo/praxis/assets/img/gespraech-900.webp 900w, /demo/praxis/assets/img/gespraech.webp 1400w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw"><img src="/demo/praxis/assets/img/gespraech.jpg" srcset="/demo/praxis/assets/img/gespraech-560.jpg 560w, /demo/praxis/assets/img/gespraech-900.jpg 900w, /demo/praxis/assets/img/gespraech.jpg 1400w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw" width="1400" height="933" alt="Gespräch am Schreibtisch mit Klemmbrett" loading="lazy" decoding="async"></picture><span class="weg-text"><strong>Termin anfragen<svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></strong><span>Online oder am Telefon unter 040 66969 310</span></span></a></li><li><a class="weg" href="/demo/praxis/patienten.html#akut"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/stethoskop-hand-520.webp 520w, /demo/praxis/assets/img/stethoskop-hand-800.webp 800w, /demo/praxis/assets/img/stethoskop-hand.webp 1200w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw"><img src="/demo/praxis/assets/img/stethoskop-hand.jpg" srcset="/demo/praxis/assets/img/stethoskop-hand-520.jpg 520w, /demo/praxis/assets/img/stethoskop-hand-800.jpg 800w, /demo/praxis/assets/img/stethoskop-hand.jpg 1200w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw" width="1200" height="800" alt="Hand hält ein Stethoskop vor einem weißen Kittel" loading="lazy" decoding="async"></picture><span class="weg-text"><strong>Plötzlich krank<svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></strong><span>Akutsprechstunde von 8 bis 9 Uhr ohne Termin</span></span></a></li><li><a class="weg" href="/demo/praxis/patienten.html#neu"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/empfang-560.webp 560w, /demo/praxis/assets/img/empfang-900.webp 900w, /demo/praxis/assets/img/empfang.webp 1400w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw"><img src="/demo/praxis/assets/img/empfang.jpg" srcset="/demo/praxis/assets/img/empfang-560.jpg 560w, /demo/praxis/assets/img/empfang-900.jpg 900w, /demo/praxis/assets/img/empfang.jpg 1400w" sizes="(min-width: 1000px) 23vw, (min-width: 520px) 46vw, 100vw" width="1400" height="933" alt="Heller Empfang mit grünem Tresen" loading="lazy" decoding="async"></picture><span class="weg-text"><strong>Neu bei uns<svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></strong><span>Was Sie mitbringen und wie die Anmeldung läuft</span></span></a></li></ul>
+  </div>
+</section>
+
+<section class="abschnitt" aria-labelledby="willkommen-titel">
+  <div class="wrap zwei">
+    <figure class="foto"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/arzt-arme-quer-560.webp 560w, /demo/praxis/assets/img/arzt-arme-quer-900.webp 900w, /demo/praxis/assets/img/arzt-arme-quer.webp 1400w" sizes="(min-width: 900px) 46vw, 100vw"><img src="/demo/praxis/assets/img/arzt-arme-quer.jpg" srcset="/demo/praxis/assets/img/arzt-arme-quer-560.jpg 560w, /demo/praxis/assets/img/arzt-arme-quer-900.jpg 900w, /demo/praxis/assets/img/arzt-arme-quer.jpg 1400w" sizes="(min-width: 900px) 46vw, 100vw" width="1400" height="933" alt="Arzt im weißen Kittel mit verschränkten Armen und rotem Stethoskop" loading="lazy" decoding="async"></picture></figure>
+    <div>
+      <p class="vorzeile"><span class="blatt" aria-hidden="true"></span>Willkommen</p>
+      <h2 id="willkommen-titel">Eine Praxis, die Sie kennt</h2>
+      <p class="zitat">„Wir kennen viele unserer Patientinnen und Patienten seit Jahren. Diese Vertrautheit ist oft die beste Grundlage für eine gute Behandlung.“</p>
+      <p class="zitat-von">Dr. med. Hauke Paulsen und Dr. med. Selin Yilmaz</p>
+      <ul class="zahlen">
+        <li><strong>3 Ärztinnen und Ärzte</strong><span>Allgemein- und Innere Medizin</span></li>
+        <li><strong>Barrierefrei</strong><span>Aufzug, Höranlage, breite Türen</span></li>
+        <li><strong>Deutsch, Englisch, Türkisch</strong><span>in der Sprechstunde</span></li>
+      </ul>
+      <p class="oben"><a class="knopf knopf-rand" href="/demo/praxis/praxis.html">Praxis und Team kennenlernen<svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt-himmel" aria-labelledby="leistungen-titel">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="vorzeile"><span class="blatt" aria-hidden="true"></span>Leistungen</p><h2 id="leistungen-titel">Hausärztliche Versorgung, alles unter einem Dach</h2><p>Von der Vorsorge über Labor und Ultraschall bis zum Hausbesuch. Was für Sie sinnvoll ist, besprechen wir vorher mit Ihnen.</p></div>
+    <ul class="leistungen"><li><a class="leistung-karte" href="/demo/praxis/leistungen.html#vorsorge"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/blutdruck-520.webp 520w, /demo/praxis/assets/img/blutdruck-800.webp 800w, /demo/praxis/assets/img/blutdruck.webp 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw"><img src="/demo/praxis/assets/img/blutdruck.jpg" srcset="/demo/praxis/assets/img/blutdruck-520.jpg 520w, /demo/praxis/assets/img/blutdruck-800.jpg 800w, /demo/praxis/assets/img/blutdruck.jpg 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw" width="1200" height="800" alt="Blutdruckmessung am Oberarm mit einem digitalen Messgerät" loading="lazy" decoding="async"></picture><div><h3>Vorsorge und Check-up</h3><p>Untersuchungen, bevor etwas weh tut.</p></div></a></li><li><a class="leistung-karte" href="/demo/praxis/leistungen.html#impfungen"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/impfung-520.webp 520w, /demo/praxis/assets/img/impfung-800.webp 800w, /demo/praxis/assets/img/impfung.webp 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw"><img src="/demo/praxis/assets/img/impfung.jpg" srcset="/demo/praxis/assets/img/impfung-520.jpg 520w, /demo/praxis/assets/img/impfung-800.jpg 800w, /demo/praxis/assets/img/impfung.jpg 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw" width="1200" height="800" alt="Impfung in den Oberarm, die Hände tragen blaue Handschuhe" loading="lazy" decoding="async"></picture><div><h3>Impfungen</h3><p>Nach den Empfehlungen der STIKO.</p></div></a></li><li><a class="leistung-karte" href="/demo/praxis/leistungen.html#chronisch"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/stethoskop-quer-520.webp 520w, /demo/praxis/assets/img/stethoskop-quer-800.webp 800w, /demo/praxis/assets/img/stethoskop-quer.webp 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw"><img src="/demo/praxis/assets/img/stethoskop-quer.jpg" srcset="/demo/praxis/assets/img/stethoskop-quer-520.jpg 520w, /demo/praxis/assets/img/stethoskop-quer-800.jpg 800w, /demo/praxis/assets/img/stethoskop-quer.jpg 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw" width="1200" height="800" alt="Ärztin im weißen Kittel hält ein blaues Stethoskop" loading="lazy" decoding="async"></picture><div><h3>Chronische Erkrankungen</h3><p>Begleitung über Jahre, mit festen Terminen.</p></div></a></li><li><a class="leistung-karte" href="/demo/praxis/leistungen.html#labor"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/labor-520.webp 520w, /demo/praxis/assets/img/labor-800.webp 800w, /demo/praxis/assets/img/labor.webp 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw"><img src="/demo/praxis/assets/img/labor.jpg" srcset="/demo/praxis/assets/img/labor-520.jpg 520w, /demo/praxis/assets/img/labor-800.jpg 800w, /demo/praxis/assets/img/labor.jpg 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw" width="1200" height="800" alt="Viele Blutröhrchen mit farbigen Deckeln in einem Laborständer" loading="lazy" decoding="async"></picture><div><h3>Labor und Blutentnahme</h3><p>Morgens nüchtern, Ergebnisse meist nach zwei Tagen.</p></div></a></li><li><a class="leistung-karte" href="/demo/praxis/leistungen.html#diagnostik"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/ultraschall-quer-520.webp 520w, /demo/praxis/assets/img/ultraschall-quer-800.webp 800w, /demo/praxis/assets/img/ultraschall-quer.webp 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw"><img src="/demo/praxis/assets/img/ultraschall-quer.jpg" srcset="/demo/praxis/assets/img/ultraschall-quer-520.jpg 520w, /demo/praxis/assets/img/ultraschall-quer-800.jpg 800w, /demo/praxis/assets/img/ultraschall-quer.jpg 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 600px) 46vw, 100vw" width="1200" height="800" alt="Hände in blauen Handschuhen am Bedienpult eines Ultraschallgeräts" loading="lazy" decoding="async"></picture><div><h3>Ultraschall und EKG</h3><p>Untersuchungen direkt in der Praxis.</p></div></a></li><li><a class="leistung-karte leistung-ohne-bild" href="/demo/praxis/leistungen.html"><span class="karte-zeichen" aria-hidden="true"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#arrow-right"></use></svg></span><div><h3>Alle Leistungen</h3><p>Hausbesuche, Videosprechstunde, Reisemedizin und mehr</p></div></a></li></ul>
   </div>
 </section>
 
 <section class="abschnitt" aria-labelledby="zeiten-titel">
   <div class="wrap zeiten-raster">
     <div>
-      <h2 id="zeiten-titel">Sprechzeiten</h2>
-      <table class="zeiten"><caption class="sr">Sprechzeiten der Hausarztpraxis Lindenkamp</caption><thead><tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr></thead><tbody><tr data-tag="1"><th scope="row">Montag</th><td>7:30 bis 12:30 Uhr</td><td>14:30 bis 18 Uhr</td></tr><tr data-tag="2"><th scope="row">Dienstag</th><td>7:30 bis 12:30 Uhr</td><td>14:30 bis 18 Uhr</td></tr><tr data-tag="3"><th scope="row">Mittwoch</th><td>7:30 bis 13 Uhr</td><td class="zu">geschlossen</td></tr><tr data-tag="4"><th scope="row">Donnerstag</th><td>7:30 bis 12:30 Uhr</td><td>14:30 bis 19 Uhr</td></tr><tr data-tag="5"><th scope="row">Freitag</th><td>7:30 bis 12 Uhr</td><td class="zu">geschlossen</td></tr><tr><th scope="row">Samstag, Sonntag</th><td class="zu" colspan="2">geschlossen</td></tr></tbody></table>
-      <p class="klein leise">Akutsprechstunde ohne Termin: Montag bis Freitag 7:30 bis 9 Uhr ohne Termin. An Feiertagen in Schleswig-Holstein ist die Praxis geschlossen.</p>
+      <p class="vorzeile"><span class="blatt" aria-hidden="true"></span>Sprechzeiten</p>
+      <h2 id="zeiten-titel">Wann wir für Sie da sind</h2>
+      <table class="zeiten"><caption class="sr">Sprechzeiten</caption><thead><tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr></thead><tbody><tr data-tag="1"><th scope="row">Montag</th><td>8 bis 12 Uhr</td><td>15 bis 18 Uhr</td></tr><tr data-tag="2"><th scope="row">Dienstag</th><td>8 bis 12 Uhr</td><td>15 bis 18 Uhr</td></tr><tr data-tag="3"><th scope="row">Mittwoch</th><td>8 bis 13 Uhr</td><td class="zu">geschlossen</td></tr><tr data-tag="4"><th scope="row">Donnerstag</th><td>8 bis 12 Uhr</td><td>15 bis 19 Uhr</td></tr><tr data-tag="5"><th scope="row">Freitag</th><td>8 bis 12 Uhr</td><td class="zu">geschlossen</td></tr><tr><th scope="row">Samstag, Sonntag</th><td class="zu" colspan="2">geschlossen</td></tr></tbody></table>
+      <p class="klein leise">Akutsprechstunde: Montag bis Freitag von 8 bis 9 Uhr, ohne Termin. An Feiertagen in Schleswig-Holstein ist die Praxis geschlossen.</p>
     </div>
-    <div>
-      <h2>Leistungen</h2>
-      <ul class="liste-schlicht"><li><a href="/demo/praxis/leistungen.html#vorsorge">Vorsorge und Check-up</a></li><li><a href="/demo/praxis/leistungen.html#impfungen">Impfungen</a></li><li><a href="/demo/praxis/leistungen.html#chronisch">Chronische Erkrankungen und DMP</a></li><li><a href="/demo/praxis/leistungen.html#hausbesuche">Hausbesuche</a></li><li><a href="/demo/praxis/leistungen.html#labor">Labor</a></li><li><a href="/demo/praxis/leistungen.html#reisemedizin">Reisemedizin</a></li><li><a href="/demo/praxis/leistungen.html#video">Videosprechstunde</a></li></ul>
+    <div class="kasten">
+      <h3>Anfahrt und Parken</h3>
+      <p>Lindenkamp 14, 22844 Norderstedt. Die Praxis liegt im ersten Stock, ein Aufzug fährt vom Eingang direkt hinauf.</p>
+      <ul class="fakten">
+        <li><span class="blatt" aria-hidden="true"></span>8 Parkplätze vor dem Haus, 2 davon breiter</li>
+        <li><span class="blatt" aria-hidden="true"></span>Bushaltestelle Lindenkamp, 2 Minuten zu Fuß</li>
+        <li><span class="blatt" aria-hidden="true"></span>Fahrradbügel neben dem Eingang</li>
+      </ul>
+      <p class="oben"><a class="knopf knopf-rand" href="/demo/praxis/kontakt.html#anfahrt"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#map-pin"></use></svg>Anfahrt und Karte</a></p>
     </div>
   </div>
 </section>
@@ -91,19 +161,8 @@
     <div class="notfall-raster">
       <div><p>Lebensgefahr, zum Beispiel Brustschmerz, Atemnot oder Bewusstlosigkeit</p><a class="notfall-nummer" href="tel:112">112</a><p>Notruf, rund um die Uhr</p></div>
       <div><p>Dringend krank, aber kein Notfall, abends, nachts und am Wochenende</p><a class="notfall-nummer" href="tel:116117">116117</a><p>Ärztlicher Bereitschaftsdienst, ohne Vorwahl</p></div>
-      <div><p>Vergiftung, zum Beispiel durch Medikamente, Pflanzen oder Haushaltsmittel</p><a class="notfall-nummer" href="tel:+4955119240">0551 19240</a><p>Giftinformationszentrum Nord</p></div>
+      <div><p>Vergiftung durch Medikamente, Pflanzen oder Haushaltsmittel</p><a class="notfall-nummer" href="tel:+4955119240">0551 19240</a><p>Giftinformationszentrum Nord</p></div>
     </div>
-  </div>
-</section>
-
-<section class="abschnitt" aria-labelledby="ort-titel">
-  <div class="wrap zwei">
-    <div>
-      <h2 id="ort-titel">Gut zu erreichen, auch mit Rollator</h2>
-      <p>Die Praxis liegt im ersten Stock, ein Aufzug fährt vom Eingang direkt hinauf. Vor dem Haus gibt es Parkplätze, zwei davon breiter für Menschen mit Behinderung, und die Bushaltestelle ist zwei Minuten entfernt.</p>
-      <p><a class="knopf knopf-rand" href="/demo/praxis/anfahrt.html"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#map-pin"></use></svg>Anfahrt und Barrierefreiheit</a></p>
-    </div>
-    <figure class="foto"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/stadtpark-480.webp 480w, /demo/praxis/assets/img/stadtpark-800.webp 800w, /demo/praxis/assets/img/stadtpark.webp 1280w" sizes="(min-width: 860px) 40vw, 100vw"><img src="/demo/praxis/assets/img/stadtpark.jpg" srcset="/demo/praxis/assets/img/stadtpark-480.jpg 480w, /demo/praxis/assets/img/stadtpark-800.jpg 800w, /demo/praxis/assets/img/stadtpark.jpg 1280w" sizes="(min-width: 860px) 40vw, 100vw" width="1280" height="960" alt="Wiese mit Birken im Stadtpark Norderstedt" loading="lazy" decoding="async"></picture><figcaption>Norderstedt, Stadtpark</figcaption></figure>
   </div>
 </section>
 
@@ -112,15 +171,20 @@
   <div class="wrap">
     <div class="fuss-raster">
       <div class="fuss-marke">
-        <img src="/demo/praxis/assets/img/logo-hell.svg" width="260" height="64" alt="Hausarztpraxis Lindenkamp">
+        <img src="/demo/praxis/assets/img/logo-hell.svg" width="250" height="67" alt="Hausarztpraxis Lindenkamp">
         <p>Lindenkamp 14<br>22844 Norderstedt</p>
       </div>
-      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li>E-Mail <a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a><br>bitte ohne Gesundheitsdaten</li></ul></div>
-      <div><h2>Sprechzeiten</h2><ul><li>Mo 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Di 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Mi 7:30 bis 13 Uhr</li><li>Do 7:30 bis 12:30, 14:30 bis 19 Uhr</li><li>Fr 7:30 bis 12 Uhr</li></ul></div>
-      <div><h2>Seiten</h2><ul><li><a href="/demo/praxis/rezept.html">Rezept bestellen</a></li><li><a href="/demo/praxis/anfahrt.html#barrierefrei">Barrierefreiheit</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li><a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a></li></ul></div>
+      <div><h2>Sprechzeiten</h2><ul><li>Mo: 8 bis 12, 15 bis 18 Uhr</li><li>Di: 8 bis 12, 15 bis 18 Uhr</li><li>Mi: 8 bis 13 Uhr</li><li>Do: 8 bis 12, 15 bis 19 Uhr</li><li>Fr: 8 bis 12 Uhr</li></ul></div>
+      <div><h2>Service</h2><ul><li><a href="/demo/praxis/online.html">Rezept und Termin online</a></li><li><a href="/demo/praxis/patienten.html#neu">Neu bei uns</a></li><li><a href="/demo/praxis/kontakt.html#anfahrt">Anfahrt und Parken</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
     </div>
     <p class="fuss-beispiel">Beispiel-Website, die Praxis ist frei erfunden.</p>
   </div>
 </footer>
+<nav class="handyleiste" aria-label="Schnellzugriff">
+  <a href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg>Anrufen</a>
+  <a href="/demo/praxis/online.html?anliegen=rezept"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg>Rezept</a>
+  <a href="/demo/praxis/online.html?anliegen=termin"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#calendar-check"></use></svg>Termin</a>
+</nav>
 </body>
 </html>

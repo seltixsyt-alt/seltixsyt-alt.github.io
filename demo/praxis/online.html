@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.openstreetmap.org; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/demo/_vorfuehrung.css">
+<script src="/demo/_vorfuehrung.js"></script>
+<title>Rezept und Termin online | Lindenkamp (Beispiel) (Vorführung)</title>
+<meta name="description" content="Beispiel-Website: Folgerezept, Überweisung oder Terminwunsch online, mit Rechenfrage statt Captcha und ohne Konto. Oder über die Rezeptleitung.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11242f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/demo/praxis/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=6">
+<link rel="icon" href="/demo/praxis/favicon.ico" sizes="any">
+<link rel="icon" href="/demo/praxis/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/demo/praxis/apple-touch-icon.png">
+<script src="/demo/praxis/assets/js/praxis.js?v=6" defer></script>
+</head>
+<body>
+<div id="praxisdaten" hidden data-woche="[[[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;13:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;19:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;]]]" data-zu="2026-12-24/2027-01-01"></div>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
+<div class="infoleiste" data-status>
+  <div class="wrap">
+    <p class="infoleiste-status" role="status"><span class="punkt" aria-hidden="true"></span><span data-status-text>Sprechzeiten ab 8 Uhr</span></p>
+    <p class="infoleiste-links"><span>Notruf <a href="tel:+4912">112</a></span><span>Bereitschaftsdienst <a href="tel:+4916117">116117</a></span></p>
+  </div>
+</div>
+<header class="kopf">
+  <div class="wrap kopf-innen">
+    <a class="marke" href="/demo/praxis/"><picture><source srcset="/demo/praxis/assets/img/logo-hell.svg" media="(prefers-color-scheme: dark)"><img src="/demo/praxis/assets/img/logo.svg" width="373" height="100" alt="Hausarztpraxis Lindenkamp, zur Startseite"></picture></a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation"><svg class="sym auf" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#list"></use></svg><svg class="sym zu" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#x"></use></svg>Menü</button>
+    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/praxis.html">Praxis und Team</a></li><li><a href="/demo/praxis/patienten.html">Für Patienten</a></li><li><a href="/demo/praxis/kontakt.html">Kontakt und Anfahrt</a></li></ul></nav>
+    <a class="knopf knopf-voll knopf-kopf" href="/demo/praxis/online.html" aria-current="page">Rezept und Termin</a>
+  </div>
+</header>
+<main id="inhalt">
+<section class="seitenkopf"><div class="wrap"><p class="krumen"><a href="/demo/praxis/">Start</a> / Rezept und Termin online</p><h1>Rezept und Termin online</h1><p>Folgerezept, Überweisung oder Terminwunsch, rund um die Uhr. Lieber am Telefon? Rezeptleitung 040 66969 311, Termine 040 66969 310.</p></div></section>
+<section class="abschnitt">
+  <div class="wrap formular-raster">
+    <form class="formular" id="anliegen" action="/demo/praxis/anfrage-rezept.php" method="post" novalidate data-telefon="040 66969 310">
+      <p class="meldung" id="meldung" tabindex="-1" role="status" hidden></p>
+      <noscript><p class="meldung ist-fehler">Das Formular braucht JavaScript. Bitte rufen Sie uns an: 040 66969 310.</p></noscript>
+      <fieldset>
+        <legend>Worum geht es?</legend>
+        <div class="wahl">
+          <label><input type="radio" name="art" value="rezept" required><span>Folgerezept</span></label>
+          <label><input type="radio" name="art" value="ueberweisung"><span>Überweisung</span></label>
+          <label><input type="radio" name="art" value="termin"><span>Terminwunsch</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Ihre Angaben</legend>
+        <div class="zwei-felder">
+          <div class="feld"><label for="vorname">Vorname</label><input type="text" id="vorname" name="vorname" autocomplete="given-name" required maxlength="80"></div>
+          <div class="feld"><label for="nachname">Nachname</label><input type="text" id="nachname" name="nachname" autocomplete="family-name" required maxlength="80"></div>
+          <div class="feld"><label for="geburtsdatum">Geburtsdatum</label><input type="text" id="geburtsdatum" name="geburtsdatum" inputmode="numeric" autocomplete="bday" required maxlength="10" aria-describedby="geburt-hilfe" data-hilfe="geburt-hilfe"><p class="hilfe" id="geburt-hilfe">Als Tag.Monat.Jahr, zum Beispiel 04.09.1958</p></div>
+          <div class="feld"><label for="telefon">Telefon für Rückfragen</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" required maxlength="30"></div>
+        </div>
+      </fieldset>
+      <div class="teil" id="teil-rezept"><div class="feld"><label for="medikamente">Medikamente</label><textarea id="medikamente" name="medikamente" rows="4" maxlength="1500" aria-describedby="med-hilfe" data-hilfe="med-hilfe"></textarea><p class="hilfe" id="med-hilfe">Name, Stärke und Packungsgröße, so wie es auf der Packung steht.</p></div></div>
+      <div class="teil" id="teil-ueberweisung"><div class="feld"><label for="ueberweisung">Überweisung an</label><textarea id="ueberweisung" name="ueberweisung" rows="3" maxlength="1500" aria-describedby="ueb-hilfe" data-hilfe="ueb-hilfe"></textarea><p class="hilfe" id="ueb-hilfe">Fachrichtung oder Praxis, zum Beispiel Augenarzt.</p></div></div>
+      <div class="teil" id="teil-termin"><div class="feld"><label for="terminwunsch">Grund und Wunschzeit</label><textarea id="terminwunsch" name="terminwunsch" rows="4" maxlength="1500" aria-describedby="termin-hilfe" data-hilfe="termin-hilfe"></textarea><p class="hilfe" id="termin-hilfe">Zum Beispiel: Check-up, am liebsten dienstags vormittags. Wir rufen Sie mit einem Terminvorschlag zurück.</p></div></div>
+      <div class="honigtopf" aria-hidden="true"><label for="webseite">Dieses Feld bitte leer lassen</label><input type="text" id="webseite" name="webseite" tabindex="-1" autocomplete="off"></div>
+      <div class="feld">
+        <label for="antwort" id="frage">Rechenfrage wird geladen …</label>
+        <input type="text" id="antwort" name="antwort" inputmode="numeric" autocomplete="off" required maxlength="3">
+        <input type="hidden" name="pruefschein" value="">
+      </div>
+      <div class="einwilligung"><label><input type="checkbox" name="einwilligung" value="ja" required><span>Ich bin einverstanden, dass die Praxis meine Angaben einschließlich der Gesundheitsdaten verarbeitet, um mein Anliegen zu bearbeiten. Ich kann das jederzeit widerrufen. Mehr in der <a href="/demo/praxis/datenschutz.html#formular">Datenschutzerklärung</a>.</span></label></div>
+      <button class="knopf knopf-voll" type="submit" id="absenden">Anliegen senden</button>
+    </form>
+    <aside class="seite-info" aria-labelledby="info-titel">
+      <figure class="foto"><picture><source type="image/webp" srcset="/demo/praxis/assets/img/rezept-online-520.webp 520w, /demo/praxis/assets/img/rezept-online-800.webp 800w, /demo/praxis/assets/img/rezept-online.webp 1200w" sizes="(min-width: 900px) 34vw, 100vw"><img src="/demo/praxis/assets/img/rezept-online.jpg" srcset="/demo/praxis/assets/img/rezept-online-520.jpg 520w, /demo/praxis/assets/img/rezept-online-800.jpg 800w, /demo/praxis/assets/img/rezept-online.jpg 1200w" sizes="(min-width: 900px) 34vw, 100vw" width="1200" height="800" alt="Hände tippen auf einer Tastatur, daneben liegt ein Stethoskop" loading="lazy" decoding="async"></picture></figure>
+      <div class="kasten">
+        <h2 id="info-titel" class="klein-titel">Gut zu wissen</h2>
+        <ul class="fakten">
+          <li><span class="blatt" aria-hidden="true"></span>Rezepte kommen als E-Rezept auf Ihre Versichertenkarte.</li>
+          <li><span class="blatt" aria-hidden="true"></span>Was bis 11 Uhr eingeht, ist meist am nächsten Werktag fertig.</li>
+          <li><span class="blatt" aria-hidden="true"></span>Neue Medikamente verschreiben wir nur nach einem Gespräch.</li>
+          <li><span class="blatt" aria-hidden="true"></span>Für Terminwünsche rufen wir Sie zurück, per E-Mail antworten wir nicht.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <img src="/demo/praxis/assets/img/logo-hell.svg" width="250" height="67" alt="Hausarztpraxis Lindenkamp">
+        <p>Lindenkamp 14<br>22844 Norderstedt</p>
+      </div>
+      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li><a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a></li></ul></div>
+      <div><h2>Sprechzeiten</h2><ul><li>Mo: 8 bis 12, 15 bis 18 Uhr</li><li>Di: 8 bis 12, 15 bis 18 Uhr</li><li>Mi: 8 bis 13 Uhr</li><li>Do: 8 bis 12, 15 bis 19 Uhr</li><li>Fr: 8 bis 12 Uhr</li></ul></div>
+      <div><h2>Service</h2><ul><li><a href="/demo/praxis/online.html">Rezept und Termin online</a></li><li><a href="/demo/praxis/patienten.html#neu">Neu bei uns</a></li><li><a href="/demo/praxis/kontakt.html#anfahrt">Anfahrt und Parken</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
+    </div>
+    <p class="fuss-beispiel">Beispiel-Website, die Praxis ist frei erfunden.</p>
+  </div>
+</footer>
+<nav class="handyleiste" aria-label="Schnellzugriff">
+  <a href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg>Anrufen</a>
+  <a href="/demo/praxis/online.html?anliegen=rezept"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg>Rezept</a>
+  <a href="/demo/praxis/online.html?anliegen=termin"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#calendar-check"></use></svg>Termin</a>
+</nav>
+</body>
+</html>

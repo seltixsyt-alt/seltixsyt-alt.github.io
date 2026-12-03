@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" class="ohne-js" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
+<html lang="de" data-demo-betrieb="die fiktive Hausarztpraxis Lindenkamp" data-demo-fallstudie="/referenz-hausarztpraxis-lindenkamp.html">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src https://www.openstreetmap.org; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
@@ -10,22 +10,29 @@
 <title>Impressum | Hausarztpraxis Lindenkamp (Beispiel) (Vorführung)</title>
 <meta name="description" content="Impressum der Beispiel-Website einer erfundenen Hausarztpraxis in Norderstedt mit Berufsangaben, Kammer, Aufsicht und Bildnachweis.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#152420" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/demo/praxis/assets/fonts/sourcesans3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=4">
+<meta name="theme-color" content="#11242f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/demo/praxis/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demo/praxis/assets/css/praxis.css?v=6">
 <link rel="icon" href="/demo/praxis/favicon.ico" sizes="any">
 <link rel="icon" href="/demo/praxis/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/demo/praxis/apple-touch-icon.png">
-<script src="/demo/praxis/assets/js/praxis.js?v=4" defer></script>
+<script src="/demo/praxis/assets/js/praxis.js?v=6" defer></script>
 </head>
 <body>
+<div id="praxisdaten" hidden data-woche="[[[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;18:00&quot;]], [[&quot;08:00&quot;, &quot;13:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;], [&quot;15:00&quot;, &quot;19:00&quot;]], [[&quot;08:00&quot;, &quot;12:00&quot;]]]" data-zu="2026-12-24/2027-01-01"></div>
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
+<div class="infoleiste" data-status>
+  <div class="wrap">
+    <p class="infoleiste-status" role="status"><span class="punkt" aria-hidden="true"></span><span data-status-text>Sprechzeiten ab 8 Uhr</span></p>
+    <p class="infoleiste-links"><span>Notruf <a href="tel:+4912">112</a></span><span>Bereitschaftsdienst <a href="tel:+4916117">116117</a></span></p>
+  </div>
+</div>
 <header class="kopf">
   <div class="wrap kopf-innen">
-    <a class="marke" href="/demo/praxis/"><img src="/demo/praxis/assets/img/zeichen.svg" width="46" height="46" alt=""><span class="marke-name"><strong>Lindenkamp</strong> <span>Hausarztpraxis in Norderstedt</span></span></a>
-    <a class="kopf-anruf" href="tel:+494066969310" aria-label="040 66969 310 anrufen"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg><span class="anruf-text">040 66969 310</span></a>
+    <a class="marke" href="/demo/praxis/"><picture><source srcset="/demo/praxis/assets/img/logo-hell.svg" media="(prefers-color-scheme: dark)"><img src="/demo/praxis/assets/img/logo.svg" width="373" height="100" alt="Hausarztpraxis Lindenkamp, zur Startseite"></picture></a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navigation"><svg class="sym auf" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#list"></use></svg><svg class="sym zu" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#x"></use></svg>Menü</button>
-    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/sprechzeiten.html">Sprechzeiten</a></li><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/neu-bei-uns.html">Neu bei uns</a></li><li><a href="/demo/praxis/team.html">Team</a></li><li><a href="/demo/praxis/anfahrt.html">Anfahrt</a></li><li><a href="/demo/praxis/rezept.html">Rezept bestellen</a></li></ul></nav>
+    <nav class="nav" id="navigation" aria-label="Hauptmenü"><ul><li><a href="/demo/praxis/leistungen.html">Leistungen</a></li><li><a href="/demo/praxis/praxis.html">Praxis und Team</a></li><li><a href="/demo/praxis/patienten.html">Für Patienten</a></li><li><a href="/demo/praxis/kontakt.html">Kontakt und Anfahrt</a></li></ul></nav>
+    <a class="knopf knopf-voll knopf-kopf" href="/demo/praxis/online.html">Rezept und Termin</a>
   </div>
 </header>
 <main id="inhalt"><p class="vf-recht">Vorführung: Dieser Text gehört zum Website-Entwurf für die fiktive Hausarztpraxis Lindenkamp und gilt nicht für die Website von DMS (David Stilke). Das Impressum von DMS steht unter <a href="/impressum.html" target="_top">david-stilke.de/impressum</a>.</p>
@@ -39,18 +46,19 @@
   <p>Gesetzliche Berufsbezeichnung: Arzt (Dr. med. Hauke Paulsen) und Ärztin (Dr. med. Selin Yilmaz), verliehen in der Bundesrepublik Deutschland.</p>
   <p>Zuständige Kammer: Ärztekammer Schleswig-Holstein, Bismarckallee 8-12, 23795 Bad Segeberg</p>
   <p>Kassenärztliche Zulassung und Aufsicht: Kassenärztliche Vereinigung Schleswig-Holstein, Bismarckallee 1-6, 23795 Bad Segeberg</p>
-  <p>Es gilt die Berufsordnung der Ärztekammer Schleswig-Holstein. Sie steht auf der Website der <a href="https://www.aeksh.de/" rel="noopener">Ärztekammer Schleswig-Holstein</a>.</p>
+  <p>Es gilt die Berufsordnung der Ärztekammer Schleswig-Holstein, nachzulesen auf der Website der <a href="https://www.aeksh.de/" rel="noopener">Ärztekammer Schleswig-Holstein</a>.</p>
   <h2>Umsatzsteuer</h2>
-  <p>Ärztliche Heilbehandlungen sind nach § 4 Nr. 14 Umsatzsteuergesetz von der Umsatzsteuer befreit. Eine Umsatzsteuer-Identifikationsnummer haben wir nicht.</p>
+  <p>Ärztliche Heilbehandlungen sind nach § 4 Nr. 14 Umsatzsteuergesetz von der Umsatzsteuer befreit.</p>
   <h2>Verantwortlich für den Inhalt</h2>
   <p>Dr. med. Hauke Paulsen, Anschrift wie oben.</p>
   <h2>Verbraucherstreitbeilegung</h2>
   <p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h2>Inhalte dieser Website</h2>
-  <p>Die Informationen auf dieser Website ersetzen keine ärztliche Untersuchung und Beratung. Für die Inhalte verlinkter Seiten sind deren Anbieter verantwortlich.</p>
+  <p>Die Informationen ersetzen keine ärztliche Untersuchung und Beratung. Für verlinkte Seiten sind deren Anbieter verantwortlich.</p>
   <h2 id="bildnachweis">Bildnachweis</h2>
-  <ul><li>Wartezimmer Praxis im Ärztehaus Tauberbischofsheim 2: Triplec85, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Wartezimmer_Praxis_im_%C3%84rztehaus_Tauberbischofsheim_2.jpg" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li><li>Wartezimmer Praxis im Ärztehaus Tauberbischofsheim 11: Triplec85, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Wartezimmer_Praxis_im_%C3%84rztehaus_Tauberbischofsheim_11.jpg" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li><li>2023 Stetoskop: Jacek Halicki, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li><li>Reflexhammer nach Trömner: Polarlys, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Reflexhammer_nach_Tr%C3%B6mner.jpg" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li><li>Stadtpark Norderstedt: Karbohut, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Stadtpark_Norderstedt.jpg" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li><li>Schleswig-Holstein, Warringholz, Naturdenkmal NIK 6595: Nightflyer, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Schleswig-Holstein,_Warringholz,_Naturdenkmal_NIK_6595.JPG" rel="noopener">Quelle Wikimedia Commons</a>, zugeschnitten und verkleinert</li></ul>
-  <p>Symbole: Phosphor Icons (MIT-Lizenz). Schrift: Source Sans 3 von Adobe (SIL Open Font License). Zeichen und Wortmarke: eigens für diese Beispiel-Website gestaltet.</p>
+  <p>Alle Fotos stammen von Unsplash und stehen unter der Unsplash-Lizenz. Sie zeigen Symbolbilder, nicht die Menschen oder Räume der Praxis. Sie wurden zugeschnitten und verkleinert.</p>
+  <ul><li>Ärztin im weißen Kittel mit Stethoskop: Foto von Nappy, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/ein-arzt-mit-einem-stethoskop-m6uT_NJKHTo" rel="noopener">Quelle Unsplash</a></li><li>Stethoskop am Kittel: Foto von Nappy, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/ein-arzt-mit-einem-stethoskop-jkQzYGJ7dBA" rel="noopener">Quelle Unsplash</a></li><li>Arzt mit verschränkten Armen: Foto von Online Marketing, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/arzt-mit-rotem-stethoskop-hIgeoQjS_iE" rel="noopener">Quelle Unsplash</a></li><li>Gespräch am Schreibtisch: Foto von Vitaly Gariev, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/arzt-der-auf-eine-patientenakte-schreibt-8WYkI3cEZm8" rel="noopener">Quelle Unsplash</a></li><li>Hand auf dem Arm: Foto von Vitaly Gariev, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/arzt-trostet-den-patienten-mit-einer-hand-auf-dem-arm-E0xu1n9yiPk" rel="noopener">Quelle Unsplash</a></li><li>Blutdruckmessung: Foto von Mockup Graphics, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/blutdruckmesser-mit-grauer-manschette-i1iqQRLULlg" rel="noopener">Quelle Unsplash</a></li><li>Impfung: Foto von Nappy, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/eine-person-die-handschuhe-und-handschuhe-tragt-yTCOf1-kq9M" rel="noopener">Quelle Unsplash</a></li><li>Ultraschallgerät: Foto von Elen Sher, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/eine-person-in-blauen-handschuhen-die-eine-maschine-bedient-ZL-xUYvkaKM" rel="noopener">Quelle Unsplash</a></li><li>Blutröhrchen: Foto von Testalize.me, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/blutabnahmerohrchen-im-laborgestell-0jE8ynV4mis" rel="noopener">Quelle Unsplash</a></li><li>Wartezimmer: Foto von Benyamin Bohlouli, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/blaue-couch-neben-gruner-topfpflanze-B_sK_xgzwVA" rel="noopener">Quelle Unsplash</a></li><li>Empfang: Foto von Birk Enwald, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/ein-gruner-schrank-in-einem-buro-mit-einer-pflanze-darauf-5v0ffpkaVdw" rel="noopener">Quelle Unsplash</a></li><li>Tastatur mit Stethoskop: Foto von Vitaly Gariev, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/arzt-tippt-auf-tastatur-mit-stethoskop-in-der-nahe-dlkeCHsagmU" rel="noopener">Quelle Unsplash</a></li><li>Stethoskop in der Hand: Foto von Felipe Queiroz Alves, <a href="https://unsplash.com/de/lizenz" rel="noopener">Unsplash-Lizenz</a>, <a href="https://unsplash.com/de/fotos/eine-person-in-einem-weissen-hemd-die-ein-stethoskop-halt-jY4a5z0laXY" rel="noopener">Quelle Unsplash</a></li></ul>
+  <p>Symbole: Phosphor Icons (MIT-Lizenz). Schrift: Figtree (SIL Open Font License). Zeichen und Wortmarke: eigens für diese Beispiel-Website gestaltet.</p>
 </div></section>
 
 </main>
@@ -58,15 +66,20 @@
   <div class="wrap">
     <div class="fuss-raster">
       <div class="fuss-marke">
-        <img src="/demo/praxis/assets/img/logo-hell.svg" width="260" height="64" alt="Hausarztpraxis Lindenkamp">
+        <img src="/demo/praxis/assets/img/logo-hell.svg" width="250" height="67" alt="Hausarztpraxis Lindenkamp">
         <p>Lindenkamp 14<br>22844 Norderstedt</p>
       </div>
-      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li>E-Mail <a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a><br>bitte ohne Gesundheitsdaten</li></ul></div>
-      <div><h2>Sprechzeiten</h2><ul><li>Mo 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Di 7:30 bis 12:30, 14:30 bis 18 Uhr</li><li>Mi 7:30 bis 13 Uhr</li><li>Do 7:30 bis 12:30, 14:30 bis 19 Uhr</li><li>Fr 7:30 bis 12 Uhr</li></ul></div>
-      <div><h2>Seiten</h2><ul><li><a href="/demo/praxis/rezept.html">Rezept bestellen</a></li><li><a href="/demo/praxis/anfahrt.html#barrierefrei">Barrierefreiheit</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li>Telefon <a href="tel:+494066969310">040 66969 310</a></li><li>Rezepte <a href="tel:+494066969311">040 66969 311</a></li><li>Fax 040 66969 315</li><li><a href="mailto:praxis@hausarzt-lindenkamp.de">praxis@hausarzt-lindenkamp.de</a></li></ul></div>
+      <div><h2>Sprechzeiten</h2><ul><li>Mo: 8 bis 12, 15 bis 18 Uhr</li><li>Di: 8 bis 12, 15 bis 18 Uhr</li><li>Mi: 8 bis 13 Uhr</li><li>Do: 8 bis 12, 15 bis 19 Uhr</li><li>Fr: 8 bis 12 Uhr</li></ul></div>
+      <div><h2>Service</h2><ul><li><a href="/demo/praxis/online.html">Rezept und Termin online</a></li><li><a href="/demo/praxis/patienten.html#neu">Neu bei uns</a></li><li><a href="/demo/praxis/kontakt.html#anfahrt">Anfahrt und Parken</a></li><li><a href="/demo/praxis/impressum.html">Impressum</a></li><li><a href="/demo/praxis/datenschutz.html">Datenschutz</a></li></ul></div>
     </div>
     <p class="fuss-beispiel">Beispiel-Website, die Praxis ist frei erfunden.</p>
   </div>
 </footer>
+<nav class="handyleiste" aria-label="Schnellzugriff">
+  <a href="tel:+494066969310"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#phone"></use></svg>Anrufen</a>
+  <a href="/demo/praxis/online.html?anliegen=rezept"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#identification-card"></use></svg>Rezept</a>
+  <a href="/demo/praxis/online.html?anliegen=termin"><svg class="sym" aria-hidden="true" focusable="false"><use href="/demo/praxis/assets/img/symbole.svg#calendar-check"></use></svg>Termin</a>
+</nav>
 </body>
 </html>
