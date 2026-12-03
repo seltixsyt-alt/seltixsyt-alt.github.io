@@ -128,3 +128,6 @@ main { display: flow-root; }
   .menue-knopf { padding-inline: 0.8rem; }
 }
 @media (max-width: 380px) { .kopf .wrap { padding-inline: 18px 14px; } .menue-knopf { padding: 0; } }
+
+/* Fortschritts-Maßband unter der Navigation entfernt (03.12.2026, Davids Wunsch): auch die helle Spur weg */
+.kopf::after { content: none; }
