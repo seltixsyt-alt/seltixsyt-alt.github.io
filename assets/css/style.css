@@ -171,7 +171,11 @@ a:hover { color: var(--akzent-text-hover); }
   .menue-knopf .menue-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .marke img { height: 38px; }
 }
-body.menue-offen { overflow: hidden; }
+/* Offenes Menü am Handy: die Seite dahinter steht still, bis das Menü wieder zu ist.
+   Die Sperre sitzt am html-Element, weil dort overflow-x: clip gilt und eine Sperre am body deshalb nicht greift. */
+html.menue-offen { overflow: hidden; overscroll-behavior: none; scrollbar-gutter: stable; }
+html.menue-offen body { touch-action: pinch-zoom; }
+html.menue-offen .nav { touch-action: pan-y pinch-zoom; }
 
 /* ---------- Maßband unter dem Kopfbereich: zeigt die Breite des eigenen Bildschirms ---------- */
 .massband {

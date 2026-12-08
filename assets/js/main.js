@@ -9,9 +9,22 @@
   var menueKnopf = document.querySelector(".menue-knopf");
   var nav = document.getElementById("hauptmenue");
   if (menueKnopf && nav) {
+    /* Solange das Menü offen ist, steht die Seite dahinter still. Die Klasse am html-Element sperrt
+       das Scrollen, der Zuhörer fängt Wischgesten neben dem Menü ab (für Safari am iPhone). */
+    var wurzel = document.documentElement;
+    var halten = function (e) {
+      if (e.touches && e.touches.length > 1) return;                      /* Zoomen mit zwei Fingern bleibt möglich */
+      if (nav.contains(e.target) && nav.scrollHeight > nav.clientHeight) return;   /* das Menü selbst darf scrollen */
+      if (e.cancelable) e.preventDefault();
+    };
+    var sperren = function (an) {
+      wurzel.classList.toggle("menue-offen", an);
+      if (an) document.addEventListener("touchmove", halten, { passive: false });
+      else document.removeEventListener("touchmove", halten, { passive: false });
+    };
     var schliessen = function (fokus) {
       nav.classList.remove("offen");
-      document.body.classList.remove("menue-offen");
+      sperren(false);
       menueKnopf.setAttribute("aria-expanded", "false");
       menueKnopf.querySelector("use").setAttribute("href", "/assets/img/icons.svg#list");
       menueKnopf.querySelector(".menue-text").textContent = "Menü";
@@ -19,11 +32,11 @@
     };
     menueKnopf.addEventListener("click", function () {
       var offen = nav.classList.toggle("offen");
-      document.body.classList.toggle("menue-offen", offen);
+      sperren(offen);
       menueKnopf.setAttribute("aria-expanded", offen ? "true" : "false");
       menueKnopf.querySelector("use").setAttribute("href", "/assets/img/icons.svg#" + (offen ? "x" : "list"));
       menueKnopf.querySelector(".menue-text").textContent = offen ? "Schließen" : "Menü";
-      if (offen) { var erster = nav.querySelector("a"); if (erster) erster.focus(); }
+      if (offen) { var erster = nav.querySelector("a"); if (erster) erster.focus({ preventScroll: true }); }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("offen")) schliessen(true);
