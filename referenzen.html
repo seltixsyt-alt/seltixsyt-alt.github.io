@@ -22,28 +22,30 @@
 <meta property="og:image:alt" content="Startseite von DMS, Designed &amp; Measured by Stilke, mit Logo und Referenzen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/logo.svg" as="image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261203a">
-<link rel="stylesheet" href="/assets/css/rund.css?v=20261203a">
+<script src="/assets/js/thema.js?v=20261208b"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208b">
+<link rel="stylesheet" href="/assets/css/rund.css?v=20261208b">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/assets/js/main.js?v=20261203a" defer></script>
+<script src="/assets/js/main.js?v=20261208b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://david-stilke.de/"},{"@type":"ListItem","position":2,"name":"Referenzen","item":"https://david-stilke.de/referenzen.html"}]}</script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="wrap">
-    <a class="marke" href="/"><img src="/assets/img/logo.svg" width="388" height="64" alt="DMS, Designed &amp; Measured by Stilke, zur Startseite"></a>
+    <a class="marke" href="/" aria-label="DMS, Designed &amp; Measured by Stilke, zur Startseite"><img class="logo-hell-grund" src="/assets/img/logo.svg" width="388" height="64" alt=""><img class="logo-dunkel-grund" src="/assets/img/logo-hell.svg" width="388" height="64" alt="" loading="lazy"></a>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul><li><a href="/referenzen.html" aria-current="page">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul>
       <div class="nav-extra">
         <a class="knopf voll" href="/kontakt.html">Entwurf anfragen</a>
         <a class="knopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg>0151 53426408</a>
+        <button class="knopf thema-knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span>Dunkle Ansicht</span></button>
       </div>
     </nav>
+    <button class="thema-knopf thema-rund" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span class="sr">Dunkle Ansicht</span></button>
     <a class="knopf tel-kopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg><span>0151 53426408</span></a>
     <a class="knopf voll anfrage-kopf" href="/kontakt.html">Entwurf anfragen</a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#list"></use></svg><span class="menue-text">Menü</span></button>
@@ -68,6 +70,7 @@
         <p class="ort">Tischlerei, Reinbek bei Hamburg, 22 Seiten</p>
         <p class="kurz">Eine Meistertischlerei für Küchen, Schränke, Treppen und Türen. Jedes Projekt steht mit seinen Maßen da, und die Anfrage fragt gleich nach Raum, Maßen und Budget. Die Tischlerei ist erfunden, die Seite funktioniert wie eine echte.</p>
         <p class="stand-text">Beispiel-Website, die Tischlerei ist erfunden</p>
+        <p class="ref-preis"><span>Preisrahmen für eine Website wie diese</span><b>ab 1.630 €</b><a href="/referenz-tischlerei-streichmass.html#preis-titel">So setzt sich das zusammen</a></p>
         <div class="aktionen">
           <a class="knopf" href="/referenz-tischlerei-streichmass.html">Ansehen und ausprobieren <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
         </div>
@@ -80,6 +83,7 @@
         <p class="ort">Bauernhof mit Milchvieh, Köln, 8 Seiten</p>
         <p class="kurz">Ein Familienbetrieb mit Milchkühen, Ackerbau und Weideherde. Die Seite lebt von großen Fotos. Der Hof ist erfunden, die Seite funktioniert wie eine echte.</p>
         <p class="stand-text">Beispiel-Website, der Hof ist erfunden</p>
+        <p class="ref-preis"><span>Preisrahmen für eine Website wie diese</span><b>1.080 bis 1.580 €</b><a href="/referenz-hof-kiebitzaue.html#preis-titel">So setzt sich das zusammen</a></p>
         <div class="aktionen">
           <a class="knopf" href="/referenz-hof-kiebitzaue.html">Ansehen und ausprobieren <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
         </div>
@@ -92,6 +96,7 @@
         <p class="ort">Fahrschule aller Klassen, Hamburg, 17 Seiten</p>
         <p class="kurz">Vier Standorte, alle Führerscheinklassen und ein Theorieplan, den jeder Fahrschüler braucht. Hier ist er von jeder Seite aus einen Klick entfernt. Die Fahrschule ist erfunden, die Seite funktioniert wie eine echte.</p>
         <p class="stand-text">Beispiel-Website, die Fahrschule ist erfunden</p>
+        <p class="ref-preis"><span>Preisrahmen für eine Website wie diese</span><b>1.050 bis 1.550 €</b><a href="/referenz-fahrschule-elbkurs.html#preis-titel">So setzt sich das zusammen</a></p>
         <div class="aktionen">
           <a class="knopf" href="/referenz-fahrschule-elbkurs.html">Ansehen und ausprobieren <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
         </div>
@@ -104,6 +109,7 @@
         <p class="ort">Café mit Atelier, Berlin-Köpenick, 8 Seiten</p>
         <p class="kurz">Ein Café mit Atelier am Wasser. Die Vitrine wechselt jeden Tag, die Karte lässt sich durchsuchen, und für Torten gibt es einen Bestellzettel. Das Café ist erfunden, die Seite funktioniert wie eine echte.</p>
         <p class="stand-text">Beispiel-Website, das Café ist erfunden</p>
+        <p class="ref-preis"><span>Preisrahmen für eine Website wie diese</span><b>1.000 bis 1.500 €</b><a href="/referenz-cafe-staffelei.html#preis-titel">So setzt sich das zusammen</a></p>
         <div class="aktionen">
           <a class="knopf" href="/referenz-cafe-staffelei.html">Ansehen und ausprobieren <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
         </div>
@@ -116,6 +122,7 @@
         <p class="ort">Hausarztpraxis, Norderstedt, 10 Seiten</p>
         <p class="kurz">Wer krank ist, will zuerst wissen, ob gerade jemand da ist und wie er die Praxis erreicht. Die Seite zeigt es ganz oben und führt mit großen Fotos zu den häufigsten Anliegen. Die Praxis ist erfunden, die Seite funktioniert wie eine echte.</p>
         <p class="stand-text">Beispiel-Website, die Praxis ist erfunden</p>
+        <p class="ref-preis"><span>Preisrahmen für eine Website wie diese</span><b>1.080 bis 1.580 €</b><a href="/referenz-hausarztpraxis-lindenkamp.html#preis-titel">So setzt sich das zusammen</a></p>
         <div class="aktionen">
           <a class="knopf" href="/referenz-hausarztpraxis-lindenkamp.html">Ansehen und ausprobieren <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
         </div>
@@ -151,6 +158,7 @@
         <li><a href="/">Start</a></li>
         <li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li>
         <li><a href="/ratgeber.html">Ratgeber</a></li>
+        <li><a href="/website-check.html">Website-Check</a></li>
       </ul>
     </nav>
     <nav aria-label="Rechtliches">

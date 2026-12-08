@@ -9,7 +9,7 @@
   --kante: 12px;             /* Abstand der Blöcke zum Fensterrand und untereinander */
   --block-rund: 36px;
   --seite: #ece8e1;          /* Grund hinter den Blöcken */
-  --fuss-grund: #2b2e35;     /* Anthrazit */
+  --fuss-grund: #383e42;     /* Anthrazit */
 }
 @media (max-width: 640px) { :root { --kante: 8px; --block-rund: 24px; } }
 
@@ -17,7 +17,7 @@ html, body { background: var(--seite); }
 
 /* ---------- Navigation als schwebende Pille ---------- */
 .kopf { top: var(--kante); width: calc(100% - 2 * var(--kante)); max-width: 1400px; margin: var(--kante) auto 0; border: 0; border-radius: 999px; background: var(--grund);
-  box-shadow: 0 10px 15px -3px rgba(43, 46, 53, 0.1), 0 4px 6px -4px rgba(43, 46, 53, 0.1), 0 0 0 1px rgba(43, 46, 53, 0.04); }
+  box-shadow: 0 10px 15px -3px rgba(56, 62, 66, 0.1), 0 4px 6px -4px rgba(56, 62, 66, 0.1), 0 0 0 1px rgba(56, 62, 66, 0.04); }
 .kopf .wrap { padding-inline: clamp(1rem, 2.4vw, 1.75rem); }
 html { scroll-padding-top: calc(var(--kopf) + 2 * var(--kante) + 1.5rem); }
 /* Maßband-Fortschritt liegt jetzt unten in der Pille, der Haken wandert mit */
@@ -30,7 +30,7 @@ html { scroll-padding-top: calc(var(--kopf) + 2 * var(--kante) + 1.5rem); }
 /* Menü am Handy als schwebende Fläche unter der Pille */
 @media (max-width: 1100px) {
   .nav { inset: calc(var(--kopf) + 2 * var(--kante) + 6px) var(--kante) var(--kante) var(--kante); border: 0; border-radius: var(--block-rund);
-    box-shadow: 0 20px 40px -20px rgba(43, 46, 53, 0.35), 0 0 0 1px rgba(43, 46, 53, 0.05); }
+    box-shadow: 0 20px 40px -20px rgba(56, 62, 66, 0.35), 0 0 0 1px rgba(56, 62, 66, 0.05); }
 }
 
 /* ---------- Bereiche als abgerundete Blöcke ---------- */
@@ -98,7 +98,7 @@ main { display: flow-root; }
 
 /* Fortschritt hängt jetzt als eigenes schmales Band unter der Pille, statt eng unter Logo und Knöpfen (30.11.2026, dritter Durchgang) */
 .kopf::after, .fortschritt { top: calc(100% + 7px); bottom: auto; left: 56px; right: 56px; height: 7px; border-radius: 4px; }
-.kopf::after { background: #e2ddd5; box-shadow: 0 2px 6px -2px rgba(43, 46, 53, 0.25); }
+.kopf::after { background: #e2ddd5; box-shadow: 0 2px 6px -2px rgba(56, 62, 66, 0.25); }
 .fortschritt-haken { top: calc(100% + 5px); bottom: auto; height: 11px; width: 4px; border-radius: 2px; }
 @supports (animation-timeline: scroll()) {
   @keyframes haken-pille { from { left: 54px; } to { left: calc(100% - 58px); } }
@@ -106,7 +106,7 @@ main { display: flow-root; }
 /* Am Handy kein Fortschritt, damit oben nichts gedrängt wirkt */
 @media (max-width: 640px) { .kopf::after, .fortschritt, .fortschritt-haken { display: none; } }
 /* Spur mit festem hellem Grund und leichtem Schatten, damit dahinter kein Text durchscheint */
-.kopf::after { background: var(--grund); box-shadow: 0 0 0 1px rgba(43, 46, 53, 0.08), 0 4px 10px -4px rgba(43, 46, 53, 0.35); }
+.kopf::after { background: var(--grund); box-shadow: 0 0 0 1px rgba(56, 62, 66, 0.08), 0 4px 10px -4px rgba(56, 62, 66, 0.35); }
 
 /* Kopfzeile und Handy-Leiste ganz rund (30.11.2026, fünfter Durchgang): Knöpfe als Pillen,
    am Handy Logo und Menü weiter weg vom Bogen der Pille */
@@ -131,3 +131,12 @@ main { display: flow-root; }
 
 /* Fortschritts-Maßband unter der Navigation entfernt (03.12.2026, Davids Wunsch): auch die helle Spur weg */
 .kopf::after { content: none; }
+
+/* Dunkle Ansicht (08.12.2026): die Seite hinter den runden Blöcken ist das Anthrazit selbst */
+html[data-thema="dunkel"] { --seite: #383e42; --fuss-grund: #383e42; }
+
+/* Offenes Menü am Handy: "Schließen" stieß am runden Rand an, deshalb dort nur das Kreuz (08.12.2026) */
+@media (max-width: 480px) {
+  .menue-knopf[aria-expanded="true"] { width: 46px; min-width: 46px; height: 46px; padding: 0; }
+  .menue-knopf[aria-expanded="true"] .menue-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

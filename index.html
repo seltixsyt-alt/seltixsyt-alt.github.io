@@ -22,15 +22,15 @@
 <meta property="og:image:alt" content="Startseite von DMS, Designed &amp; Measured by Stilke, mit Logo und Referenzen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/logo.svg" as="image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261203a">
-<link rel="stylesheet" href="/assets/css/rund.css?v=20261203a">
-<script src="/assets/js/vorab.js?v=20261203a"></script>
+<script src="/assets/js/thema.js?v=20261208b"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208b">
+<link rel="stylesheet" href="/assets/css/rund.css?v=20261208b">
+<script src="/assets/js/vorab.js?v=20261208b"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/assets/js/main.js?v=20261203a" defer></script>
+<script src="/assets/js/main.js?v=20261208b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://david-stilke.de/#betrieb","name":"DMS, Designed & Measured by Stilke","alternateName":["DMS","Designed & Measured by Stilke"],"logo":"https://david-stilke.de/assets/img/logo.svg","description":"Webdesign für kleine und mittlere Betriebe: neue Websites, Redesigns, Formulare und Google-Grundlagen zu festen Preisen. Sitz in Schwedeneck bei Kiel.","url":"https://david-stilke.de/","telephone":"+4915153426408","email":"adresse-fehlt@example.invalid","image":"https://david-stilke.de/assets/img/social-preview.jpg","priceRange":"ab 300 €","address":{"@type":"PostalAddress","streetAddress":"Kirchstraße 28e","postalCode":"24229","addressLocality":"Schwedeneck","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"areaServed":{"@type":"Country","name":"Deutschland"},"founder":{"@type":"Person","name":"David-Laurence Stilke"},"knowsLanguage":"de"},{"@type":"WebSite","@id":"https://david-stilke.de/#website","name":"DMS, Designed & Measured by Stilke","alternateName":"DMS","url":"https://david-stilke.de/","inLanguage":"de","publisher":{"@id":"https://david-stilke.de/#betrieb"}}]}</script>
 </head>
 <body>
@@ -38,14 +38,16 @@
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="wrap">
-    <a class="marke" href="/"><img src="/assets/img/logo.svg" width="388" height="64" alt="DMS, Designed &amp; Measured by Stilke, zur Startseite"></a>
+    <a class="marke" href="/" aria-label="DMS, Designed &amp; Measured by Stilke, zur Startseite"><img class="logo-hell-grund" src="/assets/img/logo.svg" width="388" height="64" alt=""><img class="logo-dunkel-grund" src="/assets/img/logo-hell.svg" width="388" height="64" alt="" loading="lazy"></a>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul><li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul>
       <div class="nav-extra">
         <a class="knopf voll" href="/kontakt.html">Entwurf anfragen</a>
         <a class="knopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg>0151 53426408</a>
+        <button class="knopf thema-knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span>Dunkle Ansicht</span></button>
       </div>
     </nav>
+    <button class="thema-knopf thema-rund" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span class="sr">Dunkle Ansicht</span></button>
     <a class="knopf tel-kopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg><span>0151 53426408</span></a>
     <a class="knopf voll anfrage-kopf" href="/kontakt.html">Entwurf anfragen</a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#list"></use></svg><span class="menue-text">Menü</span></button>
@@ -79,6 +81,7 @@
     <h2 id="wegweiser-titel">Was trifft auf Sie zu?</h2>
     <p class="einleitung">Wählen Sie, wo Sie gerade stehen. Sie sehen sofort, was zu Ihnen passt und was es ungefähr kostet.</p>
     <ul class="wegweiser"><li><a class="weg" href="/leistungen.html?paket=0#rechner"><span class="weg-titel">Ich habe noch keine Website</span><span class="weg-text">Am Anfang reicht oft eine Seite mit allem Wichtigen: wer Sie sind, was Sie anbieten und wie man Sie erreicht.</span><span class="weg-passt">Passt: Neue One-Page-Website, 300 bis 500 €</span><span class="weg-mehr">Preis berechnen <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></span></a></li><li><a class="weg" href="/leistungen.html?paket=1#rechner"><span class="weg-titel">Meine Website ist veraltet</span><span class="weg-text">Texte und Fotos werden übernommen, alles wird neu aufgebaut, und alte Adressen leiten weiter. So bleiben Ihre Treffer bei Google erhalten.</span><span class="weg-passt">Passt: One-Pager neu machen, 350 bis 550 €, oder eine größere Seite mit übernommenen Inhalten</span><span class="weg-mehr">Preis berechnen <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></span></a></li><li><a class="weg" href="/kontakt.html?auswahl=Einzelne%20%C3%84nderungen%20an%20meiner%20Website"><span class="weg-titel">Ich brauche nur einzelne Änderungen</span><span class="weg-text">Neue Öffnungszeiten, ein anderes Foto, ein Text mehr: Bei Seiten von DMS übernimmt das die Wartung. Ist Ihre Seite woanders entstanden, schreiben Sie kurz, worum es geht. Dann klären wir, ob sich die Änderung lohnt oder ein Neubau günstiger ist.</span><span class="weg-passt">Passt: Wartung, optional buchbar für 29 bis 49 € im Monat</span><span class="weg-mehr">Änderung anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></span></a></li></ul>
+    <p class="wegweiser-check">Nicht sicher, ob Ihre Seite veraltet ist? <a href="/website-check.html">In zwei Minuten selbst prüfen</a></p>
   </div>
 </section>
 
@@ -278,6 +281,7 @@
         <li><a href="/">Start</a></li>
         <li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li>
         <li><a href="/ratgeber.html">Ratgeber</a></li>
+        <li><a href="/website-check.html">Website-Check</a></li>
       </ul>
     </nav>
     <nav aria-label="Rechtliches">

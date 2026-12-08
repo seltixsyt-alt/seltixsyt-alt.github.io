@@ -38,8 +38,8 @@
   --grund: #fbfaf7;           /* warmes Off-White */
   --flaeche: #f3f0ea;
   --flaeche-2: #eae5dc;
-  --text: #2b2e35;            /* Anthrazit, 13:1 auf Grund */
-  --grau: #575c67;            /* 6,4:1 auf Grund */
+  --text: #383e42;            /* Anthrazitgrau wie RAL 7016, 10,4:1 auf Grund */
+  --grau: #545e64;            /* gleicher Farbton wie Anthrazit und Petrol, 6,4:1 auf Grund */
   --linie: #e5e0d7;
   --akzent: #1f4e6b;          /* Petrolblau als Fläche, weiße Schrift darauf 8,9:1 */
   --akzent-hover: #173b52;
@@ -50,9 +50,9 @@
   --stahl: #a9a59c;
   --fehler: #b42318;
   --ok: #1f7a44;
-  --rahmen: #2b2e35;
-  --rand-feld: #7e8590;
-  --zahl-leise: #8b8f97;
+  --rahmen: #383e42;
+  --rand-feld: #7c868d;
+  --zahl-leise: #899298;
   --gewaehlt: #e6eff3;        /* gewählte Karten und Knöpfe */
   --gewaehlt-hell: #d5e4ec;
 
@@ -63,14 +63,16 @@
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 7rem;
   --rund: 12px;
   --kopf: 72px;
-  --schatten: 0 24px 48px -28px rgba(43, 46, 53, 0.28), 0 0 0 1px rgba(43, 46, 53, 0.06);
+  --schatten: 0 24px 48px -28px rgba(56, 62, 66, 0.28), 0 0 0 1px rgba(56, 62, 66, 0.06);
   --striche:
     repeating-linear-gradient(to right, rgba(255, 255, 255, 0.95) 0 2px, transparent 2px 80px),
     repeating-linear-gradient(to right, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px 16px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-tap-highlight-color: rgba(31, 78, 107, 0.15); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--kopf) + 1.5rem); background: var(--grund); }
+html { -webkit-tap-highlight-color: rgba(31, 78, 107, 0.15); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--kopf) + 1.5rem); background: var(--grund); color: var(--text); accent-color: var(--akzent); }
+/* Kein Schwarz: Bedienelemente erben die Schriftfarbe, statt die Standardfarbe des Browsers zu nehmen */
+button, input, select, textarea, optgroup { color: inherit; caret-color: currentColor; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--grund); color: var(--text);
@@ -279,7 +281,7 @@ body.menue-offen { overflow: hidden; }
 .zugband-zahl.rechts { transform: translateX(20px); color: var(--akzent-text); }
 .zugband-griff {
   position: absolute; top: 0; left: 100%; width: 24px; height: 60px; margin-left: -12px; padding: 0; border-radius: 4px; background: var(--stahl); border: 2px solid var(--rahmen);
-  cursor: ew-resize; box-shadow: 0 6px 16px rgba(43, 46, 53, 0.3); touch-action: none;
+  cursor: ew-resize; box-shadow: 0 6px 16px rgba(56, 62, 66, 0.3); touch-action: none;
 }
 .zugband-griff::after { content: ""; position: absolute; left: 50%; top: 16px; bottom: 16px; width: 2px; margin-left: -1px; background: var(--rahmen); box-shadow: -5px 0 0 var(--rahmen), 5px 0 0 var(--rahmen); }
 .zugband-griff:focus-visible { outline: 3px solid var(--akzent-text); outline-offset: 3px; }
@@ -289,8 +291,8 @@ body.menue-offen { overflow: hidden; }
 .zugband-marken span:last-child { transform: translateX(-100%); }
 .zugband-hinweis { margin-top: var(--s3); font-size: 0.875rem; color: var(--grau); }
 
-.buehne { position: relative; margin-top: var(--s4); height: clamp(520px, 76vh, 780px); overflow: hidden; border-radius: 8px; background: repeating-linear-gradient(to right, rgba(43, 46, 53, 0.06) 0 1px, transparent 1px 40px), var(--grund); }
-.abschnitt:not(.flaeche) .buehne { background: repeating-linear-gradient(to right, rgba(43, 46, 53, 0.06) 0 1px, transparent 1px 40px), var(--flaeche); }
+.buehne { position: relative; margin-top: var(--s4); height: clamp(520px, 76vh, 780px); overflow: hidden; border-radius: 8px; background: repeating-linear-gradient(to right, rgba(56, 62, 66, 0.06) 0 1px, transparent 1px 40px), var(--grund); }
+.abschnitt:not(.flaeche) .buehne { background: repeating-linear-gradient(to right, rgba(56, 62, 66, 0.06) 0 1px, transparent 1px 40px), var(--flaeche); }
 .geraet { position: absolute; top: 14px; left: 50%; background: var(--rahmen); transform-origin: top center; transform: translateX(-50%); box-shadow: var(--schatten); }
 .geraet iframe { border: 0; background: #fff; width: 100%; height: 100%; }
 .geraet[data-art="handy"] { padding: 12px; border-radius: 44px; }
@@ -426,7 +428,7 @@ body.menue-offen { overflow: hidden; }
 .referenz { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
 .referenz:nth-child(even) .referenz-bild { order: 2; }
 .referenz-bild { display: block; border: 8px solid var(--rahmen); border-top-width: 22px; border-radius: 10px; background: var(--rahmen); overflow: hidden; box-shadow: var(--schatten); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.referenz-bild:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -32px rgba(43, 46, 53, 0.45), 0 0 0 2px var(--akzent); }
+.referenz-bild:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -32px rgba(56, 62, 66, 0.45), 0 0 0 2px var(--akzent); }
 .referenz-bild img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .referenz h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
 .referenz h2 a { text-decoration: none; }
@@ -536,7 +538,7 @@ body.menue-offen { overflow: hidden; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
 @media print {
-  body { background: #fff; color: #000; }
+  body { background: #fff; color: #383e42; }
   .kopf, .fuss, .band, .vorfuehrung, .massband, .preisband, .fortschritt { display: none; }
 }
 
@@ -593,7 +595,7 @@ body.menue-offen { overflow: hidden; }
 .probe-hinweis.gut { color: var(--ok); font-weight: 600; }
 .probe-hinweis.fehlt { color: var(--fehler); font-weight: 600; }
 .karte-probe { display: grid; gap: var(--s4); padding: var(--s5); border-radius: 8px; border: 1px dashed var(--rand-feld); background: var(--grund);
-  background-image: repeating-linear-gradient(0deg, rgba(43, 46, 53, 0.04) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(43, 46, 53, 0.04) 0 1px, transparent 1px 24px); }
+  background-image: repeating-linear-gradient(0deg, rgba(56, 62, 66, 0.04) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(56, 62, 66, 0.04) 0 1px, transparent 1px 24px); }
 .karte-probe-text { color: var(--grau); font-size: 0.9375rem; }
 .karte-probe.geladen { border-style: solid; border-color: var(--akzent); }
 .karte-probe-knopf { justify-self: start; }
@@ -773,7 +775,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .fw-wahl > span { display: grid; gap: 3px; height: 100%; padding: var(--s4); border: 2px solid var(--linie); border-radius: 8px; background: var(--grund); transition: border-color 0.15s ease, background-color 0.15s ease; }
 .fw-wahl b { font-weight: 600; line-height: 1.25; }
 .fw-branchen { font-size: 0.875rem; color: var(--grau); line-height: 1.35; }
-.fw-farben { display: grid; grid-template-columns: 4fr 2fr 2.2fr 0.8fr 1fr; height: 30px; margin-top: var(--s3); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(43, 46, 53, 0.14); }
+.fw-farben { display: grid; grid-template-columns: 4fr 2fr 2.2fr 0.8fr 1fr; height: 30px; margin-top: var(--s3); border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(56, 62, 66, 0.14); }
 .fw-farben span { display: block; }
 .fw-wahl:hover > span { border-color: var(--rand-feld); }
 .fw-wahl input:checked + span { border-color: var(--akzent); background: var(--gewaehlt); box-shadow: inset 0 0 0 1px var(--akzent); }
@@ -807,7 +809,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .fw-codes div { display: grid; gap: 4px; }
 .fw-codes dt { font-size: 0.8125rem; color: var(--grau); }
 .fw-codes dd { margin: 0; display: grid; gap: 6px; }
-.fw-punkt { display: block; height: 34px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(43, 46, 53, 0.14); }
+.fw-punkt { display: block; height: 34px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(56, 62, 66, 0.14); }
 .fw-codes code { font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .fw-gemessen { margin-top: var(--s3); font-size: 0.9375rem; color: var(--grau); }
 .fw-gemessen b { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -956,12 +958,12 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
    ===================================================================== */
 @font-face { font-family: "W Fraunces"; src: url("/demo/hof/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 @font-face { font-family: "W Garamond"; src: url("/demo/cafe/assets/fonts/ebgaramond.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "W Source"; src: url("/demo/praxis/assets/fonts/sourcesans3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "W Figtree"; src: url("/demo/praxis/assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: "W Hanken"; src: url("/demo/tischlerei/assets/fonts/hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "W Jakarta"; src: url("/demo/fahrschule/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 .wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 600; color: #223c2b; letter-spacing: -0.01em; }
 .wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #6e0a16; letter-spacing: 0; }
-.wechsel-wort.w-praxis { font-family: "W Source", "Segoe UI", sans-serif; font-weight: 600; color: #1f4d40; letter-spacing: -0.01em; }
+.wechsel-wort.w-praxis { font-family: "W Figtree", "Segoe UI", sans-serif; font-weight: 800; color: #1d6584; letter-spacing: -0.025em; }
 .wechsel-wort.w-tischlerei { font-family: "W Hanken", "Segoe UI", sans-serif; font-weight: 700; color: #b33c0c; letter-spacing: -0.02em; }
 .wechsel-wort.w-fahrschule { font-family: "W Jakarta", "Segoe UI", sans-serif; font-weight: 800; color: #b0005f; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1028,7 +1030,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 
 @media (hover: hover) {
   .funktion { transition: box-shadow 0.25s ease, transform 0.25s ease; }
-  .funktion-formular:hover, .funktion-karte:hover { box-shadow: 0 18px 40px -30px rgba(43, 46, 53, 0.45); }
+  .funktion-formular:hover, .funktion-karte:hover { box-shadow: 0 18px 40px -30px rgba(56, 62, 66, 0.45); }
 }
 @media (max-width: 900px) {
   .funktionen { grid-template-columns: 1fr; grid-template-areas: "formular" "offen" "karte"; }
@@ -1086,7 +1088,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .weg-passt { font-size: 0.875rem; color: var(--text); padding-top: var(--s3); border-top: 1px solid var(--linie); }
 .weg-mehr { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--akzent-text); }
 .weg-mehr .icon { transition: transform 0.2s ease; }
-.weg:hover { box-shadow: 0 18px 40px -28px rgba(43, 46, 53, 0.45); }
+.weg:hover { box-shadow: 0 18px 40px -28px rgba(56, 62, 66, 0.45); }
 .weg:hover .weg-mehr .icon { transform: translateX(4px); }
 .weg:focus-visible { outline: 3px solid var(--akzent-text); outline-offset: 3px; }
 @media (max-width: 900px) { .wegweiser { grid-template-columns: 1fr; } }
@@ -1116,7 +1118,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .handy-leiste { display: none; }
 @media (max-width: 640px) {
   .handy-leiste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 30;
-    padding: 6px; border-radius: 18px; background: rgba(251, 250, 247, 0.96); box-shadow: 0 10px 30px -12px rgba(43, 46, 53, 0.45), 0 0 0 1px rgba(43, 46, 53, 0.08); }
+    padding: 6px; border-radius: 18px; background: rgba(251, 250, 247, 0.96); box-shadow: 0 10px 30px -12px rgba(56, 62, 66, 0.45), 0 0 0 1px rgba(56, 62, 66, 0.08); }
   .handy-leiste a { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 46px; padding: 0 4px; white-space: nowrap; border-radius: 13px; font-size: 0.875rem; font-weight: 600; color: var(--text); text-decoration: none; }
   .handy-leiste a:active { background: var(--flaeche-2); }
   .handy-leiste .icon { width: 18px; height: 18px; }
@@ -1150,7 +1152,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .massband { height: 76px; }
 .massband li { bottom: 8px; }
 .massband li::before { height: 14px; bottom: auto; top: -50px; }
-.massband .ihr-bildschirm span { left: 0; right: auto; top: 27px; padding: 3px 12px; font-size: 0.8125rem; line-height: 1.3; box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.4); }
+.massband .ihr-bildschirm span { left: 0; right: auto; top: 27px; padding: 3px 12px; font-size: 0.8125rem; line-height: 1.3; box-shadow: 0 4px 12px -6px rgba(56, 62, 66, 0.45); }
 @media (max-width: 640px) { .massband .m1280 { transform: translateX(-60%); } }
 
 /* Fortschritt oben: das Band wird aufgedeckt statt gestreckt, die Striche behalten ihren Abstand */
@@ -1206,14 +1208,15 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
    Kopfbereich und Handy-Startseite (30.11.2026, dritter Durchgang)
    ===================================================================== */
 /* "Websites für" in Graphit, "Ihren Betrieb" in einem klaren, ruhigen Blau, damit beides zu unterscheiden ist */
-.held h1 { color: #3a3f47; }
-.held .wechsel { color: #2d6a99; }
+.held h1 { color: var(--text); }
+/* Terrakotta: das warme Licht aus dem Hof-Foto, Gegenfarbe zum Petrol des Maßbands (08.12.2026) */
+.held .wechsel { color: #a54a24; }
 /* Jede Branche in Schrift, Stärke und Farbe ihrer Beispiel-Website (Werte aus den Seiten gemessen) */
 .wechsel-wort.w-tischlerei { font-family: "W Hanken", "Segoe UI", sans-serif; font-weight: 760; color: #ee5a24; letter-spacing: -0.028em; }
-.wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 500; color: #3d6a4b; letter-spacing: -0.01em; }
+.wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 500; color: #735034; letter-spacing: -0.01em; }
 .wechsel-wort.w-fahrschule { font-family: "W Jakarta", "Segoe UI", sans-serif; font-weight: 800; color: #e3007a; letter-spacing: -0.022em; }
-.wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #6e0a16; letter-spacing: -0.01em; }
-.wechsel-wort.w-praxis { font-family: "W Source", "Segoe UI", sans-serif; font-weight: 750; color: #1f4d40; letter-spacing: -0.015em; }
+.wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #870000; letter-spacing: -0.01em; }
+.wechsel-wort.w-praxis { font-family: "W Figtree", "Segoe UI", sans-serif; font-weight: 800; color: #1d6584; letter-spacing: -0.025em; }
 
 /* Handy im Kopfbereich etwas tiefer und weiter rechts */
 .held-geraete { padding-bottom: 13%; }
@@ -1301,3 +1304,128 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
    clip statt hidden, damit die Kopfzeile weiter mitläuft (sticky). Hineinzoomen bleibt erlaubt. */
 html, body { overflow-x: clip; max-width: 100%; }
 img, svg, video, iframe { max-width: 100%; }
+
+/* ==========================================================================
+   Preisrahmen an den Referenzen (08.12.2026), gerechnet aus der Preisliste
+   ========================================================================== */
+.ref-preis { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--linie); display: grid; gap: 2px; }
+.ref-preis span { font-size: 0.875rem; color: var(--grau); }
+.ref-preis b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ref-preis a { justify-self: start; font-size: 0.9375rem; min-height: 32px; display: inline-flex; align-items: center; }
+.ref-kosten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
+.ref-kosten .einleitung { margin-top: var(--s4); }
+.ref-kosten .klein { margin-top: var(--s4); max-width: 52ch; }
+.ref-kosten-link { margin-top: var(--s5); }
+.ref-rechnung { margin: 0; padding: var(--s5); border-radius: var(--rund); background: var(--flaeche); }
+.ref-rechnung div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--linie); }
+.ref-rechnung div:first-child { padding-top: 0; }
+.ref-rechnung dt { color: var(--grau); }
+.ref-rechnung dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ref-rechnung .summe { border-bottom: 0; padding-bottom: 0; border-top: 2px solid var(--akzent); margin-top: -1px; }
+.ref-rechnung .summe dt { color: var(--text); font-weight: 600; }
+.ref-rechnung .summe dd { font-size: 1.35rem; }
+.ref-kosten + .blaettern { margin-top: var(--s8); }
+@media (max-width: 860px) { .ref-kosten { grid-template-columns: 1fr; gap: var(--s5); } }
+@media (max-width: 420px) { .ref-rechnung { padding: var(--s4); } .ref-rechnung div { flex-wrap: wrap; gap: 2px var(--s4); } }
+
+/* ==========================================================================
+   Website-Check (08.12.2026): acht Fragen, Ergebnis bleibt daneben stehen
+   ========================================================================== */
+.wegweiser-check { margin-top: var(--s5); color: var(--grau); }
+.selbsttest { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
+.st-fragen { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.st-frage { background: var(--grund); border-radius: var(--rund); padding: var(--s5); border-left: 4px solid var(--linie); transition: border-color 0.2s ease; }
+.st-frage.passt { border-left-color: var(--ok); }
+.st-frage.offen { border-left-color: var(--koralle); }
+.st-frage fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.st-frage legend { display: flex; gap: var(--s3); align-items: baseline; padding: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.st-nr { flex: none; font-variant-numeric: tabular-nums; color: var(--akzent-text); width: 1.5rem; }
+.st-hilfe { margin: var(--s3) 0 0 calc(1.5rem + var(--s3)); color: var(--grau); font-size: 0.9375rem; max-width: 60ch; }
+.st-wahl { margin: var(--s4) 0 0 calc(1.5rem + var(--s3)); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.st-wahl label { position: relative; cursor: pointer; }
+.st-wahl input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.st-wahl span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1.5px solid var(--rand-feld); border-radius: 999px; font-weight: 600; background: var(--grund); transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.st-wahl label:hover span { border-color: var(--akzent); }
+.st-wahl input:checked + span { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.st-wahl input:focus-visible + span { outline: 3px solid var(--akzent-text); outline-offset: 3px; }
+.st-ergebnis { position: sticky; top: calc(var(--kopf) + 2rem); background: var(--grund); border-radius: var(--rund); padding: var(--s6); box-shadow: var(--schatten); }
+.st-titel { font-size: 0.875rem; font-weight: 600; color: var(--grau); }
+.st-stand { margin-top: var(--s2); font-weight: 600; }
+.st-skala { margin-top: var(--s4); height: 10px; border-radius: 999px; background: var(--flaeche-2); overflow: hidden; }
+.st-skala-wert { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--akzent); transition: width 0.3s ease; }
+.st-skala[data-stand="1"] .st-skala-wert { width: 12.5%; }
+.st-skala[data-stand="2"] .st-skala-wert { width: 25%; }
+.st-skala[data-stand="3"] .st-skala-wert { width: 37.5%; }
+.st-skala[data-stand="4"] .st-skala-wert { width: 50%; }
+.st-skala[data-stand="5"] .st-skala-wert { width: 62.5%; }
+.st-skala[data-stand="6"] .st-skala-wert { width: 75%; }
+.st-skala[data-stand="7"] .st-skala-wert { width: 87.5%; }
+.st-skala[data-stand="8"] .st-skala-wert { width: 100%; }
+.st-urteil { margin-top: var(--s5); padding-top: var(--s5); border-top: 2px solid var(--akzent); }
+.st-urteil h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.st-urteil p { margin-top: var(--s3); }
+.st-punkte { margin: var(--s4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
+.st-punkte li { padding-left: 1.25rem; position: relative; }
+.st-punkte li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--koralle); }
+.st-aktionen { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5) !important; }
+.st-ergebnis > .klein { margin-top: var(--s5); }
+.st-neu { margin-top: var(--s4); }
+@media (max-width: 900px) {
+  .selbsttest { grid-template-columns: 1fr; gap: var(--s5); }
+  .st-ergebnis { position: static; padding: var(--s5); }
+  .st-frage { padding: var(--s4); }
+  .st-hilfe, .st-wahl { margin-left: 0; }
+}
+
+/* ==========================================================================
+   Dunkle Ansicht (08.12.2026): Anthrazit als Grund, nirgends Schwarz.
+   thema.js setzt data-thema vor dem ersten Bild, der Knopf in der Kopfzeile schaltet um.
+   Dunkelster Ton ist das Anthrazit #383e42, alles andere liegt heller darüber.
+   ========================================================================== */
+.logo-dunkel-grund { display: none; }
+.thema-rund { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid var(--text); border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.thema-rund[hidden], .thema-knopf[hidden] { display: none; }
+.thema-rund:hover { background: var(--text); color: var(--grund); }
+.thema-rund .icon { width: 22px; height: 22px; transition: transform 0.3s ease; }
+.thema-knopf[aria-pressed="true"] .icon { transform: rotate(180deg); }
+@media (max-width: 1100px) { .thema-rund { display: none; } }
+
+html[data-thema="dunkel"] {
+  color-scheme: dark;
+  --grund: #40464a;
+  --flaeche: #484e53;
+  --flaeche-2: #50575c;
+  --text: #f3f0ea;
+  --grau: #d0d4d6;
+  --linie: #5c6368;
+  --akzent: #2a6a8d;
+  --akzent-hover: #327aa1;
+  --akzent-text: #a9d3ea;
+  --akzent-text-hover: #c6e2f2;
+  --koralle: #e08a66;
+  --stahl: #8d949a;
+  --fehler: #ffb4a6;
+  --ok: #8fd6a8;
+  --rahmen: #6b7379;
+  --rand-feld: #8f989f;
+  --zahl-leise: #9aa2a8;
+  --gewaehlt: #2f5368;
+  --gewaehlt-hell: #3a6079;
+  --schatten: 0 0 0 1px rgba(243, 240, 234, 0.09);
+}
+html[data-thema="dunkel"] .logo-hell-grund { display: none; }
+html[data-thema="dunkel"] .logo-dunkel-grund { display: block; }
+html[data-thema="dunkel"] .preisband-balken { background: var(--gewaehlt); border-color: var(--gewaehlt-hell); }
+html[data-thema="dunkel"] .preisband-balken.hervor { background: var(--akzent); border-color: var(--akzent); }
+html[data-thema="dunkel"] .rechner-ergebnis .leise { color: rgba(255, 255, 255, 0.92); }
+html[data-thema="dunkel"] .handy-leiste { background: rgba(64, 70, 74, 0.96); }
+html[data-thema="dunkel"] .probe-ergebnis.fehlt { background: #5a4a47; }
+html[data-thema="dunkel"] .knopf.voll { --wisch: var(--akzent-hover); }
+html[data-thema="dunkel"] .knopf.voll:hover { border-color: var(--akzent-hover); }
+/* Wörter im Kopfbereich: die Farben, die die Beispiel-Websites in ihrer eigenen dunklen Ansicht nutzen */
+html[data-thema="dunkel"] .held .wechsel { color: #ec9d7c; }
+html[data-thema="dunkel"] .wechsel-wort.w-tischlerei { color: #ff6a33; }
+html[data-thema="dunkel"] .wechsel-wort.w-hof { color: #ddceac; }
+html[data-thema="dunkel"] .wechsel-wort.w-fahrschule { color: #ff84bf; }
+html[data-thema="dunkel"] .wechsel-wort.w-cafe { color: #f5b3bc; }
+html[data-thema="dunkel"] .wechsel-wort.w-praxis { color: #8fcbe6; }

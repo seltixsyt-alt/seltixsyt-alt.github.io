@@ -22,34 +22,36 @@
 <meta property="og:image:alt" content="Startseite von DMS, Designed &amp; Measured by Stilke, mit Logo und Referenzen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/logo.svg" as="image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261203a">
-<link rel="stylesheet" href="/assets/css/rund.css?v=20261203a">
+<script src="/assets/js/thema.js?v=20261208b"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208b">
+<link rel="stylesheet" href="/assets/css/rund.css?v=20261208b">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/assets/js/main.js?v=20261203a" defer></script>
+<script src="/assets/js/main.js?v=20261208b" defer></script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="wrap">
-    <a class="marke" href="/"><img src="/assets/img/logo.svg" width="388" height="64" alt="DMS, Designed &amp; Measured by Stilke, zur Startseite"></a>
+    <a class="marke" href="/" aria-label="DMS, Designed &amp; Measured by Stilke, zur Startseite"><img class="logo-hell-grund" src="/assets/img/logo.svg" width="388" height="64" alt=""><img class="logo-dunkel-grund" src="/assets/img/logo-hell.svg" width="388" height="64" alt="" loading="lazy"></a>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul><li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul>
       <div class="nav-extra">
         <a class="knopf voll" href="/kontakt.html">Entwurf anfragen</a>
         <a class="knopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg>0151 53426408</a>
+        <button class="knopf thema-knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span>Dunkle Ansicht</span></button>
       </div>
     </nav>
+    <button class="thema-knopf thema-rund" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span class="sr">Dunkle Ansicht</span></button>
     <a class="knopf tel-kopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg><span>0151 53426408</span></a>
     <a class="knopf voll anfrage-kopf" href="/kontakt.html">Entwurf anfragen</a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#list"></use></svg><span class="menue-text">Menü</span></button>
   </div>
 </header>
 <main id="inhalt">
-<section class="seitenkopf"><div class="wrap"><h1>Datenschutz&shy;erklärung</h1><p class="unter">Kurz gesagt: Diese Website setzt keine Cookies zum Tracken, bindet keine fremden Dienste ein und speichert nichts in Ihrem Browser. Ausnahmen gibt es nur in den Vorführungen, und auch dort erst, wenn Sie etwas anklicken.</p></div></section>
+<section class="seitenkopf"><div class="wrap"><h1>Datenschutz&shy;erklärung</h1><p class="unter">Kurz gesagt: Diese Website setzt keine Cookies zum Tracken, bindet keine fremden Dienste ein und speichert in Ihrem Browser nur eines, und das nur, wenn Sie selbst umschalten: ob Sie die helle oder die dunkle Ansicht gewählt haben. Weitere Ausnahmen gibt es nur in den Vorführungen, und auch dort erst, wenn Sie etwas anklicken.</p></div></section>
 <section class="abschnitt" aria-label="Datenschutzerklärung">
   <div class="wrap recht">
     <h2>1. Verantwortlich</h2>
@@ -68,6 +70,8 @@
     <h2>4. Keine Cookies, kein Tracking</h2>
     <p>Die Seiten dieser Website setzen keine Cookies, nutzen keine Statistik- oder Werbedienste und laden keine Schriften oder Skripte von fremden Servern.</p>
     <p id="karte">Eine Ausnahme gibt es nur, wenn Sie selbst klicken: Auf der Startseite können Sie unter „Drei Helfer zum Ausprobieren“ eine Karte von Kiel laden. Erst nach Ihrem Klick lädt die Karte von OpenStreetMap. Dabei wird Ihre IP-Adresse an die OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Großbritannien, übertragen (Art. 6 Abs. 1 lit. a DSGVO, Ihre Einwilligung durch den Klick). Für Großbritannien gibt es einen Angemessenheitsbeschluss der EU-Kommission. Was OpenStreetMap dabei verarbeitet, steht in der <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>. Ohne Klick wird nichts geladen.</p>
+
+    <p id="ansicht">Die Seite gibt es in einer hellen und einer dunklen Ansicht. Ohne Ihr Zutun richtet sie sich nach der Einstellung Ihres Geräts, dabei wird nichts gespeichert. Wenn Sie die Ansicht über den Knopf in der Kopfzeile selbst umstellen, legt Ihr Browser diese Wahl im lokalen Speicher unter <code>dms-thema</code> ab, damit sie beim nächsten Seitenaufruf erhalten bleibt. Der Eintrag bleibt auf Ihrem Gerät, wird nicht an den Server übertragen und enthält keine Angaben zu Ihrer Person. Das Speichern ist nötig, um die von Ihnen gewünschte Einstellung bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit in Ihrem Browser löschen.</p>
 
     <h2 id="vorfuehrungen">5. Vorführungen der Referenzen</h2>
     <p>Die Vorführungen unter <code>/demo/</code> sind fünf Websites: ein Entwurf für einen Betrieb und vier Beispiel-Websites mit erfundenen Betrieben. Formulare darin senden nichts, die Antworten erzeugt Ihr Browser selbst. Zwei Vorführungen haben einen Cookie-Hinweis, so wie er auf einer echten Seite wäre:</p>
@@ -99,6 +103,7 @@
         <li><a href="/">Start</a></li>
         <li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li>
         <li><a href="/ratgeber.html">Ratgeber</a></li>
+        <li><a href="/website-check.html">Website-Check</a></li>
       </ul>
     </nav>
     <nav aria-label="Rechtliches">

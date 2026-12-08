@@ -22,28 +22,30 @@
 <meta property="og:image:alt" content="Startseite von DMS, Designed &amp; Measured by Stilke, mit Logo und Referenzen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/logo.svg" as="image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261203a">
-<link rel="stylesheet" href="/assets/css/rund.css?v=20261203a">
+<script src="/assets/js/thema.js?v=20261208b"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208b">
+<link rel="stylesheet" href="/assets/css/rund.css?v=20261208b">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/assets/js/main.js?v=20261203a" defer></script>
+<script src="/assets/js/main.js?v=20261208b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://david-stilke.de/"},{"@type":"ListItem","position":2,"name":"Referenzen","item":"https://david-stilke.de/referenzen.html"},{"@type":"ListItem","position":3,"name":"Hausarztpraxis Lindenkamp","item":"https://david-stilke.de/referenz-hausarztpraxis-lindenkamp.html"}]}</script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="wrap">
-    <a class="marke" href="/"><img src="/assets/img/logo.svg" width="388" height="64" alt="DMS, Designed &amp; Measured by Stilke, zur Startseite"></a>
+    <a class="marke" href="/" aria-label="DMS, Designed &amp; Measured by Stilke, zur Startseite"><img class="logo-hell-grund" src="/assets/img/logo.svg" width="388" height="64" alt=""><img class="logo-dunkel-grund" src="/assets/img/logo-hell.svg" width="388" height="64" alt="" loading="lazy"></a>
     <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul><li><a href="/referenzen.html" aria-current="page">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul>
       <div class="nav-extra">
         <a class="knopf voll" href="/kontakt.html">Entwurf anfragen</a>
         <a class="knopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg>0151 53426408</a>
+        <button class="knopf thema-knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span>Dunkle Ansicht</span></button>
       </div>
     </nav>
+    <button class="thema-knopf thema-rund" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#kontrast"></use></svg><span class="sr">Dunkle Ansicht</span></button>
     <a class="knopf tel-kopf" href="tel:+4915153426408"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#phone"></use></svg><span>0151 53426408</span></a>
     <a class="knopf voll anfrage-kopf" href="/kontakt.html">Entwurf anfragen</a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#list"></use></svg><span class="menue-text">Menü</span></button>
@@ -125,8 +127,20 @@
     <p class="leise klein">Im Labortest mit Lighthouse (lokal, Handy) erreichten alle Seiten 100 von 100 Punkten für Leistung, Barrierefreiheit und Best Practices. Das sind Laborwerte ohne echtes Netz.</p>
   </div>
 </section>
-<section class="abschnitt">
+<section class="abschnitt" aria-labelledby="preis-titel">
   <div class="wrap">
+    <div class="ref-kosten">
+      <div>
+        <h2 id="preis-titel">Was eine Website wie diese kostet</h2>
+        <p class="einleitung">Gerechnet nach der Preisliste, mit 10 Seiten und den Extras, die in dieser Seite stecken.</p>
+        <p class="klein leise">Das ist ein Rahmen und ein Endpreis. Den genauen Festpreis bekommen Sie nach dem kostenlosen Entwurf. Domain und Hosting zahlen Sie direkt beim Anbieter.</p>
+        <p class="ref-kosten-link"><a class="knopf" href="/leistungen.html?paket=3#rechner">Eigenen Preis berechnen <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a></p>
+      </div>
+      <dl class="ref-rechnung">
+        <div><dt>Paket: Firmenseite, 6 bis 20 Seiten</dt><dd>950 bis 1.450 €</dd></div><div><dt>Kontaktformular</dt><dd>50 €</dd></div><div><dt>Karte zur Anfahrt</dt><dd>30 €</dd></div><div><dt>Impressum und Datenschutz</dt><dd>50 €</dd></div>
+        <div class="summe"><dt>Rahmen zusammen</dt><dd>1.080 bis 1.580 €</dd></div>
+      </dl>
+    </div>
     <nav class="blaettern" aria-label="Weitere Referenzen">
       <a href="/referenz-cafe-staffelei.html"><span>Vorherige Referenz</span><b>Café Staffelei</b></a>
       <a class="naechste" href="/referenz-tischlerei-streichmass.html"><span>Nächste Referenz</span><b>Tischlerei Streichmaß</b></a>
@@ -160,6 +174,7 @@
         <li><a href="/">Start</a></li>
         <li><a href="/referenzen.html">Referenzen</a></li><li><a href="/leistungen.html">Leistungen und Preise</a></li><li><a href="/ueber-mich.html">Über mich</a></li><li><a href="/kontakt.html">Kontakt</a></li>
         <li><a href="/ratgeber.html">Ratgeber</a></li>
+        <li><a href="/website-check.html">Website-Check</a></li>
       </ul>
     </nav>
     <nav aria-label="Rechtliches">

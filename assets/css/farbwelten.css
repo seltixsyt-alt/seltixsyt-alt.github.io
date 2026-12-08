@@ -11,8 +11,8 @@
 .fw-salbei .fw-farben span:nth-child(2), .fw-info-salbei .fw-codes div:nth-child(2) .fw-punkt { background-color: #EEF1E6; }
 .fw-salbei .fw-farben span:nth-child(3), .fw-info-salbei .fw-codes div:nth-child(3) .fw-punkt { background-color: #50623A; }
 .fw-salbei .fw-farben span:nth-child(4), .fw-info-salbei .fw-codes div:nth-child(4) .fw-punkt { background-color: #AE5639; }
-.fw-salbei .fw-farben span:nth-child(5), .fw-info-salbei .fw-codes div:nth-child(5) .fw-punkt { background-color: #343A30; }
-.farbwelten[data-fw="salbei"] .farb-vorschau { --fv-grund: #FAF7F2; --fv-flaeche: #EEF1E6; --fv-haupt: #50623A; --fv-auf-haupt: #FFFFFF; --fv-akzent: #AE5639; --fv-schrift: #343A30; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="salbei"] .fw-info-salbei { display: block; }
+.fw-salbei .fw-farben span:nth-child(5), .fw-info-salbei .fw-codes div:nth-child(5) .fw-punkt { background-color: #393F35; }
+.farbwelten[data-fw="salbei"] .farb-vorschau { --fv-grund: #FAF7F2; --fv-flaeche: #EEF1E6; --fv-haupt: #50623A; --fv-auf-haupt: #FFFFFF; --fv-akzent: #AE5639; --fv-schrift: #393F35; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="salbei"] .fw-info-salbei { display: block; }
 .fw-ostsee .fw-farben span:nth-child(1), .fw-info-ostsee .fw-codes div:nth-child(1) .fw-punkt { background-color: #FFF7E6; }
 .fw-ostsee .fw-farben span:nth-child(2), .fw-info-ostsee .fw-codes div:nth-child(2) .fw-punkt { background-color: #EAF6F6; }
 .fw-ostsee .fw-farben span:nth-child(3), .fw-info-ostsee .fw-codes div:nth-child(3) .fw-punkt { background-color: #064663; }
@@ -21,52 +21,52 @@
 .farbwelten[data-fw="ostsee"] .farb-vorschau { --fv-grund: #FFF7E6; --fv-flaeche: #EAF6F6; --fv-haupt: #064663; --fv-auf-haupt: #FFFFFF; --fv-akzent: #F2A65A; --fv-schrift: #183B4E; --fv-band-text: #183B4E; } .farbwelten[data-fw="ostsee"] .fw-info-ostsee { display: block; }
 .fw-marine .fw-farben span:nth-child(1), .fw-info-marine .fw-codes div:nth-child(1) .fw-punkt { background-color: #FFFFFF; }
 .fw-marine .fw-farben span:nth-child(2), .fw-info-marine .fw-codes div:nth-child(2) .fw-punkt { background-color: #EAF4FB; }
-.fw-marine .fw-farben span:nth-child(3), .fw-info-marine .fw-codes div:nth-child(3) .fw-punkt { background-color: #0B1F3A; }
+.fw-marine .fw-farben span:nth-child(3), .fw-info-marine .fw-codes div:nth-child(3) .fw-punkt { background-color: #152945; }
 .fw-marine .fw-farben span:nth-child(4), .fw-info-marine .fw-codes div:nth-child(4) .fw-punkt { background-color: #1F6FD6; }
-.fw-marine .fw-farben span:nth-child(5), .fw-info-marine .fw-codes div:nth-child(5) .fw-punkt { background-color: #0B1F3A; }
-.farbwelten[data-fw="marine"] .farb-vorschau { --fv-grund: #FFFFFF; --fv-flaeche: #EAF4FB; --fv-haupt: #0B1F3A; --fv-auf-haupt: #FFFFFF; --fv-akzent: #1F6FD6; --fv-schrift: #0B1F3A; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="marine"] .fw-info-marine { display: block; }
+.fw-marine .fw-farben span:nth-child(5), .fw-info-marine .fw-codes div:nth-child(5) .fw-punkt { background-color: #152945; }
+.farbwelten[data-fw="marine"] .farb-vorschau { --fv-grund: #FFFFFF; --fv-flaeche: #EAF4FB; --fv-haupt: #152945; --fv-auf-haupt: #FFFFFF; --fv-akzent: #1F6FD6; --fv-schrift: #152945; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="marine"] .fw-info-marine { display: block; }
 .fw-kupfer .fw-farben span:nth-child(1), .fw-info-kupfer .fw-codes div:nth-child(1) .fw-punkt { background-color: #F1E9DC; }
 .fw-kupfer .fw-farben span:nth-child(2), .fw-info-kupfer .fw-codes div:nth-child(2) .fw-punkt { background-color: #FAF6EF; }
-.fw-kupfer .fw-farben span:nth-child(3), .fw-info-kupfer .fw-codes div:nth-child(3) .fw-punkt { background-color: #14213D; }
-.fw-kupfer .fw-farben span:nth-child(4), .fw-info-kupfer .fw-codes div:nth-child(4) .fw-punkt { background-color: #B87333; }
-.fw-kupfer .fw-farben span:nth-child(5), .fw-info-kupfer .fw-codes div:nth-child(5) .fw-punkt { background-color: #0B0F19; }
-.farbwelten[data-fw="kupfer"] .farb-vorschau { --fv-grund: #F1E9DC; --fv-flaeche: #FAF6EF; --fv-haupt: #14213D; --fv-auf-haupt: #FFFFFF; --fv-akzent: #B87333; --fv-schrift: #0B0F19; --fv-band-text: #0B0F19; } .farbwelten[data-fw="kupfer"] .fw-info-kupfer { display: block; }
-.fw-gold .fw-farben span:nth-child(1), .fw-info-gold .fw-codes div:nth-child(1) .fw-punkt { background-color: #111111; }
-.fw-gold .fw-farben span:nth-child(2), .fw-info-gold .fw-codes div:nth-child(2) .fw-punkt { background-color: #252525; }
+.fw-kupfer .fw-farben span:nth-child(3), .fw-info-kupfer .fw-codes div:nth-child(3) .fw-punkt { background-color: #1A2845; }
+.fw-kupfer .fw-farben span:nth-child(4), .fw-info-kupfer .fw-codes div:nth-child(4) .fw-punkt { background-color: #C68340; }
+.fw-kupfer .fw-farben span:nth-child(5), .fw-info-kupfer .fw-codes div:nth-child(5) .fw-punkt { background-color: #383D49; }
+.farbwelten[data-fw="kupfer"] .farb-vorschau { --fv-grund: #F1E9DC; --fv-flaeche: #FAF6EF; --fv-haupt: #1A2845; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C68340; --fv-schrift: #383D49; --fv-band-text: #1A2845; } .farbwelten[data-fw="kupfer"] .fw-info-kupfer { display: block; }
+.fw-gold .fw-farben span:nth-child(1), .fw-info-gold .fw-codes div:nth-child(1) .fw-punkt { background-color: #383E42; }
+.fw-gold .fw-farben span:nth-child(2), .fw-info-gold .fw-codes div:nth-child(2) .fw-punkt { background-color: #474E53; }
 .fw-gold .fw-farben span:nth-child(3), .fw-info-gold .fw-codes div:nth-child(3) .fw-punkt { background-color: #D4AF37; }
-.fw-gold .fw-farben span:nth-child(4), .fw-info-gold .fw-codes div:nth-child(4) .fw-punkt { background-color: #8C877C; }
+.fw-gold .fw-farben span:nth-child(4), .fw-info-gold .fw-codes div:nth-child(4) .fw-punkt { background-color: #B4AFA4; }
 .fw-gold .fw-farben span:nth-child(5), .fw-info-gold .fw-codes div:nth-child(5) .fw-punkt { background-color: #F5F1E8; }
-.farbwelten[data-fw="gold"] .farb-vorschau { --fv-grund: #111111; --fv-flaeche: #252525; --fv-haupt: #D4AF37; --fv-auf-haupt: #111111; --fv-akzent: #8C877C; --fv-schrift: #F5F1E8; --fv-band-text: #111111; } .farbwelten[data-fw="gold"] .fw-info-gold { display: block; }
+.farbwelten[data-fw="gold"] .farb-vorschau { --fv-grund: #383E42; --fv-flaeche: #474E53; --fv-haupt: #D4AF37; --fv-auf-haupt: #383E42; --fv-akzent: #B4AFA4; --fv-schrift: #F5F1E8; --fv-band-text: #383E42; } .farbwelten[data-fw="gold"] .fw-info-gold { display: block; }
 .fw-foerde .fw-farben span:nth-child(1), .fw-info-foerde .fw-codes div:nth-child(1) .fw-punkt { background-color: #F5F3EF; }
 .fw-foerde .fw-farben span:nth-child(2), .fw-info-foerde .fw-codes div:nth-child(2) .fw-punkt { background-color: #E3E9EC; }
 .fw-foerde .fw-farben span:nth-child(3), .fw-info-foerde .fw-codes div:nth-child(3) .fw-punkt { background-color: #1B3A4B; }
-.fw-foerde .fw-farben span:nth-child(4), .fw-info-foerde .fw-codes div:nth-child(4) .fw-punkt { background-color: #EE6A42; }
-.fw-foerde .fw-farben span:nth-child(5), .fw-info-foerde .fw-codes div:nth-child(5) .fw-punkt { background-color: #14232B; }
-.farbwelten[data-fw="foerde"] .farb-vorschau { --fv-grund: #F5F3EF; --fv-flaeche: #E3E9EC; --fv-haupt: #1B3A4B; --fv-auf-haupt: #FFFFFF; --fv-akzent: #EE6A42; --fv-schrift: #14232B; --fv-band-text: #14232B; } .farbwelten[data-fw="foerde"] .fw-info-foerde { display: block; }
+.fw-foerde .fw-farben span:nth-child(4), .fw-info-foerde .fw-codes div:nth-child(4) .fw-punkt { background-color: #FF7A52; }
+.fw-foerde .fw-farben span:nth-child(5), .fw-info-foerde .fw-codes div:nth-child(5) .fw-punkt { background-color: #304048; }
+.farbwelten[data-fw="foerde"] .farb-vorschau { --fv-grund: #F5F3EF; --fv-flaeche: #E3E9EC; --fv-haupt: #1B3A4B; --fv-auf-haupt: #FFFFFF; --fv-akzent: #FF7A52; --fv-schrift: #304048; --fv-band-text: #1B3A4B; } .farbwelten[data-fw="foerde"] .fw-info-foerde { display: block; }
 .fw-backstein .fw-farben span:nth-child(1), .fw-info-backstein .fw-codes div:nth-child(1) .fw-punkt { background-color: #F7F3EC; }
 .fw-backstein .fw-farben span:nth-child(2), .fw-info-backstein .fw-codes div:nth-child(2) .fw-punkt { background-color: #EBE2D4; }
 .fw-backstein .fw-farben span:nth-child(3), .fw-info-backstein .fw-codes div:nth-child(3) .fw-punkt { background-color: #8C3B2E; }
 .fw-backstein .fw-farben span:nth-child(4), .fw-info-backstein .fw-codes div:nth-child(4) .fw-punkt { background-color: #C9B79C; }
-.fw-backstein .fw-farben span:nth-child(5), .fw-info-backstein .fw-codes div:nth-child(5) .fw-punkt { background-color: #2B2522; }
-.farbwelten[data-fw="backstein"] .farb-vorschau { --fv-grund: #F7F3EC; --fv-flaeche: #EBE2D4; --fv-haupt: #8C3B2E; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C9B79C; --fv-schrift: #2B2522; --fv-band-text: #2B2522; } .farbwelten[data-fw="backstein"] .fw-info-backstein { display: block; }
+.fw-backstein .fw-farben span:nth-child(5), .fw-info-backstein .fw-codes div:nth-child(5) .fw-punkt { background-color: #423C38; }
+.farbwelten[data-fw="backstein"] .farb-vorschau { --fv-grund: #F7F3EC; --fv-flaeche: #EBE2D4; --fv-haupt: #8C3B2E; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C9B79C; --fv-schrift: #423C38; --fv-band-text: #423C38; } .farbwelten[data-fw="backstein"] .fw-info-backstein { display: block; }
 .fw-weizen .fw-farben span:nth-child(1), .fw-info-weizen .fw-codes div:nth-child(1) .fw-punkt { background-color: #F7F1E8; }
 .fw-weizen .fw-farben span:nth-child(2), .fw-info-weizen .fw-codes div:nth-child(2) .fw-punkt { background-color: #EADBC4; }
 .fw-weizen .fw-farben span:nth-child(3), .fw-info-weizen .fw-codes div:nth-child(3) .fw-punkt { background-color: #6F4E37; }
 .fw-weizen .fw-farben span:nth-child(4), .fw-info-weizen .fw-codes div:nth-child(4) .fw-punkt { background-color: #C9A46A; }
-.fw-weizen .fw-farben span:nth-child(5), .fw-info-weizen .fw-codes div:nth-child(5) .fw-punkt { background-color: #33251D; }
-.farbwelten[data-fw="weizen"] .farb-vorschau { --fv-grund: #F7F1E8; --fv-flaeche: #EADBC4; --fv-haupt: #6F4E37; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C9A46A; --fv-schrift: #33251D; --fv-band-text: #33251D; } .farbwelten[data-fw="weizen"] .fw-info-weizen { display: block; }
+.fw-weizen .fw-farben span:nth-child(5), .fw-info-weizen .fw-codes div:nth-child(5) .fw-punkt { background-color: #483931; }
+.farbwelten[data-fw="weizen"] .farb-vorschau { --fv-grund: #F7F1E8; --fv-flaeche: #EADBC4; --fv-haupt: #6F4E37; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C9A46A; --fv-schrift: #483931; --fv-band-text: #483931; } .farbwelten[data-fw="weizen"] .fw-info-weizen { display: block; }
 .fw-bordeaux .fw-farben span:nth-child(1), .fw-info-bordeaux .fw-codes div:nth-child(1) .fw-punkt { background-color: #FAF4EC; }
 .fw-bordeaux .fw-farben span:nth-child(2), .fw-info-bordeaux .fw-codes div:nth-child(2) .fw-punkt { background-color: #EFE2CF; }
 .fw-bordeaux .fw-farben span:nth-child(3), .fw-info-bordeaux .fw-codes div:nth-child(3) .fw-punkt { background-color: #581C32; }
 .fw-bordeaux .fw-farben span:nth-child(4), .fw-info-bordeaux .fw-codes div:nth-child(4) .fw-punkt { background-color: #D6B98C; }
-.fw-bordeaux .fw-farben span:nth-child(5), .fw-info-bordeaux .fw-codes div:nth-child(5) .fw-punkt { background-color: #29111C; }
-.farbwelten[data-fw="bordeaux"] .farb-vorschau { --fv-grund: #FAF4EC; --fv-flaeche: #EFE2CF; --fv-haupt: #581C32; --fv-auf-haupt: #FFFFFF; --fv-akzent: #D6B98C; --fv-schrift: #29111C; --fv-band-text: #29111C; } .farbwelten[data-fw="bordeaux"] .fw-info-bordeaux { display: block; }
+.fw-bordeaux .fw-farben span:nth-child(5), .fw-info-bordeaux .fw-codes div:nth-child(5) .fw-punkt { background-color: #39202B; }
+.farbwelten[data-fw="bordeaux"] .farb-vorschau { --fv-grund: #FAF4EC; --fv-flaeche: #EFE2CF; --fv-haupt: #581C32; --fv-auf-haupt: #FFFFFF; --fv-akzent: #D6B98C; --fv-schrift: #39202B; --fv-band-text: #39202B; } .farbwelten[data-fw="bordeaux"] .fw-info-bordeaux { display: block; }
 .fw-rose .fw-farben span:nth-child(1), .fw-info-rose .fw-codes div:nth-child(1) .fw-punkt { background-color: #FFF8F4; }
 .fw-rose .fw-farben span:nth-child(2), .fw-info-rose .fw-codes div:nth-child(2) .fw-punkt { background-color: #F6E0E1; }
 .fw-rose .fw-farben span:nth-child(3), .fw-info-rose .fw-codes div:nth-child(3) .fw-punkt { background-color: #6D1A36; }
 .fw-rose .fw-farben span:nth-child(4), .fw-info-rose .fw-codes div:nth-child(4) .fw-punkt { background-color: #C98B95; }
-.fw-rose .fw-farben span:nth-child(5), .fw-info-rose .fw-codes div:nth-child(5) .fw-punkt { background-color: #32111F; }
-.farbwelten[data-fw="rose"] .farb-vorschau { --fv-grund: #FFF8F4; --fv-flaeche: #F6E0E1; --fv-haupt: #6D1A36; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C98B95; --fv-schrift: #32111F; --fv-band-text: #32111F; } .farbwelten[data-fw="rose"] .fw-info-rose { display: block; }
+.fw-rose .fw-farben span:nth-child(5), .fw-info-rose .fw-codes div:nth-child(5) .fw-punkt { background-color: #3E1C2A; }
+.farbwelten[data-fw="rose"] .farb-vorschau { --fv-grund: #FFF8F4; --fv-flaeche: #F6E0E1; --fv-haupt: #6D1A36; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C98B95; --fv-schrift: #3E1C2A; --fv-band-text: #3E1C2A; } .farbwelten[data-fw="rose"] .fw-info-rose { display: block; }
 .fw-petrol .fw-farben span:nth-child(1), .fw-info-petrol .fw-codes div:nth-child(1) .fw-punkt { background-color: #F8FAF8; }
 .fw-petrol .fw-farben span:nth-child(2), .fw-info-petrol .fw-codes div:nth-child(2) .fw-punkt { background-color: #E2EFEA; }
 .fw-petrol .fw-farben span:nth-child(3), .fw-info-petrol .fw-codes div:nth-child(3) .fw-punkt { background-color: #164E63; }
@@ -75,34 +75,34 @@
 .farbwelten[data-fw="petrol"] .farb-vorschau { --fv-grund: #F8FAF8; --fv-flaeche: #E2EFEA; --fv-haupt: #164E63; --fv-auf-haupt: #FFFFFF; --fv-akzent: #8FC6B3; --fv-schrift: #13303B; --fv-band-text: #13303B; } .farbwelten[data-fw="petrol"] .fw-info-petrol { display: block; }
 .fw-anthrazit .fw-farben span:nth-child(1), .fw-info-anthrazit .fw-codes div:nth-child(1) .fw-punkt { background-color: #F5F5F3; }
 .fw-anthrazit .fw-farben span:nth-child(2), .fw-info-anthrazit .fw-codes div:nth-child(2) .fw-punkt { background-color: #E6E7E5; }
-.fw-anthrazit .fw-farben span:nth-child(3), .fw-info-anthrazit .fw-codes div:nth-child(3) .fw-punkt { background-color: #2B2F33; }
+.fw-anthrazit .fw-farben span:nth-child(3), .fw-info-anthrazit .fw-codes div:nth-child(3) .fw-punkt { background-color: #393E42; }
 .fw-anthrazit .fw-farben span:nth-child(4), .fw-info-anthrazit .fw-codes div:nth-child(4) .fw-punkt { background-color: #F2C230; }
-.fw-anthrazit .fw-farben span:nth-child(5), .fw-info-anthrazit .fw-codes div:nth-child(5) .fw-punkt { background-color: #1B1E21; }
-.farbwelten[data-fw="anthrazit"] .farb-vorschau { --fv-grund: #F5F5F3; --fv-flaeche: #E6E7E5; --fv-haupt: #2B2F33; --fv-auf-haupt: #FFFFFF; --fv-akzent: #F2C230; --fv-schrift: #1B1E21; --fv-band-text: #1B1E21; } .farbwelten[data-fw="anthrazit"] .fw-info-anthrazit { display: block; }
+.fw-anthrazit .fw-farben span:nth-child(5), .fw-info-anthrazit .fw-codes div:nth-child(5) .fw-punkt { background-color: #3A3D41; }
+.farbwelten[data-fw="anthrazit"] .farb-vorschau { --fv-grund: #F5F5F3; --fv-flaeche: #E6E7E5; --fv-haupt: #393E42; --fv-auf-haupt: #FFFFFF; --fv-akzent: #F2C230; --fv-schrift: #3A3D41; --fv-band-text: #3A3D41; } .farbwelten[data-fw="anthrazit"] .fw-info-anthrazit { display: block; }
 .fw-graphit .fw-farben span:nth-child(1), .fw-info-graphit .fw-codes div:nth-child(1) .fw-punkt { background-color: #F6F6F5; }
 .fw-graphit .fw-farben span:nth-child(2), .fw-info-graphit .fw-codes div:nth-child(2) .fw-punkt { background-color: #E8E6E3; }
-.fw-graphit .fw-farben span:nth-child(3), .fw-info-graphit .fw-codes div:nth-child(3) .fw-punkt { background-color: #23272B; }
+.fw-graphit .fw-farben span:nth-child(3), .fw-info-graphit .fw-codes div:nth-child(3) .fw-punkt { background-color: #393E42; }
 .fw-graphit .fw-farben span:nth-child(4), .fw-info-graphit .fw-codes div:nth-child(4) .fw-punkt { background-color: #C8102E; }
-.fw-graphit .fw-farben span:nth-child(5), .fw-info-graphit .fw-codes div:nth-child(5) .fw-punkt { background-color: #16191C; }
-.farbwelten[data-fw="graphit"] .farb-vorschau { --fv-grund: #F6F6F5; --fv-flaeche: #E8E6E3; --fv-haupt: #23272B; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C8102E; --fv-schrift: #16191C; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="graphit"] .fw-info-graphit { display: block; }
+.fw-graphit .fw-farben span:nth-child(5), .fw-info-graphit .fw-codes div:nth-child(5) .fw-punkt { background-color: #3A3E41; }
+.farbwelten[data-fw="graphit"] .farb-vorschau { --fv-grund: #F6F6F5; --fv-flaeche: #E8E6E3; --fv-haupt: #393E42; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C8102E; --fv-schrift: #3A3E41; --fv-band-text: #FFFFFF; } .farbwelten[data-fw="graphit"] .fw-info-graphit { display: block; }
 .fw-wasser .fw-farben span:nth-child(1), .fw-info-wasser .fw-codes div:nth-child(1) .fw-punkt { background-color: #F6F9FB; }
 .fw-wasser .fw-farben span:nth-child(2), .fw-info-wasser .fw-codes div:nth-child(2) .fw-punkt { background-color: #E2ECF3; }
 .fw-wasser .fw-farben span:nth-child(3), .fw-info-wasser .fw-codes div:nth-child(3) .fw-punkt { background-color: #0E4C75; }
 .fw-wasser .fw-farben span:nth-child(4), .fw-info-wasser .fw-codes div:nth-child(4) .fw-punkt { background-color: #E8833A; }
-.fw-wasser .fw-farben span:nth-child(5), .fw-info-wasser .fw-codes div:nth-child(5) .fw-punkt { background-color: #0F2233; }
-.farbwelten[data-fw="wasser"] .farb-vorschau { --fv-grund: #F6F9FB; --fv-flaeche: #E2ECF3; --fv-haupt: #0E4C75; --fv-auf-haupt: #FFFFFF; --fv-akzent: #E8833A; --fv-schrift: #0F2233; --fv-band-text: #0F2233; } .farbwelten[data-fw="wasser"] .fw-info-wasser { display: block; }
+.fw-wasser .fw-farben span:nth-child(5), .fw-info-wasser .fw-codes div:nth-child(5) .fw-punkt { background-color: #172B3C; }
+.farbwelten[data-fw="wasser"] .farb-vorschau { --fv-grund: #F6F9FB; --fv-flaeche: #E2ECF3; --fv-haupt: #0E4C75; --fv-auf-haupt: #FFFFFF; --fv-akzent: #E8833A; --fv-schrift: #172B3C; --fv-band-text: #172B3C; } .farbwelten[data-fw="wasser"] .fw-info-wasser { display: block; }
 .fw-tinte .fw-farben span:nth-child(1), .fw-info-tinte .fw-codes div:nth-child(1) .fw-punkt { background-color: #F7F5F0; }
 .fw-tinte .fw-farben span:nth-child(2), .fw-info-tinte .fw-codes div:nth-child(2) .fw-punkt { background-color: #ECE8E0; }
-.fw-tinte .fw-farben span:nth-child(3), .fw-info-tinte .fw-codes div:nth-child(3) .fw-punkt { background-color: #171717; }
+.fw-tinte .fw-farben span:nth-child(3), .fw-info-tinte .fw-codes div:nth-child(3) .fw-punkt { background-color: #383E42; }
 .fw-tinte .fw-farben span:nth-child(4), .fw-info-tinte .fw-codes div:nth-child(4) .fw-punkt { background-color: #B8A99A; }
-.fw-tinte .fw-farben span:nth-child(5), .fw-info-tinte .fw-codes div:nth-child(5) .fw-punkt { background-color: #171717; }
-.farbwelten[data-fw="tinte"] .farb-vorschau { --fv-grund: #F7F5F0; --fv-flaeche: #ECE8E0; --fv-haupt: #171717; --fv-auf-haupt: #FFFFFF; --fv-akzent: #B8A99A; --fv-schrift: #171717; --fv-band-text: #171717; } .farbwelten[data-fw="tinte"] .fw-info-tinte { display: block; }
+.fw-tinte .fw-farben span:nth-child(5), .fw-info-tinte .fw-codes div:nth-child(5) .fw-punkt { background-color: #383E42; }
+.farbwelten[data-fw="tinte"] .farb-vorschau { --fv-grund: #F7F5F0; --fv-flaeche: #ECE8E0; --fv-haupt: #383E42; --fv-auf-haupt: #FFFFFF; --fv-akzent: #B8A99A; --fv-schrift: #383E42; --fv-band-text: #383E42; } .farbwelten[data-fw="tinte"] .fw-info-tinte { display: block; }
 .fw-tanne .fw-farben span:nth-child(1), .fw-info-tanne .fw-codes div:nth-child(1) .fw-punkt { background-color: #F4F2EC; }
 .fw-tanne .fw-farben span:nth-child(2), .fw-info-tanne .fw-codes div:nth-child(2) .fw-punkt { background-color: #E3E6DF; }
 .fw-tanne .fw-farben span:nth-child(3), .fw-info-tanne .fw-codes div:nth-child(3) .fw-punkt { background-color: #1E3D33; }
 .fw-tanne .fw-farben span:nth-child(4), .fw-info-tanne .fw-codes div:nth-child(4) .fw-punkt { background-color: #C5A059; }
-.fw-tanne .fw-farben span:nth-child(5), .fw-info-tanne .fw-codes div:nth-child(5) .fw-punkt { background-color: #14251F; }
-.farbwelten[data-fw="tanne"] .farb-vorschau { --fv-grund: #F4F2EC; --fv-flaeche: #E3E6DF; --fv-haupt: #1E3D33; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C5A059; --fv-schrift: #14251F; --fv-band-text: #14251F; } .farbwelten[data-fw="tanne"] .fw-info-tanne { display: block; }
+.fw-tanne .fw-farben span:nth-child(5), .fw-info-tanne .fw-codes div:nth-child(5) .fw-punkt { background-color: #30423B; }
+.farbwelten[data-fw="tanne"] .farb-vorschau { --fv-grund: #F4F2EC; --fv-flaeche: #E3E6DF; --fv-haupt: #1E3D33; --fv-auf-haupt: #FFFFFF; --fv-akzent: #C5A059; --fv-schrift: #30423B; --fv-band-text: #1E3D33; } .farbwelten[data-fw="tanne"] .fw-info-tanne { display: block; }
 .fw-sonne .fw-farben span:nth-child(1), .fw-info-sonne .fw-codes div:nth-child(1) .fw-punkt { background-color: #FFFBF3; }
 .fw-sonne .fw-farben span:nth-child(2), .fw-info-sonne .fw-codes div:nth-child(2) .fw-punkt { background-color: #FDEBD3; }
 .fw-sonne .fw-farben span:nth-child(3), .fw-info-sonne .fw-codes div:nth-child(3) .fw-punkt { background-color: #2E5E8C; }
@@ -112,24 +112,24 @@
 .fw-nebel .fw-farben span:nth-child(1), .fw-info-nebel .fw-codes div:nth-child(1) .fw-punkt { background-color: #F5F4F0; }
 .fw-nebel .fw-farben span:nth-child(2), .fw-info-nebel .fw-codes div:nth-child(2) .fw-punkt { background-color: #E6E4DC; }
 .fw-nebel .fw-farben span:nth-child(3), .fw-info-nebel .fw-codes div:nth-child(3) .fw-punkt { background-color: #3E4A3D; }
-.fw-nebel .fw-farben span:nth-child(4), .fw-info-nebel .fw-codes div:nth-child(4) .fw-punkt { background-color: #A9A68E; }
-.fw-nebel .fw-farben span:nth-child(5), .fw-info-nebel .fw-codes div:nth-child(5) .fw-punkt { background-color: #22261F; }
-.farbwelten[data-fw="nebel"] .farb-vorschau { --fv-grund: #F5F4F0; --fv-flaeche: #E6E4DC; --fv-haupt: #3E4A3D; --fv-auf-haupt: #FFFFFF; --fv-akzent: #A9A68E; --fv-schrift: #22261F; --fv-band-text: #22261F; } .farbwelten[data-fw="nebel"] .fw-info-nebel { display: block; }
+.fw-nebel .fw-farben span:nth-child(4), .fw-info-nebel .fw-codes div:nth-child(4) .fw-punkt { background-color: #AEAB93; }
+.fw-nebel .fw-farben span:nth-child(5), .fw-info-nebel .fw-codes div:nth-child(5) .fw-punkt { background-color: #3A3F37; }
+.farbwelten[data-fw="nebel"] .farb-vorschau { --fv-grund: #F5F4F0; --fv-flaeche: #E6E4DC; --fv-haupt: #3E4A3D; --fv-auf-haupt: #FFFFFF; --fv-akzent: #AEAB93; --fv-schrift: #3A3F37; --fv-band-text: #3A3F37; } .farbwelten[data-fw="nebel"] .fw-info-nebel { display: block; }
 .fw-kohle .fw-farben span:nth-child(1), .fw-info-kohle .fw-codes div:nth-child(1) .fw-punkt { background-color: #F4F2EF; }
 .fw-kohle .fw-farben span:nth-child(2), .fw-info-kohle .fw-codes div:nth-child(2) .fw-punkt { background-color: #E5E1DB; }
-.fw-kohle .fw-farben span:nth-child(3), .fw-info-kohle .fw-codes div:nth-child(3) .fw-punkt { background-color: #1E1E1E; }
-.fw-kohle .fw-farben span:nth-child(4), .fw-info-kohle .fw-codes div:nth-child(4) .fw-punkt { background-color: #FF6B2C; }
-.fw-kohle .fw-farben span:nth-child(5), .fw-info-kohle .fw-codes div:nth-child(5) .fw-punkt { background-color: #141414; }
-.farbwelten[data-fw="kohle"] .farb-vorschau { --fv-grund: #F4F2EF; --fv-flaeche: #E5E1DB; --fv-haupt: #1E1E1E; --fv-auf-haupt: #FFFFFF; --fv-akzent: #FF6B2C; --fv-schrift: #141414; --fv-band-text: #141414; } .farbwelten[data-fw="kohle"] .fw-info-kohle { display: block; }
+.fw-kohle .fw-farben span:nth-child(3), .fw-info-kohle .fw-codes div:nth-child(3) .fw-punkt { background-color: #383E42; }
+.fw-kohle .fw-farben span:nth-child(4), .fw-info-kohle .fw-codes div:nth-child(4) .fw-punkt { background-color: #FF894D; }
+.fw-kohle .fw-farben span:nth-child(5), .fw-info-kohle .fw-codes div:nth-child(5) .fw-punkt { background-color: #383E42; }
+.farbwelten[data-fw="kohle"] .farb-vorschau { --fv-grund: #F4F2EF; --fv-flaeche: #E5E1DB; --fv-haupt: #383E42; --fv-auf-haupt: #FFFFFF; --fv-akzent: #FF894D; --fv-schrift: #383E42; --fv-band-text: #383E42; } .farbwelten[data-fw="kohle"] .fw-info-kohle { display: block; }
 .fw-blatt .fw-farben span:nth-child(1), .fw-info-blatt .fw-codes div:nth-child(1) .fw-punkt { background-color: #FBF8F4; }
 .fw-blatt .fw-farben span:nth-child(2), .fw-info-blatt .fw-codes div:nth-child(2) .fw-punkt { background-color: #EAF1E6; }
 .fw-blatt .fw-farben span:nth-child(3), .fw-info-blatt .fw-codes div:nth-child(3) .fw-punkt { background-color: #2F5D3A; }
-.fw-blatt .fw-farben span:nth-child(4), .fw-info-blatt .fw-codes div:nth-child(4) .fw-punkt { background-color: #E58FA0; }
-.fw-blatt .fw-farben span:nth-child(5), .fw-info-blatt .fw-codes div:nth-child(5) .fw-punkt { background-color: #1F2A22; }
-.farbwelten[data-fw="blatt"] .farb-vorschau { --fv-grund: #FBF8F4; --fv-flaeche: #EAF1E6; --fv-haupt: #2F5D3A; --fv-auf-haupt: #FFFFFF; --fv-akzent: #E58FA0; --fv-schrift: #1F2A22; --fv-band-text: #1F2A22; } .farbwelten[data-fw="blatt"] .fw-info-blatt { display: block; }
+.fw-blatt .fw-farben span:nth-child(4), .fw-info-blatt .fw-codes div:nth-child(4) .fw-punkt { background-color: #E892A3; }
+.fw-blatt .fw-farben span:nth-child(5), .fw-info-blatt .fw-codes div:nth-child(5) .fw-punkt { background-color: #354138; }
+.farbwelten[data-fw="blatt"] .farb-vorschau { --fv-grund: #FBF8F4; --fv-flaeche: #EAF1E6; --fv-haupt: #2F5D3A; --fv-auf-haupt: #FFFFFF; --fv-akzent: #E892A3; --fv-schrift: #354138; --fv-band-text: #354138; } .farbwelten[data-fw="blatt"] .fw-info-blatt { display: block; }
 .fw-lavendel .fw-farben span:nth-child(1), .fw-info-lavendel .fw-codes div:nth-child(1) .fw-punkt { background-color: #F8F6FB; }
 .fw-lavendel .fw-farben span:nth-child(2), .fw-info-lavendel .fw-codes div:nth-child(2) .fw-punkt { background-color: #ECE6F3; }
 .fw-lavendel .fw-farben span:nth-child(3), .fw-info-lavendel .fw-codes div:nth-child(3) .fw-punkt { background-color: #4A4E69; }
 .fw-lavendel .fw-farben span:nth-child(4), .fw-info-lavendel .fw-codes div:nth-child(4) .fw-punkt { background-color: #9A8CBF; }
-.fw-lavendel .fw-farben span:nth-child(5), .fw-info-lavendel .fw-codes div:nth-child(5) .fw-punkt { background-color: #23263A; }
-.farbwelten[data-fw="lavendel"] .farb-vorschau { --fv-grund: #F8F6FB; --fv-flaeche: #ECE6F3; --fv-haupt: #4A4E69; --fv-auf-haupt: #FFFFFF; --fv-akzent: #9A8CBF; --fv-schrift: #23263A; --fv-band-text: #23263A; } .farbwelten[data-fw="lavendel"] .fw-info-lavendel { display: block; }
+.fw-lavendel .fw-farben span:nth-child(5), .fw-info-lavendel .fw-codes div:nth-child(5) .fw-punkt { background-color: #24273B; }
+.farbwelten[data-fw="lavendel"] .farb-vorschau { --fv-grund: #F8F6FB; --fv-flaeche: #ECE6F3; --fv-haupt: #4A4E69; --fv-auf-haupt: #FFFFFF; --fv-akzent: #9A8CBF; --fv-schrift: #24273B; --fv-band-text: #24273B; } .farbwelten[data-fw="lavendel"] .fw-info-lavendel { display: block; }

@@ -482,7 +482,7 @@
     var bildRechner = figur && figur.querySelector(".rechner img");
     var bildHandy = figur && figur.querySelector(".handy img");
     var unterschrift = figur && figur.querySelector("figcaption");
-    var SCHRIFT = { hof: '600 1em "W Fraunces"', cafe: '600 1em "W Garamond"', praxis: '600 1em "W Source"', tischlerei: '700 1em "W Hanken"', fahrschule: '800 1em "W Jakarta"' };
+    var SCHRIFT = { hof: '600 1em "W Fraunces"', cafe: '600 1em "W Garamond"', praxis: '800 1em "W Figtree"', tischlerei: '700 1em "W Hanken"', fahrschule: '800 1em "W Jakarta"' };
     var TAKT = 3200;
     function messen() {
       var b = Math.round(wort.getBoundingClientRect().width);
@@ -795,6 +795,54 @@
     if (auswahlText && !nachricht.value) {
       nachricht.value = "Meine Auswahl aus dem Preisrechner: " + auswahlText.slice(0, 700) + "\n\n";
     }
+    var checkText = new URLSearchParams(window.location.search).get("check");
+    if (checkText && !nachricht.value) {
+      nachricht.value = "Mein Ergebnis aus dem Website-Check: " + checkText.slice(0, 700) + "\n\n";
+    }
+  }
+
+  /* ---------- Website-Check: zählt offene Punkte, zeigt das passende Ergebnis (08.12.2026) ---------- */
+  var test = document.getElementById("selbsttest");
+  if (test) {
+    var anzahl = parseInt(test.getAttribute("data-anzahl"), 10) || 0;
+    var stand = test.querySelector(".st-stand");
+    var skala = test.querySelector(".st-skala");
+    var urteile = test.querySelectorAll(".st-urteil");
+    var neuKnopf = test.querySelector(".st-neu");
+    var auswerten = function () {
+      var beantwortet = 0, offen = [];
+      test.querySelectorAll("fieldset").forEach(function (f) {
+        var wahl = f.querySelector("input:checked");
+        f.parentNode.classList.toggle("offen", !!wahl && wahl.value !== "ja");
+        f.parentNode.classList.toggle("passt", !!wahl && wahl.value === "ja");
+        if (!wahl) return;
+        beantwortet++;
+        if (wahl.value !== "ja") offen.push(f.getAttribute("data-befund"));
+      });
+      skala.setAttribute("data-stand", String(beantwortet));
+      neuKnopf.hidden = beantwortet === 0;
+      var fertig = beantwortet === anzahl;
+      var stufe = offen.length === 0 ? "gut" : (offen.length <= 2 ? "mittel" : "neu");
+      urteile.forEach(function (u) {
+        var zeigen = fertig && u.getAttribute("data-stufe") === stufe;
+        u.hidden = !zeigen;
+        if (!zeigen) return;
+        var liste = u.querySelector(".st-punkte");
+        if (liste) {
+          while (liste.firstChild) liste.removeChild(liste.firstChild);
+          offen.forEach(function (text) { var li = document.createElement("li"); li.textContent = text; liste.appendChild(li); });
+        }
+        var link = u.querySelector(".st-anfragen");
+        if (link) link.href = "/kontakt.html?check=" + encodeURIComponent(offen.length + " von " + anzahl + " Punkten offen: " + offen.join(", "));
+      });
+      if (beantwortet === 0) stand.textContent = "Noch keine Frage beantwortet.";
+      else if (!fertig) stand.textContent = beantwortet + " von " + anzahl + " Fragen beantwortet, bisher " + (offen.length === 1 ? "1 offener Punkt" : offen.length + " offene Punkte") + ".";
+      else stand.textContent = offen.length === 0 ? "Alle " + anzahl + " Punkte passen." : (offen.length === 1 ? "1 von " : offen.length + " von ") + anzahl + " Punkten " + (offen.length === 1 ? "ist" : "sind") + " offen.";
+    };
+    test.addEventListener("change", auswerten);
+    test.addEventListener("reset", function () { setTimeout(auswerten, 0); });
+    test.addEventListener("submit", function (e) { e.preventDefault(); });
+    auswerten();
   }
 })();
 
@@ -1076,6 +1124,27 @@
     if (mq.addEventListener) mq.addEventListener("change", einschalten);
     einschalten();
   });
+})();
+
+/* ---------- Helle und dunkle Ansicht (08.12.2026). thema.js setzt data-thema schon vor dem ersten Bild. ---------- */
+(function () {
+  var wurzel = document.documentElement;
+  var knoepfe = document.querySelectorAll(".thema-knopf");
+  var farbe = document.querySelector('meta[name="theme-color"]');
+  function gespeichert() { try { return window.localStorage.getItem("dms-thema"); } catch (e) { return null; } }
+  function setzen(dunkel, merken) {
+    wurzel.setAttribute("data-thema", dunkel ? "dunkel" : "hell");
+    knoepfe.forEach(function (k) { k.setAttribute("aria-pressed", dunkel ? "true" : "false"); k.hidden = false; });
+    if (farbe) farbe.setAttribute("content", dunkel ? "#383e42" : "#ffffff");
+    if (merken) { try { window.localStorage.setItem("dms-thema", dunkel ? "dunkel" : "hell"); } catch (e) { /* dann gilt die Wahl nur für diese Seite */ } }
+  }
+  setzen(wurzel.getAttribute("data-thema") === "dunkel", false);
+  knoepfe.forEach(function (k) {
+    k.addEventListener("click", function () { setzen(wurzel.getAttribute("data-thema") !== "dunkel", true); });
+  });
+  /* Ohne eigene Wahl folgt die Seite dem Gerät, auch wenn es mitten im Besuch umschaltet */
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  if (mq && mq.addEventListener) mq.addEventListener("change", function (e) { if (!gespeichert()) setzen(e.matches, false); });
 })();
 
 /* Vorschau auf GitHub: Das Anfrageformular sendet nichts, es zeigt einen Hinweis */
