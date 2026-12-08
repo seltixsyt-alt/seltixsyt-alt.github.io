@@ -495,7 +495,7 @@
     var bildRechner = figur && figur.querySelector(".rechner img");
     var bildHandy = figur && figur.querySelector(".handy img");
     var unterschrift = figur && figur.querySelector("figcaption");
-    var SCHRIFT = { hof: '600 1em "W Fraunces"', cafe: '600 1em "W Garamond"', praxis: '800 1em "W Figtree"', tischlerei: '700 1em "W Hanken"', fahrschule: '800 1em "W Jakarta"' };
+    var SCHRIFT = { hof: '600 1em "W Fraunces"', cafe: '600 1em "W Garamond"', tischlerei: '700 1em "W Hanken"', fahrschule: '800 1em "W Jakarta"', blumen: '700 1em "W Bricolage"' };
     var TAKT = 3200;
     function messen() {
       var b = Math.round(wort.getBoundingClientRect().width);

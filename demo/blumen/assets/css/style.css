@@ -1,0 +1,283 @@
+/* Blumenbinderei Nachtviole (Beispiel-Website)
+   Formregel: Bilder und Flächen 14 px Radius, Knöpfe ganz rund. Eine Schrift: Bricolage Grotesque.
+   Farben aus dem Foto mit dem Flieder: Nachtviolett, Flieder, sehr helles Lila als Fläche. */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("/demo/blumen/assets/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Ersatz";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+  size-adjust: 98%;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbf9fd;
+  --flaeche: #f0eaf9;
+  --linie: #d9cdef;
+  --text: #2a2236;
+  --leise: #5a5068;
+  --violett: #4c2a85;
+  --violett-tief: #3a1f68;
+  --auf-violett: #fbf9fd;
+  --flieder: #c9b5ee;
+  --gruen: #27663a;
+  --tafel: #4c2a85;
+  --tafel-text: #fbf9fd;
+  --tafel-leise: #e4d9f5;
+  --hell-knopf: #fbf9fd;
+  --hell-knopf-text: #3a1f68;
+  --r: 14px;
+  --rand: clamp(1.1rem, 4vw, 2.5rem);
+  --luft: clamp(3.5rem, 8vw, 6.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1522;
+    --flaeche: #251d31;
+    --linie: #3d3050;
+    --text: #efe9f7;
+    --leise: #b9aecb;
+    --violett: #c9b5ee;
+    --violett-tief: #ddd0f6;
+    --auf-violett: #23153a;
+    --flieder: #8f76c4;
+    --gruen: #8fd3a2;
+    --tafel: #38246a;
+    --tafel-text: #f4effb;
+    --tafel-leise: #d5c8ee;
+    --hell-knopf: #c9b5ee;
+    --hell-knopf-text: #23153a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; -webkit-tap-highlight-color: rgba(76, 42, 133, 0.15); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Bricolage", "Bricolage Ersatz", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ul, ol, figure, address { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+address { font-style: normal; }
+a { color: var(--violett); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--violett-tief); }
+a, button { touch-action: manipulation; }
+a[href^="tel:"] { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--violett); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--flieder); color: #23153a; }
+[id] { scroll-margin-top: 1.25rem; }
+
+h1, h2 { font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.3rem); line-height: 1.05; }
+h2 { font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.6rem); line-height: 1.1; }
+h3 { font-size: 1.15rem; font-weight: 650; line-height: 1.3; }
+
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--rand); }
+.icon { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+.zeichen { color: var(--violett); }
+
+.skip { position: absolute; left: 0.75rem; top: -4rem; z-index: 30; padding: 0.6rem 1rem; background: var(--violett); color: var(--auf-violett); border-radius: 999px; }
+.skip:focus { top: 0.75rem; color: var(--auf-violett); }
+
+/* ---------- Knöpfe */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 3rem; padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--violett); border-radius: 999px;
+  background: var(--violett); color: var(--auf-violett);
+  font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--violett-tief); border-color: var(--violett-tief); color: var(--auf-violett); }
+.btn:active { transform: translateY(1px); }
+.btn-leise { background: transparent; color: var(--violett); }
+.btn-leise:hover { background: var(--flaeche); color: var(--violett-tief); }
+.btn-hell { background: var(--hell-knopf); border-color: var(--hell-knopf); color: var(--hell-knopf-text); }
+.btn-hell:hover { background: var(--tafel-leise); border-color: var(--tafel-leise); color: var(--hell-knopf-text); }
+.tafel .btn-hell:focus-visible { outline-color: var(--tafel-text); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+
+/* ---------- Kopf */
+.head { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; }
+.brand:hover { color: var(--text); }
+.brand .zeichen { width: 2rem; height: 2rem; }
+.b-text { display: flex; flex-direction: column; line-height: 1.05; }
+.b-name { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.b-art { font-size: 0.85rem; color: var(--leise); }
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: clamp(1rem, 2.2vw, 1.9rem); }
+.nav a { display: inline-block; padding: 0.65rem 0; color: var(--text); font-size: 1rem; text-decoration: none; }
+.nav a:hover { color: var(--violett); text-decoration: underline; }
+.head-phone {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--linie); border-radius: 999px; color: var(--text); font-weight: 600; font-size: 1rem;
+  text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.head-phone:hover { border-color: var(--violett); color: var(--violett); }
+@media (max-width: 899px) {
+  .nav { display: none; }
+  .head-phone { margin-left: auto; }
+}
+@media (max-width: 420px) {
+  .head-phone span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .head-phone { width: 2.75rem; padding: 0; justify-content: center; }
+}
+
+/* ---------- Kopfbereich der Startseite */
+.hero { padding-block: clamp(1rem, 3vw, 2.5rem) var(--luft); }
+.hero-raster { display: grid; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.status { display: flex; align-items: center; gap: 0.55rem; min-height: 1.6em; font-size: 1rem; font-weight: 550; color: var(--leise); }
+.status::before { content: ""; width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 2px solid currentColor; flex: none; }
+.status.offen { color: var(--gruen); }
+.status.offen::before { background: currentColor; }
+.hero h1 { margin-top: 0.9rem; }
+.lead { margin-top: 1.1rem; max-width: 34rem; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem); color: var(--leise); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.hero-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%; border-radius: var(--r); }
+@media (min-width: 900px) {
+  .hero-raster { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .hero-bild img { aspect-ratio: 4 / 5; max-height: min(74vh, 42rem); object-position: 50% 50%; }
+}
+
+/* ---------- Abschnitte */
+.abschnitt { padding-block: 0 var(--luft); }
+.einleitung { margin-top: 0.9rem; max-width: 38rem; color: var(--leise); }
+
+/* Preise */
+.preise-raster { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.gruppe { margin-top: 2.25rem; }
+.gruppe + .gruppe { padding-top: 2rem; border-top: 1px solid var(--linie); }
+.gruppe h3 { font-size: 1rem; font-weight: 600; color: var(--leise); }
+.angebot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1.5rem; align-items: baseline; padding-top: 1.1rem; }
+.a-name { font-size: 1.3rem; font-weight: 650; line-height: 1.25; }
+.a-preis { font-size: 1.2rem; font-weight: 650; color: var(--violett); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.a-text { grid-column: 1 / -1; max-width: 30rem; color: var(--leise); }
+.preise-bild img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 62%; border-radius: var(--r); }
+@media (max-width: 420px) {
+  .angebot { grid-template-columns: minmax(0, 1fr); }
+  .a-preis { grid-row: 2; }
+}
+@media (min-width: 900px) {
+  .preise-raster { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .preise-bild { order: -1; }
+  .preise-bild img { aspect-ratio: 3 / 4; }
+}
+
+/* Saison */
+.saison-bild { margin-top: 2rem; }
+.saison-bild img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
+.zeiten { display: grid; gap: 1.75rem 1.5rem; margin-top: 1.75rem; }
+.zeit { padding-top: 0.9rem; border-top: 2px solid var(--linie); }
+.zeit.aktuell { border-top-color: var(--violett); }
+.jetzt { display: none; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem; font-size: 0.95rem; font-weight: 600; color: var(--violett); }
+.zeit.aktuell .jetzt { display: flex; }
+.jetzt .zeichen { width: 1.1rem; height: 1.1rem; }
+.zeit h3 { font-size: 1.35rem; }
+.z-monate { color: var(--leise); font-size: 1rem; }
+.zeit ul { margin-top: 0.7rem; }
+@media (min-width: 400px) { .zeiten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .saison-bild img { aspect-ratio: 5 / 2; }
+  .zeiten { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .jetzt { display: flex; visibility: hidden; }
+  .zeit.aktuell .jetzt { visibility: visible; }
+}
+
+/* Bestellen */
+.tafel { padding: clamp(1.75rem, 5vw, 4rem); border-radius: var(--r); background: var(--tafel); color: var(--tafel-text); }
+.frist { min-height: 1.6em; margin-top: 0.9rem; font-weight: 600; color: var(--tafel-leise); }
+.schritte { display: grid; gap: 1.75rem; margin-top: 2rem; counter-reset: schritt; }
+.schritte li { counter-increment: schritt; }
+.schritte li::before { content: counter(schritt); display: block; font-size: 2.4rem; font-weight: 300; line-height: 1; color: var(--tafel-leise); }
+.schritte h3 { margin-top: 0.6rem; }
+.schritte p { margin-top: 0.3rem; color: var(--tafel-leise); }
+.tafel-fuss { display: grid; gap: 1.25rem; align-items: center; margin-top: 2.5rem; }
+.tafel-fuss p { max-width: 36rem; font-size: 1rem; color: var(--tafel-leise); }
+.tafel-fuss .btn { justify-self: start; }
+@media (min-width: 760px) {
+  .schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .tafel-fuss { grid-template-columns: auto minmax(0, 1fr); gap: 2rem; }
+}
+
+/* Der Laden */
+.laden-raster { display: grid; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; }
+.laden-text p { margin-top: 1.1rem; max-width: 34rem; }
+.laden-bild img { width: 100%; border-radius: var(--r); }
+.laden-bild figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--leise); }
+@media (min-width: 900px) { .laden-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+/* Öffnungszeiten, Anfahrt, Parken */
+.anfahrt-raster { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 2rem; }
+.woche li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.9rem; border-radius: 10px; font-variant-numeric: tabular-nums; }
+.woche .zu { color: var(--leise); }
+.woche .heute { background: var(--flaeche); font-weight: 650; }
+.w-heute { margin-left: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--violett); }
+.wege { display: grid; gap: 1.6rem; }
+.weg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; }
+.weg .icon { width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; color: var(--violett); }
+.weg p { margin-top: 0.2rem; max-width: 32rem; color: var(--leise); }
+.weg a { overflow-wrap: anywhere; }
+@media (min-width: 900px) { .anfahrt-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* ---------- Fuß */
+.site-footer { padding-block: clamp(2.5rem, 6vw, 4rem) 2rem; background: var(--flaeche); font-size: 1rem; }
+.foot { display: grid; gap: 1.75rem; }
+.foot-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem; }
+.foot-brand .zeichen { width: 1.5rem; height: 1.5rem; }
+.foot address { margin-top: 0.5rem; }
+.foot-head { font-weight: 650; margin-bottom: 0.3rem; }
+.foot a { overflow-wrap: anywhere; }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.foot-legal a { display: inline-block; padding-block: 0.4rem; }
+.foot-demo { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--linie); color: var(--leise); font-size: 0.95rem; }
+@media (min-width: 760px) { .foot { grid-template-columns: 1.4fr 1.3fr 1fr auto; } .foot-legal { flex-direction: column; gap: 0; } }
+
+/* ---------- Leiste am Handy: Anrufen und Anfahrt immer erreichbar */
+.leiste { display: none; }
+@media (max-width: 899px) and (min-height: 480px) {
+  .leiste {
+    position: fixed; z-index: 20; inset: auto 0 0 0; display: flex; gap: 0.6rem;
+    padding: 0.6rem var(--rand) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--linie);
+  }
+  .leiste .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.75rem; }
+  .leiste .btn-leise { background: var(--bg); }
+  body { padding-bottom: 4.5rem; }
+  html { scroll-padding-bottom: 5rem; }   /* Fokus nicht unter der Leiste verstecken */
+}
+
+/* ---------- Impressum, Datenschutz, Fehlerseite */
+.page-head { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem); }
+.page-head h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); }
+.demo-hinweis { max-width: 44rem; margin-bottom: 1.5rem; padding: 0.9rem 1.1rem; border-radius: var(--r); background: var(--flaeche); font-size: 1rem; }
+.legal { padding-bottom: var(--luft); }
+.legal > * { max-width: 46rem; }
+.legal h2 { margin-top: 2rem; font-size: 1.3rem; letter-spacing: -0.01em; }
+.legal p { margin-top: 0.6rem; }
+.nachweis { margin-top: 0.8rem; padding-left: 1.2rem; list-style: disc; }
+.nachweis li { margin-top: 0.4rem; overflow-wrap: anywhere; }
+.notfound { padding-bottom: var(--luft); }
+.notfound p + p { margin-top: 1.75rem; }
+
+@media print {
+  .leiste, .nav, .skip { display: none; }
+  body { padding-bottom: 0; }
+}

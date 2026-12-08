@@ -962,12 +962,11 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
    ===================================================================== */
 @font-face { font-family: "W Fraunces"; src: url("/demo/hof/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 @font-face { font-family: "W Garamond"; src: url("/demo/cafe/assets/fonts/ebgaramond.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "W Figtree"; src: url("/demo/praxis/assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: "W Hanken"; src: url("/demo/tischlerei/assets/fonts/hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "W Jakarta"; src: url("/demo/fahrschule/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "W Bricolage"; src: url("/demo/blumen/assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 .wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 600; color: #223c2b; letter-spacing: -0.01em; }
 .wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #6e0a16; letter-spacing: 0; }
-.wechsel-wort.w-praxis { font-family: "W Figtree", "Segoe UI", sans-serif; font-weight: 800; color: #1d6584; letter-spacing: -0.025em; }
 .wechsel-wort.w-tischlerei { font-family: "W Hanken", "Segoe UI", sans-serif; font-weight: 700; color: #b33c0c; letter-spacing: -0.02em; }
 .wechsel-wort.w-fahrschule { font-family: "W Jakarta", "Segoe UI", sans-serif; font-weight: 800; color: #b0005f; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1220,7 +1219,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 .wechsel-wort.w-hof { font-family: "W Fraunces", Georgia, serif; font-weight: 500; color: #735034; letter-spacing: -0.01em; }
 .wechsel-wort.w-fahrschule { font-family: "W Jakarta", "Segoe UI", sans-serif; font-weight: 800; color: #e3007a; letter-spacing: -0.022em; }
 .wechsel-wort.w-cafe { font-family: "W Garamond", Georgia, serif; font-weight: 600; color: #870000; letter-spacing: -0.01em; }
-.wechsel-wort.w-praxis { font-family: "W Figtree", "Segoe UI", sans-serif; font-weight: 800; color: #1d6584; letter-spacing: -0.025em; }
+.wechsel-wort.w-blumen { font-family: "W Bricolage", "Segoe UI", sans-serif; font-weight: 700; color: #4c2a85; letter-spacing: -0.02em; }
 
 /* Handy im Kopfbereich etwas tiefer und weiter rechts */
 .held-geraete { padding-bottom: 13%; }
@@ -1432,4 +1431,4 @@ html[data-thema="dunkel"] .wechsel-wort.w-tischlerei { color: #ff6a33; }
 html[data-thema="dunkel"] .wechsel-wort.w-hof { color: #ddceac; }
 html[data-thema="dunkel"] .wechsel-wort.w-fahrschule { color: #ff84bf; }
 html[data-thema="dunkel"] .wechsel-wort.w-cafe { color: #f5b3bc; }
-html[data-thema="dunkel"] .wechsel-wort.w-praxis { color: #8fcbe6; }
+html[data-thema="dunkel"] .wechsel-wort.w-blumen { color: #c9b5ee; }
