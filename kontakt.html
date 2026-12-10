@@ -22,14 +22,14 @@
 <meta property="og:image:alt" content="Startseite von DMS, Designed &amp; Measured by Stilke, mit Logo und Referenzen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/thema.js?v=20261210b"></script>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261210b">
-<link rel="stylesheet" href="/assets/css/rund.css?v=20261210b">
+<script src="/assets/js/thema.js?v=20261210c"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=20261210c">
+<link rel="stylesheet" href="/assets/css/rund.css?v=20261210c">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script src="/assets/js/main.js?v=20261210b" defer></script>
+<script src="/assets/js/main.js?v=20261210c" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://david-stilke.de/"},{"@type":"ListItem","position":2,"name":"Kontakt","item":"https://david-stilke.de/kontakt.html"}]}</script>
 </head>
 <body>
@@ -64,14 +64,14 @@
     <form class="formular" id="anfrageformular" action="/anfrage-senden.php" method="post" data-token-url="/form-token.json" novalidate>
       <div class="zwei-felder">
         <div class="feld"><label for="name">Ihr Name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-fehler"><span class="fehlertext" id="name-fehler" aria-live="polite"></span></div>
-        <div class="feld"><label for="betrieb">Betrieb <span class="optional">(freiwillig)</span></label><input id="betrieb" name="betrieb" type="text" autocomplete="organization" aria-describedby="betrieb-fehler"><span class="fehlertext" id="betrieb-fehler" aria-live="polite"></span></div>
+        <div class="feld"><label for="betrieb">Betrieb <span class="optional">(optional)</span></label><input id="betrieb" name="betrieb" type="text" autocomplete="organization" aria-describedby="betrieb-fehler"><span class="fehlertext" id="betrieb-fehler" aria-live="polite"></span></div>
       </div>
       <div class="zwei-felder">
         <div class="feld"><label for="email">E-Mail</label><span class="hilfe" id="email-hilfe">Damit ich Ihnen antworten kann.</span><input id="email" name="email" type="email" autocomplete="email" required spellcheck="false" autocapitalize="off" aria-describedby="email-fehler email-hilfe"><span class="fehlertext" id="email-fehler" aria-live="polite"></span></div>
-        <div class="feld"><label for="telefon">Telefon <span class="optional">(freiwillig)</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="telefon-fehler"><span class="fehlertext" id="telefon-fehler" aria-live="polite"></span></div>
+        <div class="feld"><label for="telefon">Telefon <span class="optional">(optional)</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="telefon-fehler"><span class="fehlertext" id="telefon-fehler" aria-live="polite"></span></div>
       </div>
       <div class="feld">
-        <label for="rueckruf">Lieber ein Rückruf? <span class="optional">(freiwillig)</span></label>
+        <label for="rueckruf">Lieber ein Rückruf? <span class="optional">(optional)</span></label>
         <span class="hilfe" id="rueckruf-hilfe">Dann reicht Ihre Telefonnummer. Ich rufe Sie in der gewählten Zeit an, montags bis freitags.</span>
         <select id="rueckruf" name="rueckruf" aria-describedby="rueckruf-hilfe">
           <option value="">Nein, bitte per E-Mail antworten</option>
@@ -81,7 +81,7 @@
           <option value="abends">Ja, abends (18 bis 20 Uhr)</option>
         </select>
       </div>
-      <div class="feld"><label for="website">Ihre jetzige Website <span class="optional">(freiwillig)</span></label><span class="hilfe" id="website-hilfe">Zum Beispiel www.ihr-betrieb.de</span><input id="website" name="website" type="text" autocomplete="url" inputmode="url" spellcheck="false" autocapitalize="off" aria-describedby="website-fehler website-hilfe"><span class="fehlertext" id="website-fehler" aria-live="polite"></span></div>
+      <div class="feld"><label for="website">Ihre jetzige Website <span class="optional">(optional)</span></label><span class="hilfe" id="website-hilfe">Zum Beispiel www.ihr-betrieb.de</span><input id="website" name="website" type="text" autocomplete="url" inputmode="url" spellcheck="false" autocapitalize="off" aria-describedby="website-fehler website-hilfe"><span class="fehlertext" id="website-fehler" aria-live="polite"></span></div>
       <div class="feld">
         <label for="nachricht">Worum geht es?</label>
         <span class="hilfe" id="nachricht-hilfe">Was macht Ihr Betrieb, und was soll die Seite können?</span>
@@ -103,7 +103,10 @@
         <span class="fehlertext" id="datenschutz-fehler" aria-live="polite"></span>
       </div>
       <p class="form-status" role="status" tabindex="-1" hidden></p>
-      <div><button class="knopf voll" type="submit">Anfrage senden</button></div>
+      <div class="senden-zeile">
+        <button class="knopf voll" type="submit" aria-describedby="senden-hinweis">Anfrage senden</button>
+        <p class="hilfe" id="senden-hinweis">Alle Felder ohne den Zusatz optional müssen ausgefüllt sein, sonst lässt sich die Anfrage nicht senden.</p>
+      </div>
     </form>
     <div class="direkt">
       <div>

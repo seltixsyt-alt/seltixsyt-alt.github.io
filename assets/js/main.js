@@ -434,6 +434,25 @@
       });
     }
 
+    /* Senden erst, wenn alle Pflichtfelder stimmen. aria-disabled statt disabled: ein Klick zeigt dann
+       trotzdem bei jedem Feld, was noch fehlt, und springt zum ersten. */
+    var sendenHinweis = document.getElementById("senden-hinweis");
+    function allesOk() {
+      return Object.keys(pruefungen).every(function (n) {
+        var el = form.elements[n];
+        return !el || !pruefungen[n](el.value, el);
+      });
+    }
+    function knopfStand() {
+      var ok = allesOk();
+      if (ok) senden.removeAttribute("aria-disabled"); else senden.setAttribute("aria-disabled", "true");
+      if (sendenHinweis) sendenHinweis.hidden = ok;
+    }
+    form.addEventListener("input", knopfStand);
+    form.addEventListener("change", knopfStand);
+    form.addEventListener("reset", function () { window.setTimeout(knopfStand, 0); });
+    knopfStand();
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (sendet) return;
@@ -464,6 +483,7 @@
           sendet = false;
           senden.disabled = false;
           senden.textContent = "Anfrage senden";
+          knopfStand();
         });
     });
 
