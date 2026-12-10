@@ -485,7 +485,6 @@
   if (wechsel) {
     var wort = wechsel.querySelector(".wechsel-wort");
     var mass = wechsel.querySelector(".wechsel-mass");
-    var zahl = wechsel.querySelector(".wechsel-zahl");
     var woerter = (wechsel.getAttribute("data-woerter") || "").split("|");
     var demos = (wechsel.getAttribute("data-demos") || "").split("|");
     /* Jede Branche in Schrift und Farbe ihrer Beispiel-Website, Rechner und Handy wechseln mit */
@@ -499,8 +498,8 @@
     var TAKT = 3200;
     function messen() {
       var b = Math.round(wort.getBoundingClientRect().width);
+      /* Das Band unterstreicht nur das Wort. Keine Pixelzahl, sonst wirkt ein kurzes Wort wie eine kleinere Website */
       mass.style.width = b + "px";
-      zahl.textContent = b + " px";
     }
     function bildLaden(info) {
       return new Promise(function (fertig) {
@@ -775,11 +774,12 @@
       });
       var seitenFeld = rechner.querySelector('input[name="seiten"]');
       var seiten = Math.max(0, Math.min(40, Math.round(Number(seitenFeld.value) || 0)));
-      if (seiten > 0) { extra += seiten * 10; auswahl.push("Inhalte übernehmen (" + seiten + " Seiten)"); }
+      if (seiten > 0) { extra += seiten * (Number(seitenFeld.getAttribute("data-preis")) || 15); auswahl.push("Inhalte übernehmen (" + seiten + " Seiten)"); }
       var text = bis === null ? "ab " + zahlFormat.format(von + extra) + " €" : zahlFormat.format(von + extra) + " bis " + zahlFormat.format(bis + extra) + " €";
       summe.textContent = text;
-      var wartung = rechner.querySelector('input[name="wartung"]').checked;
-      monat.textContent = wartung ? "dazu Wartung 29 bis 49 € im Monat" : "";
+      var wartungFeld = rechner.querySelector('input[name="wartung"]');
+      var wartung = wartungFeld.checked;
+      monat.textContent = wartung ? wartungFeld.getAttribute("data-text") : "";
       if (wartung) auswahl.push("Wartung");
       /* Funktionen auf Anfrage: ohne Preis, aber mit in der Anfrage */
       var sonder = [];

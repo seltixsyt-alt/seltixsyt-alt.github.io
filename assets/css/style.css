@@ -211,8 +211,12 @@ html.menue-offen .nav { touch-action: pan-y pinch-zoom; }
 .held-geraete { position: relative; padding-bottom: 8%; }
 .held-bild .rechner { position: relative; border: 10px solid var(--rahmen); border-top-width: 26px; border-radius: 12px; background: var(--rahmen); box-shadow: var(--schatten); overflow: hidden; width: 88%; }
 .held-bild .rechner img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 2px; }
-.held-bild .handy { position: absolute; right: 0; bottom: 0; width: 30%; border: 7px solid var(--rahmen); border-radius: 26px; background: var(--rahmen); overflow: hidden; box-shadow: var(--schatten); }
-.held-bild .handy img { width: 100%; aspect-ratio: 390 / 780; object-fit: cover; object-position: top; border-radius: 19px; }
+/* Handy wie ein echtes Gerät: gerade, schmaler Rand, oben die Leiste mit Kamera wie die Statusleiste.
+   Das Bildschirmfoto wird ganz gezeigt (390 x 800 px), so wird weder Logo noch Knopfleiste angeschnitten. */
+.held-bild .handy { --oben: 15px; --seite: 5px; --unten: 11px; --bildschirm: 7px;
+  position: absolute; right: 0; bottom: 0; width: 30%; padding: var(--oben) var(--seite) var(--unten); border-radius: 22px; background: var(--rahmen); box-shadow: var(--schatten); }
+.held-bild .handy::before { content: ""; position: absolute; left: 50%; top: calc(var(--oben) / 2 - 2.5px); width: 24%; height: 5px; translate: -50% 0; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.held-bild .handy img { display: block; width: 100%; aspect-ratio: 800 / 1641; object-fit: cover; object-position: top; border-radius: var(--bildschirm); }
 .held-bild figcaption { margin-top: var(--s4); font-size: 0.875rem; color: var(--grau); padding-right: 34%; }
 
 /* Bemaßung wie auf einer technischen Zeichnung */
@@ -348,9 +352,10 @@ html.menue-offen .nav { touch-action: pan-y pinch-zoom; }
 
 /* ---------- Preise und Preis-Maßband ---------- */
 .preisband { margin-top: var(--s7); position: relative; }
-.preisband-skala { position: relative; height: 48px; border-radius: 4px; background-color: var(--akzent); background-image: repeating-linear-gradient(to right, var(--auf-akzent) 0 2px, transparent 2px 20%), repeating-linear-gradient(to right, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 4%); background-size: 100% 20px, 100% 10px; background-repeat: no-repeat; }
+.preisband-skala { position: relative; height: 48px; border-radius: 4px; background-color: var(--akzent); background-image: repeating-linear-gradient(to right, var(--auf-akzent) 0 2px, transparent 2px 16.6667%), repeating-linear-gradient(to right, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 3.3333%); background-size: 100% 20px, 100% 10px; background-repeat: no-repeat; }
 .preisband-skala span { position: absolute; bottom: 4px; font-size: 0.75rem; font-weight: 600; color: var(--auf-akzent); transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.preisband-skala .s0 { left: 1.5%; transform: none; } .preisband-skala .s1 { left: 20%; } .preisband-skala .s2 { left: 40%; } .preisband-skala .s3 { left: 60%; } .preisband-skala .s4 { left: 80%; } .preisband-skala .s5 { right: 1.5%; left: auto; transform: none; }
+/* 0 bis 3.000 € in 500er-Schritten, passend zu PREIS_SKALA in build.py */
+.preisband-skala .s0 { left: 1.5%; transform: none; } .preisband-skala .s1 { left: 16.6667%; } .preisband-skala .s2 { left: 33.3333%; } .preisband-skala .s3 { left: 50%; } .preisband-skala .s4 { left: 66.6667%; } .preisband-skala .s5 { left: 83.3333%; } .preisband-skala .s6 { right: 1.5%; left: auto; transform: none; }
 .preisband-spuren { position: relative; margin-top: var(--s3); display: grid; gap: 6px; }
 .preisband-spur { position: relative; height: 28px; }
 .preisband-balken { position: absolute; top: 0; height: 28px; border-radius: 4px; background: #d3e2ea; border: 1px solid #a6c2d1; transition: background-color 0.15s ease, border-color 0.15s ease; }
@@ -562,11 +567,10 @@ html.menue-offen .nav { touch-action: pan-y pinch-zoom; }
 .kopf { view-transition-name: kopf; }
 
 /* Kopfbereich: das Wort wird nachgemessen */
-.wechsel { display: block; width: max-content; max-width: 100%; position: relative; white-space: nowrap; font-size: min(1em, 10vw); padding-bottom: calc(0.24em + 1.4rem); color: var(--akzent-text); }
+.wechsel { display: block; width: max-content; max-width: 100%; position: relative; white-space: nowrap; font-size: min(1em, 10vw); padding-bottom: calc(0.24em + 0.3rem); color: var(--akzent-text); }
 .wechsel-wort { display: inline-block; }
-.wechsel-mass { position: absolute; left: 0; bottom: 1.4rem; height: 0.2em; min-height: 12px; width: 100%; background-color: var(--akzent);
+.wechsel-mass { position: absolute; left: 0; bottom: 0.3rem; height: 0.2em; min-height: 12px; width: 100%; background-color: var(--akzent);
   background-image: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.9) 0 2px, transparent 2px 10px); background-size: 100% 45%; background-repeat: no-repeat; border-radius: 2px; }
-.wechsel-zahl { position: absolute; right: 0; top: calc(100% + 5px); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; color: var(--grau); font-variant-numeric: tabular-nums; line-height: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .wechsel-mass { transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .wechsel-wort.raus { opacity: 0; transform: translateY(-0.12em); transition: opacity 0.18s ease, transform 0.18s ease; }
@@ -976,10 +980,8 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 }
 /* Geräte: neues Bild liegt kurz darüber und wird weich eingeblendet */
 .held-geraete .geraet-neu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.8s ease; }
-.held-bild .handy .geraet-neu { border-radius: 19px; }
+.held-bild .handy .geraet-neu { inset: var(--oben) var(--seite) var(--unten); width: calc(100% - 2 * var(--seite)); height: calc(100% - var(--oben) - var(--unten)); border-radius: var(--bildschirm); }
 .held-geraete .geraet-neu.an { opacity: 1; }
-/* Das Handy leicht nach rechts geneigt, für etwas Bewegung im Bild */
-.held-bild .handy { rotate: 5deg; transform-origin: 50% 100%; }
 .held-bild figcaption { min-height: 3.2em; }
 
 /* =====================================================================
@@ -1223,7 +1225,7 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
 
 /* Handy im Kopfbereich etwas tiefer und weiter rechts */
 .held-geraete { padding-bottom: 13%; }
-.held-bild .handy { bottom: -2%; right: -3%; }
+.held-bild .handy { bottom: -2%; right: 0; }
 
 @media (max-width: 700px) {
   /* Am Handy: Überschrift, dann gleich Rechner und Handy, danach Text und Knöpfe */
@@ -1235,7 +1237,8 @@ html.mit-vorspann .vorspann { display: grid; place-items: center; position: fixe
   .held .aktionen { order: 4; }
   .held .held-preis { order: 5; }
   .held-bild .bemassung.oben { display: none; }
-  .held-bild .handy { right: 1%; bottom: 0; }
+  .held-bild .handy { right: 1%; bottom: 0; --oben: 10px; --seite: 3.5px; --unten: 8px; --bildschirm: 5px; border-radius: 15px; }
+  .held-bild .handy::before { height: 3.5px; top: calc(var(--oben) / 2 - 1.75px); }
   .held-geraete { padding-bottom: 14%; }
   .held-bild figcaption { min-height: 0; padding-right: 0; font-size: 0.8125rem; }
   .held { padding-top: 2.25rem; }
