@@ -1144,7 +1144,6 @@
   var wurzel = document.documentElement;
   var knoepfe = document.querySelectorAll(".thema-knopf");
   var farbe = document.querySelector('meta[name="theme-color"]');
-  function gespeichert() { try { return window.localStorage.getItem("dms-thema"); } catch (e) { return null; } }
   function setzen(dunkel, merken) {
     wurzel.setAttribute("data-thema", dunkel ? "dunkel" : "hell");
     knoepfe.forEach(function (k) { k.setAttribute("aria-pressed", dunkel ? "true" : "false"); k.hidden = false; });
@@ -1155,9 +1154,6 @@
   knoepfe.forEach(function (k) {
     k.addEventListener("click", function () { setzen(wurzel.getAttribute("data-thema") !== "dunkel", true); });
   });
-  /* Ohne eigene Wahl folgt die Seite dem Gerät, auch wenn es mitten im Besuch umschaltet */
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  if (mq && mq.addEventListener) mq.addEventListener("change", function (e) { if (!gespeichert()) setzen(e.matches, false); });
 })();
 
 /* Vorschau auf GitHub: Das Anfrageformular sendet nichts, es zeigt einen Hinweis */
